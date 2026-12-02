@@ -17,6 +17,7 @@ jobs:
         with:
           version: latest
       - uses: actions/setup-node@v4
+        id: node
         with:
           node-version: "lts/*"
           cache: "pnpm"
@@ -27,6 +28,16 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm --dir ppt-share install --frozen-lockfile
+      - name: Identify PPT source tree
+        id: ppt
+        run: echo "tree=$(git rev-parse HEAD:ppt-share)" >> "$GITHUB_OUTPUT"
+      - name: Restore built PPT files
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.cache/ppt-share
+          key: ppt-share-${{ runner.os }}-${{ steps.node.outputs.node-version }}-${{ steps.ppt.outputs.tree }}-${{ hashFiles('scripts/ppt-share.js', '_config.yml') }}
+          restore-keys: |
+            ppt-share-${{ runner.os }}-${{ steps.node.outputs.node-version }}-
       - name: build blog page
         run: pnpm run build
       - name: Deploy

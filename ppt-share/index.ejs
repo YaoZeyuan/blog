@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPT · <%= siteTitle %></title>
+  <link rel="icon" href="<%= root %>static/img/favicon.png">
+  <% if (presentations.length) { %><script type="module" src="<%= root %>ppt-share/preview.js"></script><% } %>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f7f2;
+      --ink: #172b25;
+      --muted: #52635b;
+      --line: #c7cec5;
+      --accent: #17664d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    header { border-bottom: 1px solid var(--line); }
+    .wrap { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
+    .masthead { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; }
+    .brand img { width: 2rem; height: 2rem; border-radius: .45rem; }
+    .back { padding: .5rem 0; font-size: .9rem; }
+    .back:hover { text-decoration: underline; }
+    main { padding-block: clamp(2rem, 5vw, 4rem) 4rem; }
+    .heading {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-bottom: 1px solid var(--ink); padding-bottom: 1rem;
+    }
+    h1 { margin: 0; font-size: clamp(3.5rem, 7vw, 5.5rem); font-weight: 750; line-height: 1; letter-spacing: -.065em; }
+    .count, time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+    ul {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      list-style: none; padding: 0; gap: 1.5rem; margin: 1.75rem 0 0;
+    }
+    .card {
+      position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden;
+      background: #fff; border: 1px solid var(--line); border-radius: .65rem;
+    }
+    .card:hover, .card:focus-within { border-color: var(--accent); }
+    .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    ppt-preview {
+      display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9;
+      position: relative; overflow: hidden; pointer-events: none; isolation: isolate;
+      background: #e4e7e0; color: var(--ink); text-align: center;
+    }
+    ppt-preview img, ppt-preview iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    ppt-preview img { object-fit: cover; }
+    ppt-preview iframe { opacity: 0; }
+    ppt-preview iframe.ready { opacity: 1; }
+    ppt-preview span { padding: 1rem; font-size: 1.2rem; font-weight: 650; }
+    .detail {
+      display: flex; flex: 1; flex-direction: column; align-items: flex-start;
+      padding: clamp(1.25rem, 2.5vw, 2rem); overflow-wrap: anywhere;
+    }
+    h2 { margin: 0; font-size: 1.3rem; line-height: 1.5; text-wrap: pretty; }
+    time { display: block; margin-bottom: .65rem; }
+    .description { color: var(--muted); margin: .6rem 0 0; }
+    .open { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.4rem; font-weight: 650; color: var(--accent); }
+    .empty { color: var(--muted); }
+    @media (min-width: 48rem) {
+      li:only-child .card { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
+      li:only-child h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+    }
+    @media (max-width: 30rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .masthead { min-height: 3.75rem; }
+      ul { margin-top: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap masthead">
+      <span class="brand"><img src="<%= root %>static/img/favicon.png" alt=""><%= siteTitle %></span>
+      <a class="back" href="<%= root %>"><span aria-hidden="true">←</span> 返回博客</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading"><h1>PPT</h1><span class="count">共 <%= presentations.length %> 份</span></div>
+    <% if (presentations.length) { %>
+    <ul>
+      <% for (const [index, ppt] of presentations.entries()) { %>
+      <li>
+        <article class="card">
+          <ppt-preview data-src="<%= ppt.url %>?embedded" aria-hidden="true" inert>
+            <% if (ppt.cover) { %>
+            <img src="<%= ppt.cover %>" loading="<%= index === 0 ? 'eager' : 'lazy' %>" alt="">
+            <% } else { %>
+            <span><%= ppt.title %></span>
+            <% } %>
+          </ppt-preview>
+          <div class="detail">
+            <% if (ppt.date) { %><time datetime="<%= ppt.date %>"><%= ppt.date %></time><% } %>
+            <h2><a class="card-link" href="<%= ppt.url %>"><%= ppt.title %></a></h2>
+            <% if (ppt.description) { %><p class="description"><%= ppt.description %></p><% } %>
+            <span class="open" aria-hidden="true">打开 PPT →</span>
+          </div>
+        </article>
+      </li>
+      <% } %>
+    </ul>
+    <% } else { %>
+    <p class="empty">暂无 PPT。</p>
+    <% } %>
+  </main>
+</body>
+</html>

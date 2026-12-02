@@ -8,20 +8,24 @@ pnpm --dir ppt-share install --frozen-lockfile
 pnpm preview
 ```
 
-本地博客地址为 `http://localhost:4001/`，演示目录为 `/ppt-share/`。
+本地博客地址为 `http://localhost:4001/`，PPT 目录为 `/ppt-share/`。
 
-### 添加 Slidev 演示
+### 添加 Slidev PPT
 
-在 `ppt-share/slides/<slug>/` 下添加 `slides.md`。目录名使用小写英文、数字和连字符，例如 `how-to-win-poke-in-a-stock`。组件、布局和本地资源可以随演示放在同一目录。目录页自动读取 `slides.md` 开头 YAML 中的 `title`，演示地址为 `/ppt-share/<slug>/`。同一段 YAML 中设置 `routerMode: hash`，这样翻页后的链接也可以直接打开。
+在 `ppt-share/slides/<slug>/` 下添加 `slides.md`。目录名使用小写英文、数字和连字符，例如 `how-to-win-poke-in-a-stock`。组件、布局和本地资源可以随 PPT 放在同一目录。
+
+每次构建都会扫描这些目录并生成独立的 HTML 目录页。卡片使用 `slides.md` 开头 YAML 中的 `title` 和 `background`，也可以填写 `description` 和 `date`（如 `'2025-03-27'`）。本地封面图可放在该 PPT 的 `public/` 下，例如 `public/cover.jpg` 对应 `background: /cover.jpg`。有日期的 PPT 按从新到旧排列。浏览目录时，可见卡片按需加载真实的 Slidev 第一页。每份 PPT 的播放地址为 `/ppt-share/<slug>/`，在 YAML 中设置 `routerMode: hash` 后，翻页链接也可以直接打开。
+
+构建会按 PPT 校验 MD5。源码、组件、静态资源、构建依赖或播放路径发生变化时，重新构建受影响的 PPT。命中缓存时直接发布上次生成的 HTML、JS、CSS 和图片。缓存位于博客根目录的 `node_modules/.cache/ppt-share/`，清空缓存后会自动重新构建。
 
 ```bash
 pnpm --dir ppt-share dev slides/how-to-win-poke-in-a-stock/slides.md
 pnpm build
 ```
 
-第一条命令用于实时预览某套演示。第二条命令将博客和全部演示生成到 `public/`。如果博客预览已启动，修改演示后重启 `pnpm preview` 即可查看更新。
+第一条命令用于实时预览某份 PPT。第二条命令将博客、PPT 和目录页生成到 `public/`。如果博客预览已启动，修改 PPT 后重启 `pnpm preview` 即可查看更新。
 
-Vercel 使用 `pnpm@latest` 安装博客和演示依赖，再运行 `pnpm run build` 发布 `public/`。
+Vercel 使用 `pnpm@latest` 安装博客和 PPT 依赖，再运行 `pnpm run build` 发布 `public/`。
 
 已添加 github action, push 到 master 后自动部署
 
