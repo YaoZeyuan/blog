@@ -9,11 +9,11 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f7f7f2;
-      --ink: #172b25;
-      --muted: #52635b;
-      --line: #c7cec5;
-      --accent: #17664d;
+      --paper: #f7f7fa;
+      --ink: #24283a;
+      --muted: #5c6070;
+      --line: #d6d7df;
+      --accent: #4c527c;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,23 +24,31 @@
     }
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
-    header { border-bottom: 1px solid var(--line); }
+    header { background: #fff; }
     .wrap { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
-    .masthead { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; }
+    .masthead { display: flex; min-height: 3.75rem; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; }
     .brand img { width: 2rem; height: 2rem; border-radius: .45rem; }
     .back { padding: .5rem 0; font-size: .9rem; }
     .back:hover { text-decoration: underline; }
-    main { padding-block: clamp(2rem, 5vw, 4rem) 4rem; }
-    .heading {
-      display: flex; align-items: baseline; justify-content: space-between;
-      border-bottom: 1px solid var(--ink); padding-bottom: 1rem;
+    .banner {
+      color: #fff;
+      background-color: #30354d;
+      background-image: linear-gradient(90deg, rgb(20 24 45 / 84%), rgb(20 24 45 / 57%) 32%, transparent 72%),
+        url("<%= root %>static/img/banner/background.jpg");
+      background-size: cover;
+      background-position: center 64%;
     }
-    h1 { margin: 0; font-size: clamp(3.5rem, 7vw, 5.5rem); font-weight: 750; line-height: 1; letter-spacing: -.065em; }
-    .count, time { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+    .heading {
+      min-height: clamp(10rem, 17vw, 15rem); padding-block: 1.75rem;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .5rem;
+    }
+    h1 { margin: 0; font-size: clamp(3.25rem, 5vw, 4.5rem); font-weight: 750; line-height: 1; letter-spacing: -.06em; }
+    .count, time { font-size: .875rem; font-variant-numeric: tabular-nums; }
+    .catalog { padding-block: clamp(1.5rem, 3vw, 2.75rem) 4rem; }
     ul {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-      list-style: none; padding: 0; gap: 1.5rem; margin: 1.75rem 0 0;
+      list-style: none; padding: 0; gap: 1.5rem; margin: 0;
     }
     .card {
       position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden;
@@ -51,7 +59,7 @@
     ppt-preview {
       display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9;
       position: relative; overflow: hidden; pointer-events: none; isolation: isolate;
-      background: #e4e7e0; color: var(--ink); text-align: center;
+      background: #e5e6ed; color: var(--ink); text-align: center;
     }
     ppt-preview img, ppt-preview iframe {
       position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
@@ -65,7 +73,7 @@
       padding: clamp(1.25rem, 2.5vw, 2rem); overflow-wrap: anywhere;
     }
     h2 { margin: 0; font-size: 1.3rem; line-height: 1.5; text-wrap: pretty; }
-    time { display: block; margin-bottom: .65rem; }
+    time { display: block; margin-bottom: .65rem; color: var(--muted); }
     .description { color: var(--muted); margin: .6rem 0 0; }
     .open { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.4rem; font-weight: 650; color: var(--accent); }
     .empty { color: var(--muted); }
@@ -75,8 +83,7 @@
     }
     @media (max-width: 30rem) {
       .wrap { width: calc(100% - 2rem); }
-      .masthead { min-height: 3.75rem; }
-      ul { margin-top: 1.25rem; }
+      .masthead { min-height: 3.5rem; }
     }
   </style>
 </head>
@@ -87,10 +94,12 @@
       <a class="back" href="<%= root %>"><span aria-hidden="true">←</span> 返回博客</a>
     </div>
   </header>
-  <main class="wrap">
-    <div class="heading"><h1>PPT</h1><span class="count">共 <%= presentations.length %> 份</span></div>
+  <main>
+    <div class="banner">
+      <div class="wrap heading"><h1>PPT</h1><span class="count">共 <%= presentations.length %> 份</span></div>
+    </div>
     <% if (presentations.length) { %>
-    <ul>
+    <ul class="wrap catalog">
       <% for (const [index, ppt] of presentations.entries()) { %>
       <li>
         <article class="card">
@@ -112,7 +121,7 @@
       <% } %>
     </ul>
     <% } else { %>
-    <p class="empty">暂无 PPT。</p>
+    <p class="wrap catalog empty">暂无 PPT。</p>
     <% } %>
   </main>
 </body>
