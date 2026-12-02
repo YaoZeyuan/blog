@@ -1,6 +1,6 @@
 # 欢迎来到 647 宇宙的源码世界
 
-项目使用 pnpm 9 安装依赖。
+使用最新版 pnpm 安装依赖。
 
 ```bash
 pnpm install --frozen-lockfile
@@ -20,6 +20,8 @@ pnpm build
 ```
 
 第一条命令用于实时预览某套演示。第二条命令将博客和全部演示生成到 `public/`。如果博客预览已启动，修改演示后重启 `pnpm preview` 即可查看更新。
+
+Vercel 使用 `pnpm@latest` 安装博客和演示依赖，再运行 `pnpm run build` 发布 `public/`。
 
 已添加 github action, push 到 master 后自动部署
 

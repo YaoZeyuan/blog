@@ -6,9 +6,9 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "preview": "hexo server -p 4001",
-    "dev": "npm run start",
-    "deploy": "npm run build && hexo deploy",
-    "start": "npm run preview"
+    "dev": "pnpm run start",
+    "deploy": "pnpm run build && hexo deploy",
+    "start": "pnpm run preview"
   },
   "hexo": {
     "version": "8.0.0"
