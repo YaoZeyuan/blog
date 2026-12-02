@@ -1,14 +1,25 @@
 # 欢迎来到 647 宇宙的源码世界
 
-项目启动
+项目使用 pnpm 9 安装依赖。
 
 ```bash
-pnpm i -g hexo
-pnpm install && cd ./themes/next && pnpm install && cd ../..
-hexo server
+pnpm install --frozen-lockfile
+pnpm --dir ppt-share install --frozen-lockfile
+pnpm preview
 ```
 
-就能在本地进行调试.
+本地博客地址为 `http://localhost:4001/`，演示目录为 `/ppt-share/`。
+
+### 添加 Slidev 演示
+
+在 `ppt-share/slides/<slug>/` 下添加 `slides.md`。目录名使用小写英文、数字和连字符，例如 `how-to-win-poke-in-a-stock`。组件、布局和本地资源可以随演示放在同一目录。目录页自动读取 `slides.md` 开头 YAML 中的 `title`，演示地址为 `/ppt-share/<slug>/`。同一段 YAML 中设置 `routerMode: hash`，这样翻页后的链接也可以直接打开。
+
+```bash
+pnpm --dir ppt-share dev slides/how-to-win-poke-in-a-stock/slides.md
+pnpm build
+```
+
+第一条命令用于实时预览某套演示。第二条命令将博客和全部演示生成到 `public/`。如果博客预览已启动，修改演示后重启 `pnpm preview` 即可查看更新。
 
 已添加 github action, push 到 master 后自动部署
 

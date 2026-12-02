@@ -2,12 +2,10 @@ name: github pages
 
 on:
   push:
-    push:
-      branches:
-        - master
-      # Sequence of patterns matched against refs/tags
-      tags:
-        - "*" # Push events to matching any tags
+    branches:
+      - master
+    tags:
+      - "*"
   workflow_dispatch:
 
 jobs:
@@ -15,15 +13,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v2
+      - uses: pnpm/action-setup@v4
         with:
           version: 9
       - uses: actions/setup-node@v4
         with:
           node-version: "lts/*"
           cache: "pnpm"
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            ppt-share/pnpm-lock.yaml
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir ppt-share install --frozen-lockfile
       - name: build blog page
         run: pnpm build
       - name: Deploy

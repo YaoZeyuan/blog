@@ -4,6 +4,8 @@ db.json
 *.log
 node_modules/
 public/
+/ppt-share/.build-*/
+!/ppt-share/slides/*/public/
 .deploy*/
 .idea
 .workbuddy
