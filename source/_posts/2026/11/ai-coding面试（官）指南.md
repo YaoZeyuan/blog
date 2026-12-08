@@ -2,6 +2,9 @@
 title: ai-coding面试（官）指南
 tags: 工作分享
 date: 2026-11-29 13:00:00
+# 先屏蔽，待写完后再放出来
+hidden: true
+published: false
 ---
 
 # AI Coding 面试(官)指南
