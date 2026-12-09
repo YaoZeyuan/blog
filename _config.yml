@@ -106,3 +106,6 @@ markdown:
     permalinkSymbol: "¶"
     case: 0
     separator: "-"
+
+# 开启后在博客 /about/ 显示简历站首页。改回 false 可恢复原关于页。
+resume_about: true
