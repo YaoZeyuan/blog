@@ -20,8 +20,8 @@ date: 2026-12-14 21:00:00
 | :-------------- | :-------------------------------------------------------------------------------------------------------------------------- |
 | 操作界面        | ![执行抓取](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ijyyq5y97vj313u115qj8.jpg)        |
 | --------------  | --------------                                                                                                              |
-| 效果预览-目录页 | ![效果预览-目录页](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/mw690/006GAeg6ly1ik0pwvbpg7j31el0y0nid.jpg) |
-| 效果预览-微博页 | ![效果预览-微博页](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/mw690/006GAeg6ly1ik0pwalxcbj30xb10rn97.jpg) |
+| 效果预览-目录页 | ![效果预览-目录页](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik0pwvbpg7j31el0y0nid.jpg) |
+| 效果预览-微博页 | ![效果预览-微博页](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik0pwalxcbj30xb10rn97.jpg) |
 
 
 # 安装与使用
@@ -42,7 +42,7 @@ date: 2026-12-14 21:00:00
 
 然后你会看到
 
-![稳部落-Harness配图](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/mw690/006GAeg6ly1ik0pzqutmqj31hb0y84f0.jpg)
+![稳部落-Harness配图](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik0pzqutmqj31hb0y84f0.jpg)
 
 按界面操作提示即可
 
@@ -85,7 +85,7 @@ AI Coding 核心难点是如何准确清晰的许愿，这里举三个例子
 
 其中最后一部分`异常排查`可以反复迭代改进----可以想象，未来所有AI Coding项目都会配上这么一套流程。实际效果如下
 
-![自动化排障](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/mw690/006GAeg6ly1ik0r2kpdi9j31520vnnok.jpg)
+![自动化排障](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik0r2kpdi9j31520vnnok.jpg)
 
 #### 讲清需求: 由AI设计方案，进行评审
 
