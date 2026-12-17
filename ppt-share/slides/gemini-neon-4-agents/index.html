@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="使用 Gemini Neon 4 构建可靠的 AI 智能体，中文翻译与交互图解。">
+    <title>使用 Gemini Neon 4 构建可靠的 AI 智能体</title>
+    <link rel="icon" href="data:,">
+  <style>.thumbnail[data-v-cdbd1165]{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:6vw;background:linear-gradient(120deg,#28256e,#4742ca);color:#fff;overflow:hidden;position:relative}.thumbnail h1[data-v-cdbd1165]{font-size:6vw;line-height:1.38;margin:3.6vw 0 5vw;letter-spacing:-.18vw}.thumbnail div[data-v-cdbd1165],.thumbnail span[data-v-cdbd1165]{font-size:3.15vw;color:#d1d8ff}.thumbnail svg[data-v-cdbd1165]{position:absolute;width:32%;right:2vw;top:20%}.intro[data-v-cdbd1165]{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:40px;padding:27px 14px 27px 6px;min-height:min(73vh,725px)}.opening h1[data-v-cdbd1165]{font-size:clamp(37px,4.1vw,58px);font-weight:750;letter-spacing:-1.5px;line-height:1.32;margin:14px 0 24px}.opening h1 span[data-v-cdbd1165]{color:var(--blue)}.lead[data-v-cdbd1165]{font-size:clamp(18px,1.6vw,23px);line-height:1.8;color:#394965}.start[data-v-cdbd1165]{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}@media (max-width:550px){.start .go[data-v-cdbd1165]{font-size:14px;padding:9px 11px}}.credit[data-v-cdbd1165]{font-size:15px;color:var(--sub);margin-top:28px}.credit a[data-v-cdbd1165]{color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-size:16px;font-weight:600}.opening .note[data-v-cdbd1165]{font-size:14px;margin-top:14px;max-width:555px}.orbit[data-v-cdbd1165]{width:100%;max-width:min(520px,66vh);margin:auto;position:relative;aspect-ratio:500/490;container-type:inline-size}.orbit svg[data-v-cdbd1165]{display:block;width:100%;height:100%}.orbit button[data-v-cdbd1165]{position:absolute;transform:translate(-50%,-50%);width:29%;height:16%;display:grid;place-content:center;gap:.4cqw;background:#fff;border:1px solid #d4d9eb;border-radius:2.7cqw;box-shadow:0 6px 15px #30366d09}.orbit b[data-v-cdbd1165]{font-size:4.05cqw}.orbit small[data-v-cdbd1165]{color:var(--sub);font-size:3cqw}.orbit button[data-v-cdbd1165]:hover{border-color:var(--blue);color:var(--blue);box-shadow:0 6px 20px #5343de18}@media (max-width:870px){.intro[data-v-cdbd1165]{grid-template-columns:1fr;gap:24px;padding:22px 0}.orbit[data-v-cdbd1165]{max-width:400px}.credit[data-v-cdbd1165]{margin-top:20px}.lead br[data-v-cdbd1165]{display:none}.opening h1[data-v-cdbd1165]{font-size:clamp(29px,6vw,40px)}}.formula[data-v-d3d45058]{display:flex;flex-direction:column}.equation[data-v-d3d45058]{display:flex;align-items:center;justify-content:space-between;background:#f0f2fb;padding:27px 3%;font-size:20px;gap:6px}.equation i[data-v-d3d45058]{color:#7c85a5;font-style:normal;font-weight:600}.equation button[data-v-d3d45058]{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 6px;flex:1;font-weight:650;line-height:1.35}.equation small[data-v-d3d45058]{display:block;font-size:14px;font-weight:400;opacity:.85;margin-top:4px}.equation button[aria-pressed=true][data-v-d3d45058]{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 4px 12px #4c46d626}.detail[data-v-d3d45058]{flex:1;grid-template-columns:1.25fr 1fr;align-items:center}.consequence[data-v-d3d45058]{margin:0 9% 0 0;padding:25px;border-left:3px solid #94d5c6;background:#f3fbf9}.consequence code[data-v-d3d45058]{color:var(--mint);font-size:20px;font-weight:600}@media (max-width:1000px){.equation[data-v-d3d45058]{font-size:17px}.equation small[data-v-d3d45058]{font-size:12px}}@media (max-width:900px){.equation[data-v-d3d45058]{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;padding:15px}.equation strong[data-v-d3d45058]{grid-column:1/-1;text-align:center}.equation i[data-v-d3d45058]:first-of-type,.equation i[data-v-d3d45058]:nth-of-type(4){grid-column:1/-1;text-align:center;line-height:15px}.equation button[data-v-d3d45058]{padding:10px 1px}.detail[data-v-d3d45058],.scenarios[data-v-d3d45058]{grid-template-columns:1fr}.consequence[data-v-d3d45058]{margin:0 20px 20px;padding:16px}}.patterns[data-v-619d963d],.questions[data-v-619d963d]{padding:clamp(18px,3vw,38px);background:#f1f3fb;display:grid;gap:10px}.patterns[data-v-619d963d]{grid-template-columns:repeat(3,1fr)}.patterns button[data-v-619d963d]{display:flex;flex-direction:column;gap:15px;justify-content:center;align-items:center;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:17px;background:#fff}.patterns button svg[data-v-619d963d]{color:#7a83aa}button[aria-pressed=true][data-v-619d963d],.patterns button[aria-pressed=true] svg[data-v-619d963d]{background-color:var(--blue);color:#fff;border-color:var(--blue)}.questions[data-v-619d963d]{align-content:center;gap:3px}.presets[data-v-619d963d]{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.presets button[data-v-619d963d]{padding:6px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-weight:600}.presets button[aria-pressed=false][data-v-619d963d]{background:#fff}label[data-v-619d963d]{display:flex;align-items:center;cursor:pointer;gap:12px;padding:9px 0;font-size:17px}input[data-v-619d963d]{width:19px;height:19px;flex-shrink:0;margin:0}.questions p[data-v-619d963d]{margin-top:13px}.plan[data-v-619d963d]{gap:13px}.plan h2[data-v-619d963d]{font-size:25px}.advice[data-v-619d963d]{display:grid;grid-template-columns:7em 1fr;line-height:1.7}.advice b[data-v-619d963d]{color:var(--blue)}.advice span[data-v-619d963d]{color:var(--sub)}@media (max-width:900px){.patterns[data-v-619d963d]{gap:6px;padding:12px}.patterns button[data-v-619d963d]{gap:4px;padding:12px 0;font-size:15px}.patterns button svg[data-v-619d963d]{width:70px;height:43px}.advice[data-v-619d963d]{grid-template-columns:1fr}.presets button[data-v-619d963d]{padding:6px 9px}label[data-v-619d963d]{font-size:16px}}.production[data-v-5e03fa55],.protection[data-v-5e03fa55]{display:grid;min-height:446px}.production[data-v-5e03fa55]{grid-template-columns:59% 41%}.protection[data-v-5e03fa55]{grid-template-columns:38% 62%}.diagram[data-v-5e03fa55],.example[data-v-5e03fa55],.case[data-v-5e03fa55],.levels[data-v-5e03fa55]{min-width:0;display:flex;flex-direction:column;justify-content:center}.diagram[data-v-5e03fa55]{padding:24px clamp(19px,2vw,28px);container-type:inline-size}.flow[data-v-5e03fa55],.lanes[data-v-5e03fa55]{display:grid;grid-template-columns:25% 35% 25%;justify-content:space-between}.flow span[data-v-5e03fa55]{position:relative;display:grid;place-items:center;text-align:center;padding:10px 2px;border:1px solid #cfcdfa;border-radius:9px;color:#39349e;background:#f4f3ff;font-weight:600;line-height:1.45;font-size:clamp(14px,2.8cqw,17px)}.flow span+span[data-v-5e03fa55]:before{content:"→";position:absolute;left:-43%;width:43%;text-align:center;top:50%;transform:translateY(-50%);color:#776fec;font-weight:400;font-size:clamp(16px,4.5cqw,26px)}.flow span[data-v-5e03fa55]:nth-child(2):before{left:-21.43%;width:21.43%}.flow span[data-v-5e03fa55]:nth-child(3):before{left:-30%;width:30%}.exit span[data-v-5e03fa55]{background:#ecf9f5;color:var(--mint);border-color:#a5d8c9}.exit span+span[data-v-5e03fa55]:before{color:#319682}.links[data-v-5e03fa55]{width:100%;height:clamp(40px,8.5cqw,55px);stroke:#cdd4e6;fill:none;stroke-linecap:round;stroke-linejoin:round}.links path[data-v-5e03fa55]{vector-effect:non-scaling-stroke;stroke-width:1.6}.links .chosen[data-v-5e03fa55]{stroke:var(--blue);stroke-width:2.3}.lanes[data-v-5e03fa55]{grid-template-columns:repeat(4,minmax(0,1fr))}.lanes button[data-v-5e03fa55],.levels button[data-v-5e03fa55]{border-radius:11px;border:1px solid var(--line);transition:background-color .15s,color .15s,border-color .15s}.lanes button[data-v-5e03fa55]{display:grid;place-items:center;align-content:center;gap:4px;min-height:116px;margin-inline:4%;font-size:clamp(14px,2.8cqw,17px);line-height:1.4}.lanes small[data-v-5e03fa55]{color:var(--sub);font-size:clamp(13px,2.35cqw,15px)}button svg[data-v-5e03fa55]{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.lanes svg[data-v-5e03fa55]{margin-bottom:5px}.lanes button[data-v-5e03fa55]:hover,.levels button[data-v-5e03fa55]:hover{border-color:var(--blue)}.lanes button[aria-pressed=true][data-v-5e03fa55],.lanes button[aria-pressed=true][data-v-5e03fa55]:hover{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 5px 12px #3a36ba21}.lanes [aria-pressed=true] small[data-v-5e03fa55]{color:#ecebff}.diagram .note[data-v-5e03fa55]{margin-top:22px;font-size:14px;text-align:center}.example[data-v-5e03fa55],.levels[data-v-5e03fa55]{background:#f1f3fb}.example[data-v-5e03fa55],.case[data-v-5e03fa55]{padding:24px clamp(24px,2.7vw,38px);font-size:clamp(17px,1.45vw,19px);line-height:1.75;color:#394a65}h2[data-v-5e03fa55]{font-size:clamp(23px,2vw,29px);line-height:1.47;color:var(--ink);margin:9px 0 12px}.example h2[data-v-5e03fa55]{text-indent:-.46em}.takeaway[data-v-5e03fa55]{color:var(--mint);padding-top:13px;margin-top:18px;border-top:1px solid #d1d9e9;font-size:17px}.takeaway b[data-v-5e03fa55]{display:block;font-size:15px;margin-bottom:4px}.nodes[data-v-5e03fa55]{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:.9fr 1.3fr;gap:6px 10px;font-size:15px}.nodes li[data-v-5e03fa55]{display:flex;gap:9px;align-items:center}.nodes li[data-v-5e03fa55]:before{content:"";width:7px;height:7px;flex-shrink:0;background:#7973e0;border-radius:2px}.levels[data-v-5e03fa55]{gap:9px;padding:28px}.levels button[data-v-5e03fa55]{display:flex;align-items:center;gap:clamp(13px,1.6vw,21px);padding:17px 19px;text-align:left;border-color:transparent;font-size:17px}.levels button[aria-pressed=true][data-v-5e03fa55]{color:var(--blue);background:#fff;border-color:#d6d5f6;box-shadow:0 4px 11px #23375e0a}.levels button b[data-v-5e03fa55]{font-size:21px;white-space:nowrap}.levels button span[data-v-5e03fa55]{color:var(--sub)}.record[data-v-5e03fa55]{padding:12px 20px 13px;border-left:3px solid #8c89f0;background:var(--base);margin:17px 0 13px}.record h3[data-v-5e03fa55]{font-size:15px;color:var(--blue);margin-bottom:4px}.record dl[data-v-5e03fa55],.record dd[data-v-5e03fa55]{margin:0}.record dl div[data-v-5e03fa55]{display:grid;grid-template-columns:90px 1fr;font-size:16px;line-height:1.9}.record dt[data-v-5e03fa55]{color:var(--sub)}.record dd[data-v-5e03fa55]{color:var(--ink);font-weight:550}@media (max-width:1060px){.production[data-v-5e03fa55]{grid-template-columns:58% 42%}.levels[data-v-5e03fa55]{padding:20px}.levels button[data-v-5e03fa55]{padding-inline:10px;font-size:16px}.levels button b[data-v-5e03fa55]{font-size:19px}.example[data-v-5e03fa55],.case[data-v-5e03fa55]{padding:22px}.nodes[data-v-5e03fa55]{font-size:14px}}@media (max-width:900px){.production[data-v-5e03fa55],.protection[data-v-5e03fa55]{grid-template-columns:minmax(0,1fr);min-height:0}.diagram[data-v-5e03fa55]{padding:21px 22px}.levels[data-v-5e03fa55]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}.levels button[data-v-5e03fa55]{justify-content:center;padding:10px 4px}}@media (max-width:600px){.diagram[data-v-5e03fa55]{padding:18px 9px}.diagram .note[data-v-5e03fa55]{margin:16px 6px 0;font-size:13px}.flow span[data-v-5e03fa55]{font-size:clamp(12px,3.5cqw,14px)}.links[data-v-5e03fa55]{height:33px}.lanes button[data-v-5e03fa55]{min-height:94px;gap:2px;font-size:clamp(12px,3.3cqw,14px);margin-inline:2%}.lanes small[data-v-5e03fa55]{font-size:clamp(11px,3cqw,13px)}button svg[data-v-5e03fa55]{width:23px;height:23px}.levels button[data-v-5e03fa55]{display:grid;grid-template-columns:auto auto;gap:3px 10px}.levels button b[data-v-5e03fa55]{font-size:17px}.levels button span[data-v-5e03fa55]{grid-column:1/-1;font-size:14px}.example[data-v-5e03fa55],.case[data-v-5e03fa55]{padding:20px 17px}.record[data-v-5e03fa55]{padding:12px}.record dl div[data-v-5e03fa55]{font-size:15px;grid-template-columns:72px 1fr}.hint[data-v-5e03fa55],.takeaway[data-v-5e03fa55]{font-size:16px}}@media (max-width:390px){.lanes small[data-v-5e03fa55]{display:none}.lanes button[data-v-5e03fa55]{min-height:83px}.lanes button b[data-v-5e03fa55]{max-width:4em;min-height:2.8em;display:grid;align-items:center}.nodes[data-v-5e03fa55]{font-size:13px}}.refund-lab[data-v-08dfe378],.refund-lab[data-v-08dfe378] *{box-sizing:border-box}.refund-lab[data-v-08dfe378]{display:grid;grid-template-columns:minmax(0,1.635fr) minmax(330px,1fr);width:100%;max-width:1148px;min-height:447px;border:1px solid #d7deec;border-radius:16px;background:#fff;color:#17243b;font:20px/1.5 Microsoft YaHei,PingFang SC,sans-serif;text-align:left}.refund-lab button[data-v-08dfe378],.refund-lab select[data-v-08dfe378]{background:#fff;border:1px solid #c9d2e4;border-radius:8px;padding:7px 14px;font:600 17px/1.4 Microsoft YaHei,PingFang SC,sans-serif;color:#334563;cursor:pointer;white-space:nowrap}.refund-lab button[data-v-08dfe378]:hover,.refund-lab button[data-v-08dfe378]:focus-visible,.refund-lab select[data-v-08dfe378]:focus-visible{outline:2px solid #908afa;outline-offset:2px}.refund-board[data-v-08dfe378]{background:radial-gradient(#dce2f2 .85px,transparent 1px) 0 0 / 19px 19px,#fafbff;border-right:1px solid #d7deec;border-radius:16px 0 0 16px;min-width:0;display:flex;flex-direction:column}.refund-tools[data-v-08dfe378],.refund-tools label[data-v-08dfe378],.refund-lab .rf-node[data-v-08dfe378],.rf-actions[data-v-08dfe378],.rf-legend[data-v-08dfe378],.rf-legend span[data-v-08dfe378]{display:flex;align-items:center;gap:12px}.refund-tools[data-v-08dfe378]{justify-content:space-between;height:81px;padding:0 22px;font-size:18px;color:#52617c}.refund-tools label[data-v-08dfe378]{margin:0}.refund-tools select[data-v-08dfe378]{width:248px;font-weight:500;color:#17243b}.refund-tools button[data-v-08dfe378]{color:#4c46d6}.refund-map[data-v-08dfe378]{width:100%;aspect-ratio:710 / 346;position:relative;container-type:inline-size;margin:auto 0 18px}.rf-wires[data-v-08dfe378]{width:100%;height:100%;position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}.rf-wires .moving[data-v-08dfe378]{stroke-dasharray:7 5;animation:rf-flow-08dfe378 1s linear infinite}@keyframes rf-flow-08dfe378{to{stroke-dashoffset:-24}}@media (prefers-reduced-motion: reduce){.rf-wires .moving[data-v-08dfe378]{animation:none}}.refund-lab .rf-node[data-v-08dfe378]{position:absolute;justify-content:center;width:25.352%;height:14.451%;color:#34415c;font-size:clamp(14px,2.68cqw,19px);border-radius:1.4cqw;padding:0;gap:1.5cqw}.refund-lab .rf-node svg[data-v-08dfe378]{width:3.1cqw;height:3.1cqw}.refund-lab .rf-node.active[data-v-08dfe378],.rf-actions .rf-primary[data-v-08dfe378]{background:#4c46d6;border-color:#4c46d6;color:#fff}.refund-lab .rf-node.active[data-v-08dfe378]{box-shadow:0 0 0 4px #e2dfff}.refund-lab .rf-node.done[data-v-08dfe378]{background:#effbf7;color:#087862;border-color:#7cc4b2}.refund-lab .rf-node.blocked[data-v-08dfe378]{background:#fff4df;color:#974d15;border-color:#b35e18}.refund-lab .rf-node.inspected[data-v-08dfe378]{outline:2px solid #908afa;outline-offset:3px}.rf-split[data-v-08dfe378],.rf-join[data-v-08dfe378],.rf-legend[data-v-08dfe378],.rf-tip[data-v-08dfe378]{position:absolute;color:#566582;font-size:clamp(12px,2.25cqw,16px)}.rf-split[data-v-08dfe378],.rf-join[data-v-08dfe378]{left:28.45%}.rf-split[data-v-08dfe378]{top:17.34%}.rf-join[data-v-08dfe378]{top:45.66%}.rf-legend[data-v-08dfe378]{top:83.53%;left:3.38%;gap:3.1cqw}.rf-legend span[data-v-08dfe378]{gap:8px}.rf-legend span[data-v-08dfe378]:before{content:"";width:10px;height:10px;border-radius:3px;background:#4c46d6}.rf-legend span.stopped[data-v-08dfe378]:before{background:#b35e18}.rf-legend span[data-v-08dfe378]:nth-child(2):before{background:#149681}.rf-legend span[data-v-08dfe378]:last-child:before{background:#fff;border:1px solid #94a6c1}.rf-tip[data-v-08dfe378]{top:92.2%;left:3.38%}.rf-trace[data-v-08dfe378]{padding:0 3.38% 12px;font-size:clamp(14px,1.4vw,17px);overflow-wrap:anywhere}.rf-trace>div[data-v-08dfe378]{display:grid;grid-template-columns:7% 36% 1fr;line-height:34px;border-bottom:1px solid #dce4f3}.rf-trace>div>span[data-v-08dfe378]:first-child{color:#687898}.rf-trace code[data-v-08dfe378]{background:none;border:none;color:#4c46d6;font:inherit;font-family:Consolas,monospace;padding:0}.refund-panel[data-v-08dfe378]{display:flex;flex-direction:column;padding:29px 30px 26px}.rf-type[data-v-08dfe378]{color:#4c46d6;font-size:17px;font-weight:600}.rf-type.halt[data-v-08dfe378]{color:#974d15}.refund-panel h3[data-v-08dfe378]{color:#17243b;font-size:29px;font-weight:700;margin:19px 0 12px;line-height:1.35}.refund-panel p[data-v-08dfe378]{color:#40516b;font-size:20px;line-height:1.7;margin:0;opacity:1;min-height:102px}.rf-evidence[data-v-08dfe378]{border-left:3px solid #726ae6;padding:0 0 0 15px;margin:23px 0 0;display:grid;gap:4px}.rf-evidence span[data-v-08dfe378]{font-size:17px;color:#586986}.rf-evidence strong[data-v-08dfe378]{font-size:20px;color:#182740;font-weight:600}.rf-actions[data-v-08dfe378]{flex-wrap:wrap;margin-top:auto;justify-content:flex-end}@media (max-width: 1148px){.refund-panel[data-v-08dfe378]{padding:22px}.refund-tools[data-v-08dfe378]{padding:0 14px}.refund-tools select[data-v-08dfe378]{width:auto;min-width:0;max-width:220px}.refund-panel p[data-v-08dfe378]{min-height:0;font-size:18px}.rf-actions[data-v-08dfe378]{padding-top:16px}}@media (max-width: 900px){.refund-lab[data-v-08dfe378]{grid-template-columns:minmax(0,1fr);min-height:0;height:auto}.refund-board[data-v-08dfe378]{border-radius:16px 16px 0 0;border-right:0;border-bottom:1px solid #d7deec}.refund-map[data-v-08dfe378]{max-width:710px;margin:0 auto 15px}.refund-tools[data-v-08dfe378]{height:auto;min-height:62px;padding:12px;flex-wrap:wrap;gap:8px}.refund-tools label[data-v-08dfe378]{font-size:15px;gap:7px;max-width:100%}.refund-tools select[data-v-08dfe378],.refund-tools button[data-v-08dfe378]{padding:6px 9px;font-size:15px}.refund-panel h3[data-v-08dfe378]{margin:8px 0;font-size:24px}.rf-evidence[data-v-08dfe378]{margin-top:15px}.rf-actions[data-v-08dfe378]:empty{display:none}.rf-type[data-v-08dfe378],.rf-evidence span[data-v-08dfe378]{font-size:15px}.rf-evidence strong[data-v-08dfe378]{font-size:18px}}@media (max-width: 520px){.refund-lab .rf-node[data-v-08dfe378]{font-size:clamp(11px,3.35cqw,15px)}.refund-lab .rf-node svg[data-v-08dfe378]{display:none}.refund-lab .rf-node.active[data-v-08dfe378]{box-shadow:0 0 0 2px #e2dfff}.rf-split[data-v-08dfe378],.rf-join[data-v-08dfe378],.rf-legend[data-v-08dfe378],.rf-tip[data-v-08dfe378]{font-size:clamp(10px,2.9cqw,13px)}.rf-split[data-v-08dfe378]{top:16.9%}.rf-join[data-v-08dfe378]{top:45%}.rf-legend[data-v-08dfe378]{gap:2.5cqw}.rf-legend span[data-v-08dfe378]{gap:4px}.rf-legend span[data-v-08dfe378]:before{width:6px;height:6px;border-radius:2px}.rf-trace>div[data-v-08dfe378]{grid-template-columns:30px 1fr;padding:6px 0;line-height:1.55}.rf-trace>div>span[data-v-08dfe378]:last-child{grid-column:2}.refund-panel[data-v-08dfe378]{padding:16px}.refund-panel p[data-v-08dfe378]{font-size:16px}.rf-actions[data-v-08dfe378]{flex-wrap:wrap}.rf-actions button[data-v-08dfe378]{font-size:15px;padding:6px 10px}}.limits-lab[data-v-bceec6ec]{display:grid;box-sizing:border-box;max-width:1148px;grid-template-columns:minmax(330px,38%) minmax(0,1fr);background:#fff;color:#17243b;font:16px/1.55 system-ui,PingFang SC,Microsoft YaHei,sans-serif;font-variant-numeric:tabular-nums;border:1px solid #dde2ed;border-radius:16px;overflow:hidden}.limits-lab[data-v-bceec6ec] *{box-sizing:border-box}.limits-lab h3[data-v-bceec6ec],.limits-lab p[data-v-bceec6ec],.limits-lab ol[data-v-bceec6ec]{margin:0;letter-spacing:0}.limits-lab h3[data-v-bceec6ec]{font-size:21px;line-height:1.4;font-weight:700}.limits-lab ol[data-v-bceec6ec]{list-style:none;padding:0}.controls[data-v-bceec6ec],.result[data-v-bceec6ec]{display:flex;flex-direction:column;min-width:0;padding:24px clamp(22px,2.45vw,32px)}.controls[data-v-bceec6ec]{background:#f8f9fd;border-right:1px solid #dde2ed}.limits-lab input[data-v-bceec6ec],.limits-lab button[data-v-bceec6ec],.limits-lab select[data-v-bceec6ec]{font:inherit;accent-color:#4c46d6}.limits-lab button[data-v-bceec6ec],.limits-lab select[data-v-bceec6ec],.slider input[data-v-bceec6ec]{cursor:pointer}.limits-lab[data-v-bceec6ec] :focus-visible{outline:3px solid #8179ef;outline-offset:3px}.limits-lab .hint[data-v-bceec6ec],.limits-lab .note[data-v-bceec6ec],.status span[data-v-bceec6ec]{font-size:14px;color:#55647c}.limits-lab .hint[data-v-bceec6ec]{margin-top:8px}.scenario[data-v-bceec6ec]{display:grid;gap:6px;font-size:15px;margin:15px 0 3px}.limits-lab select[data-v-bceec6ec],.limits-lab button[data-v-bceec6ec],.target input[data-v-bceec6ec]{background:#fff;color:#17243b;border:1px solid #cbd3e4;border-radius:8px}.limits-lab select[data-v-bceec6ec]{width:100%;padding:8px}.slider[data-v-bceec6ec]{display:block;font-size:15px;margin-top:16px}.slider span[data-v-bceec6ec],.status[data-v-bceec6ec],.actions[data-v-bceec6ec]{display:flex;justify-content:space-between;align-items:center;gap:12px}.slider b[data-v-bceec6ec],.status .reset[data-v-bceec6ec]{color:#4c46d6}.slider input[data-v-bceec6ec]{display:block;width:100%;height:19px;margin:6px 0 0;padding:0}.actions[data-v-bceec6ec]{margin-top:auto;padding-top:24px}.limits-lab button[data-v-bceec6ec]{padding:9px 17px;font-size:15px;font-weight:600}.limits-lab button[data-v-bceec6ec]:not(:disabled):hover{border-color:#4c46d6}.limits-lab .primary[data-v-bceec6ec]{background:#4c46d6;color:#fff;border-color:#4c46d6;flex:1}.limits-lab .primary[data-v-bceec6ec]:disabled{opacity:.48;cursor:default}.status[data-v-bceec6ec]{flex-wrap:wrap}.status .reset[data-v-bceec6ec]{background:transparent;border:0;padding:2px 0;font-size:14px}.status .reset[data-v-bceec6ec]:hover{text-decoration:underline}.limits-lab .good[data-v-bceec6ec]{color:#087862}.limits-lab .warn[data-v-bceec6ec]{color:#b24a1d}.cycle[data-v-bceec6ec]{margin:28px 0 22px}.path[data-v-bceec6ec]{display:flex;align-items:center;justify-content:space-between}.path li[data-v-bceec6ec]{position:relative;width:15%;padding:10px 0;text-align:center;font-weight:600;font-size:16px;background:#f5f7fc;color:#394960;border-radius:8px;border:1px solid #dce2ee}.path li[data-v-bceec6ec]:not(:last-child):after{content:"→";position:absolute;left:100%;top:50%;transform:translateY(-50%);width:45%;text-align:center;color:#8492ac;font-weight:400}.path .active[data-v-bceec6ec]{border-color:#4c46d6;background:#eeedff;color:#4c46d6}.path .good[data-v-bceec6ec]{border-color:#77c5ad;background:#f1fbf7}.path .warn[data-v-bceec6ec]{border-color:#e8b59c;background:#fff7ef}.return[data-v-bceec6ec]{position:relative;width:63.75%;margin-left:28.75%;height:29px;border:dashed #a4aed0;border-width:0 1px 1px;border-radius:0 0 8px 8px;text-align:center;color:#536283}.return span[data-v-bceec6ec]{position:relative;top:15px;background:#fff;padding:0 7px;font-size:13px}.return[data-v-bceec6ec]:before{position:absolute;content:"";left:-5px;top:1px;border:5px solid transparent;border-bottom:7px solid #a4aed0;border-top:none}.running .return[data-v-bceec6ec]{border-color:#4c46d6;color:#4c46d6}.running .return[data-v-bceec6ec]:before{border-bottom-color:#4c46d6}.stopped .return[data-v-bceec6ec]{border-color:transparent}.stopped .return[data-v-bceec6ec]:before{display:none}.limits-lab .explain[data-v-bceec6ec]{min-height:3.3em;margin-top:9px}.limits-lab .rounds[data-v-bceec6ec]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 20px;gap:9px 14px;font-size:14px}.rounds li[data-v-bceec6ec]{border-top:1px solid #dde2ed;padding-top:7px;display:flex;justify-content:space-between;color:#78849a}.rounds .used[data-v-bceec6ec]{color:#17243b;border-color:#a9b2d3}.limits-lab .note[data-v-bceec6ec]{margin-top:auto;padding-top:12px;border-top:1px solid #dde2ed}.metrics .slider[data-v-bceec6ec]{margin-top:16px}.rules[data-v-bceec6ec]{margin:15px 0}.rule[data-v-bceec6ec]{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:8px;min-height:48px}.rule+.rule[data-v-bceec6ec]{border-top:1px solid #edf0f6}.rule b[data-v-bceec6ec]{font-size:14px}.target[data-v-bceec6ec]{display:flex;gap:7px;align-items:center;font-size:15px}.target input[data-v-bceec6ec]{width:84px;padding:4px 7px;text-align:right}.target input[aria-invalid=true][data-v-bceec6ec]{border-color:#b24a1d}@media (max-width: 900px){.limits-lab[data-v-bceec6ec]{grid-template-columns:minmax(0,1fr)}.controls[data-v-bceec6ec]{border-right:0;border-bottom:1px solid #dde2ed}}@media (max-width: 580px){.controls[data-v-bceec6ec],.result[data-v-bceec6ec]{padding:18px 16px}.limits-lab h3[data-v-bceec6ec]{font-size:19px}.status[data-v-bceec6ec]{gap:7px}.path li[data-v-bceec6ec]{font-size:13px}.path li[data-v-bceec6ec]:not(:last-child):after{font-size:12px}.return span[data-v-bceec6ec]{font-size:11px;padding:0 3px}.limits-lab .rounds[data-v-bceec6ec]{grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px}.rule[data-v-bceec6ec]{grid-template-columns:36px 1fr auto;font-size:14px;gap:6px}.target[data-v-bceec6ec]{gap:4px;font-size:13px}.target input[data-v-bceec6ec]{width:66px}}@media (max-width: 345px){.return span[data-v-bceec6ec]{display:inline-block;top:13px;max-width:105px}.cycle[data-v-bceec6ec]{margin-bottom:32px}.rule[data-v-bceec6ec]{grid-template-columns:1fr auto}.rule b[data-v-bceec6ec]{grid-column:2}.rule span[data-v-bceec6ec]{grid-area:1/1}.target[data-v-bceec6ec]{grid-column:1/-1;justify-content:flex-end}}.hint[data-v-0f467eee]{overflow-wrap:anywhere}.choices button span[data-v-0f467eee]:last-child{margin-left:auto}.verdict[data-v-0f467eee]{display:flex;justify-content:center;gap:15px;color:#aa421e;margin-top:16px;grid-column:1/-1;font-weight:600}.pass[data-v-0f467eee]{color:var(--mint)}.resources[data-v-0f467eee]{padding:23px 6%;background:#f1f3fb;display:grid;align-content:center}.resources h3[data-v-0f467eee]{margin-bottom:12px}.resources button[data-v-0f467eee]{display:flex;justify-content:space-between;gap:12px;padding:8px 0;text-align:left;border-bottom:1px solid var(--line)}.resources a[data-v-0f467eee]{color:var(--blue);font-size:14px;margin-top:18px}@media (max-width:900px){.choices button span[data-v-0f467eee]:last-child{width:100%}.verdict[data-v-0f467eee]{font-size:14px}}.guide-reader[data-v-28d83866]{--ink:#17243b;--blue:#4c46d6;--muted:#576783;--line:#dde2ed;--bg:#f8f9fd;width:min(1220px,96vw);height:min(92dvh,1100px);max-width:none;max-height:none;box-sizing:border-box;border:0;border-radius:18px;padding:0;margin:auto;background:#fff;color:var(--ink);text-align:left;overflow:hidden;font:16px/1.65 Segoe UI,PingFang SC,Microsoft YaHei,sans-serif;box-shadow:0 30px 90px #111a3330;overscroll-behavior:contain}.guide-reader[open][data-v-28d83866]{display:flex;flex-direction:column}.guide-reader[data-v-28d83866]::backdrop{background:#101d38aa;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.guide-reader[data-v-28d83866] *{box-sizing:border-box}button[data-v-28d83866],select[data-v-28d83866],input[data-v-28d83866]{color:inherit;font:inherit}button[data-v-28d83866],select[data-v-28d83866],input[type=checkbox][data-v-28d83866],label[data-v-28d83866]{cursor:pointer}button[data-v-28d83866]{padding:7px 10px;border:0;border-radius:7px;background:none;color:var(--muted)}button[data-v-28d83866]:disabled{opacity:.42;cursor:default}button[data-v-28d83866]:hover:not(:disabled),button[aria-pressed=true][data-v-28d83866],button[aria-current][data-v-28d83866]{background:#eeedfc;color:var(--blue)}button[data-v-28d83866]:focus-visible,input[data-v-28d83866]:focus-visible,a[data-v-28d83866]:focus-visible,select[data-v-28d83866]:focus-visible{outline:2px solid var(--blue);outline-offset:1px}a[data-v-28d83866]{color:var(--blue);text-decoration:none}a[data-v-28d83866]:hover{text-decoration:underline}header[data-v-28d83866]{display:flex;gap:9px;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);font-size:15px}header a[data-v-28d83866]{margin-left:auto}header button[data-v-28d83866]{font-weight:600}.quit[data-v-28d83866]{font-size:28px;line-height:1;padding:4px 10px}.reader-body[data-v-28d83866]{display:grid;grid-template-columns:minmax(245px,26%) minmax(0,1fr);flex:1;min-height:0}aside[data-v-28d83866]{display:flex;flex-direction:column;gap:13px;min-height:0;min-width:0;padding:20px 15px;background:var(--bg);border-right:1px solid var(--line)}aside input[type=search][data-v-28d83866],aside select[data-v-28d83866]{width:100%;min-width:0;padding:9px 12px;border:1px solid #cbd4e4;border-radius:8px;background:#fff}aside select[data-v-28d83866]{display:none}nav[data-v-28d83866],article[data-v-28d83866],.tasks[data-v-28d83866],.check-controls[data-v-28d83866]{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c7cfe0 transparent}nav button[data-v-28d83866]{display:flex;width:100%;gap:10px;align-items:baseline;font-size:15px;text-align:left;overflow-wrap:anywhere}nav button span[data-v-28d83866]:first-child{font:14px Consolas,monospace}small[data-v-28d83866]{font-size:14px;color:var(--muted);font-weight:400}nav small[data-v-28d83866]{display:block;margin-top:4px;font-size:13px}article[data-v-28d83866],.tasks[data-v-28d83866]{padding:0 clamp(24px,5vw,65px) 70px;font-size:17px;line-height:1.95;outline:none;overflow-wrap:anywhere}section[data-v-28d83866]{padding:32px 0 16px;border-bottom:1px solid var(--line)}section[data-v-28d83866]:last-child{border-bottom:0}.credit[data-v-28d83866]{font-size:15px;color:var(--muted)}article[data-v-28d83866] h1,article[data-v-28d83866] h2,article[data-v-28d83866] h3,article[data-v-28d83866] h4,.tasks h2[data-v-28d83866],.check-controls h2[data-v-28d83866]{font-weight:650;line-height:1.45;margin:0 0 15px}article[data-v-28d83866] h1{font-size:clamp(26px,3vw,35px)}article[data-v-28d83866] h2,.tasks h2[data-v-28d83866]{font-size:25px}article[data-v-28d83866] h3{font-size:21px;margin-top:28px}article[data-v-28d83866] h4{font-size:18px;margin-top:20px}article[data-v-28d83866] p,article[data-v-28d83866] ul,article[data-v-28d83866] ol{margin:14px 0}article[data-v-28d83866] ul,article[data-v-28d83866] ol{padding-left:26px;list-style:disc}article[data-v-28d83866] ol{list-style:decimal}article[data-v-28d83866] li::marker{color:var(--blue)}article[data-v-28d83866] mark{background:#ffe497;color:var(--ink)}article[data-v-28d83866] code{font:15px/1.65 Consolas,Microsoft YaHei,monospace;color:#423bc0;background:#f1f0ff;padding:2px 5px;border-radius:4px}article[data-v-28d83866] pre{margin:0 0 20px;padding:19px;background:var(--ink);border-radius:10px 0 10px 10px;overflow:auto;white-space:pre;line-height:1.55}article[data-v-28d83866] pre code{padding:0;color:#e2ebfa;background:none}article[data-v-28d83866] .copy-code{display:block;margin:15px 0 0 auto;color:#e2ebfa;background:var(--ink);border:0;border-radius:7px 7px 0 0;padding:6px 12px 0;cursor:pointer;font-family:inherit;font-size:14px;line-height:1.5}article[data-v-28d83866] table{display:block;overflow:auto;border-collapse:collapse;font-size:15px;line-height:1.7}article[data-v-28d83866] th,article[data-v-28d83866] td{padding:10px 13px;border-bottom:1px solid var(--line);min-width:105px;vertical-align:top}article[data-v-28d83866] th{background:#f3f3fd}.check-controls[data-v-28d83866]{padding:26px 21px}.check-controls h2[data-v-28d83866]{font-size:21px}.check-controls strong[data-v-28d83866]{color:#087862}.check-controls .export[data-v-28d83866]{background:var(--blue);color:#fff}progress[data-v-28d83866]{width:100%;height:11px;accent-color:#087862}label[data-v-28d83866]{display:flex;align-items:flex-start;gap:12px;padding:10px 0}input[type=checkbox][data-v-28d83866]{width:18px;height:18px;flex-shrink:0;margin:6px 0 0;accent-color:#087862}.tasks h2[data-v-28d83866]{display:flex;align-items:center;justify-content:space-between}.tasks label[data-v-28d83866]:hover{color:var(--blue)}@media (max-width:740px){.guide-reader[data-v-28d83866]{height:100dvh;width:100vw;border-radius:0;font-size:15px}header[data-v-28d83866]{padding:9px;gap:3px;font-size:14px}header button[data-v-28d83866]{padding:7px}.print[data-v-28d83866]{display:none}.reader-body[data-v-28d83866]{display:flex;flex-direction:column}aside[data-v-28d83866]{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:10px;gap:7px;border:0;border-bottom:1px solid var(--line);flex-shrink:0}aside small[data-v-28d83866]{grid-row:2;grid-column:1/-1}aside select[data-v-28d83866]{display:block}nav[data-v-28d83866]{display:none}article[data-v-28d83866],.tasks[data-v-28d83866]{padding:0 18px 45px;font-size:16px}article[data-v-28d83866] h2,.tasks h2[data-v-28d83866]{font-size:22px}article[data-v-28d83866] pre code{font-size:13px}.check-controls[data-v-28d83866]{padding:13px;font-size:14px;max-height:40dvh}.check-controls h2[data-v-28d83866],.check-controls progress[data-v-28d83866]{display:none}.check-controls label[data-v-28d83866]{padding:0;align-items:center}.check-controls small[data-v-28d83866]{grid-row:3}input[type=checkbox][data-v-28d83866]{margin-top:3px}}*{box-sizing:border-box}:root{--ink:#17243b;--sub:#52627b;--line:#dae0ed;--blue:#4c46d6;--tint:#eeedff;--mint:#087862;--base:#f8f9fd;font-family:Segoe UI,Microsoft YaHei,PingFang SC,sans-serif;color:var(--ink);background:var(--base);font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums}body,h1,h2,h3,p{margin:0}body:has(dialog[open]){overflow:hidden}button,input,select{font:inherit;color:inherit;accent-color:var(--blue)}button,a,select,input[type=range],input[type=checkbox]{cursor:pointer;touch-action:manipulation}button{padding:0;background:transparent;border:none}button:disabled{cursor:default;opacity:.5}button:hover:not(:disabled),a:hover{color:var(--blue)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #958ffd;outline-offset:3px}a{text-decoration:none;color:inherit}code,kbd,.mono{font-family:Consolas,monospace;overflow-wrap:anywhere}kbd{display:inline-block;font-size:12px;padding:0 6px;background:#fff;line-height:20px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px}button svg,.brand svg{flex-shrink:0}.container{width:min(1148px,92vw);margin-inline:auto}.top{position:sticky;z-index:20;top:0;background:#fff;border-bottom:1px solid var(--line)}.row,.nav,.nav nav,.nav .tools,.nav button,.pagehead{display:flex;align-items:center}.spread,.pagehead,.nav{justify-content:space-between}.nav{height:68px;gap:clamp(23px,4vw,60px)}.nav .brand{font-size:19px;font-weight:700;gap:11px}.nav nav{height:100%;gap:30px;color:var(--sub)}.nav nav button{height:100%;font-size:15px;font-weight:550}.nav .nav-active{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}.nav .tools{margin-left:auto;gap:24px;font-size:14px;color:var(--sub)}.tools button{gap:9px;padding:6px 12px;border-radius:8px;background:var(--base);border:1px solid var(--line)}.pagehead{gap:15px;padding:24px 0}.pagehead h2{font-size:clamp(29px,3.05vw,41px);letter-spacing:-.7px;line-height:1.32;margin:7px 0 0}.read-source,.kicker{color:var(--blue);font-size:15px;font-weight:600}.kicker{letter-spacing:1.2px}.read-source:hover{text-decoration:underline;text-underline-offset:4px}.note{font-size:15px;line-height:1.75;color:var(--sub)}.go{border-radius:9px;background:#fff;border:1px solid #cfd6e4;padding:9px 18px;font-weight:550;color:var(--ink);white-space:nowrap}.go:hover{border-color:var(--blue)}.go.next{background:var(--blue);border-color:var(--blue);color:#fff;padding:10px 27px}.go.next:hover{color:#fff;background:#382fae}.directory{color:var(--ink);width:min(94vw,870px);max-height:87svh;border:0;padding:28px;border-radius:15px}.directory::backdrop{background:#111b36a3}.chapters{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:18px 0}.chapters button{display:flex;gap:13px;text-align:left;padding:10px 9px;font-size:16px;border-radius:6px}.chapters button:hover,.chapters button[aria-current]{background:var(--tint);color:var(--blue)}.chapters i{font-style:normal;color:var(--blue)}.sheet{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:415px}.split{display:grid;grid-template-columns:1fr 1fr}.split>*{min-width:0}.copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:15px;padding:clamp(24px,3.1vw,48px)}.copy h2{font-size:clamp(24px,2.3vw,32px);line-height:1.4}.copy p{font-size:19px;line-height:1.85;color:#394a65}.copy .hint,.hint{font-size:17px;color:var(--mint);line-height:1.72}.choices{display:grid;align-content:center;padding:23px 26px;background:#f1f3fb;gap:6px}.choices button{text-align:left;padding:14px 19px;display:flex;align-items:center;gap:17px;border-radius:9px;line-height:1.4;font-size:19px}.choices .selected,.choices button:hover{background:#fff;color:var(--blue);box-shadow:0 2px 9px #3340650b}.choices button span{font-size:15px;color:var(--sub)}.choices button b{font-weight:600}.choices .selected span,.accent{color:var(--blue)}@media (max-height:780px) and (min-width:901px){.nav{height:58px}.pagehead{padding:15px 0 18px}.pagehead h2{font-size:34px}}@media (max-width:900px){.nav,.nav nav{gap:18px}.nav .brand{font-size:17px}.tools kbd{display:none}.split{grid-template-columns:1fr}.sheet{min-height:0}.pagehead{flex-wrap:wrap;gap:7px;padding:18px 0}.choices{padding:14px;grid-template-columns:1fr 1fr}.choices button{padding:10px;font-size:16px;gap:9px;flex-wrap:wrap}.copy p{font-size:17px}}@media (max-width:735px){.container{width:93vw}.nav{display:grid;grid-template-columns:1fr auto;grid-template-rows:54px 41px;height:auto;gap:0}.nav .tools{grid-area:1/2;gap:12px}.nav .tools button{padding:5px;font-size:0;gap:0}.nav nav{grid-column:1/-1;justify-content:space-around}.pagehead h2{font-size:26px}.chapters{grid-template-columns:1fr}.directory{padding:18px}.copy{padding:20px}.copy .hint{font-size:16px}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.reading{height:3px;position:absolute;bottom:-2px;background:var(--blue);width:100%;transform-origin:left}main>article{scroll-margin-top:75px}.topic{margin-bottom:44px;padding-top:15px;border-top:1px solid var(--line)}.sources{display:flex;gap:12px;flex-wrap:wrap}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--sub);font-size:14px;gap:12px}@media (max-width:735px){main>article{scroll-margin-top:100px}.topic{margin-bottom:24px;padding-top:5px}.go,.go.next{padding:9px 13px}.choices button{font-size:15px}.choices button span{font-size:13px}}
+</style></head>
+  <body>
+    <div id="app"></div>
+    <script>(function(){"use strict";/**
+* @vue/shared v3.5.13
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**//*! #__NO_SIDE_EFFECTS__ */function jn(e){const t=Object.create(null);for(const n of e.split(","))t[n]=1;return n=>n in t}const oe={},mt=[],He=()=>{},Li=()=>!1,rn=e=>e.charCodeAt(0)===111&&e.charCodeAt(1)===110&&(e.charCodeAt(2)>122||e.charCodeAt(2)<97),Kn=e=>e.startsWith("onUpdate:"),ke=Object.assign,Un=(e,t)=>{const n=e.indexOf(t);n>-1&&e.splice(n,1)},Hi=Object.prototype.hasOwnProperty,se=(e,t)=>Hi.call(e,t),D=Array.isArray,_t=e=>Et(e)==="[object Map]",bt=e=>Et(e)==="[object Set]",As=e=>Et(e)==="[object Date]",W=e=>typeof e=="function",pe=e=>typeof e=="string",Ve=e=>typeof e=="symbol",fe=e=>e!==null&&typeof e=="object",Es=e=>(fe(e)||W(e))&&W(e.then)&&W(e.catch),Rs=Object.prototype.toString,Et=e=>Rs.call(e),Vi=e=>Et(e).slice(8,-1),Os=e=>Et(e)==="[object Object]",Bn=e=>pe(e)&&e!=="NaN"&&e[0]!=="-"&&""+parseInt(e,10)===e,Rt=jn(",key,ref,ref_for,ref_key,onVnodeBeforeMount,onVnodeMounted,onVnodeBeforeUpdate,onVnodeUpdated,onVnodeBeforeUnmount,onVnodeUnmounted"),un=e=>{const t=Object.create(null);return n=>t[n]||(t[n]=e(n))},Di=/-(\w)/g,Oe=un(e=>e.replace(Di,(t,n)=>n?n.toUpperCase():"")),ji=/\B([A-Z])/g,lt=un(e=>e.replace(ji,"-$1").toLowerCase()),cn=un(e=>e.charAt(0).toUpperCase()+e.slice(1)),Wn=un(e=>e?`on${cn(e)}`:""),it=(e,t)=>!Object.is(e,t),an=(e,...t)=>{for(let n=0;n<e.length;n++)e[n](...t)},Is=(e,t,n,s=!1)=>{Object.defineProperty(e,t,{configurable:!0,enumerable:!1,writable:s,value:n})},fn=e=>{const t=parseFloat(e);return isNaN(t)?e:t};let Ps;const dn=()=>Ps||(Ps=typeof globalThis<"u"?globalThis:typeof self<"u"?self:typeof window<"u"?window:typeof global<"u"?global:{});function yt(e){if(D(e)){const t={};for(let n=0;n<e.length;n++){const s=e[n],l=pe(s)?Wi(s):yt(s);if(l)for(const i in l)t[i]=l[i]}return t}else if(pe(e)||fe(e))return e}const Ki=/;(?![^(]*\))/g,Ui=/:([^]+)/,Bi=/\/\*[^]*?\*\//g;function Wi(e){const t={};return e.replace(Bi,"").split(Ki).forEach(n=>{if(n){const s=n.split(Ui);s.length>1&&(t[s[0].trim()]=s[1].trim())}}),t}function ve(e){let t="";if(pe(e))t=e;else if(D(e))for(let n=0;n<e.length;n++){const s=ve(e[n]);s&&(t+=s+" ")}else if(fe(e))for(const n in e)e[n]&&(t+=n+" ");return t.trim()}const Gi=jn("itemscope,allowfullscreen,formnovalidate,ismap,nomodule,novalidate,readonly");function Ns(e){return!!e||e===""}function zi(e,t){if(e.length!==t.length)return!1;let n=!0;for(let s=0;n&&s<e.length;s++)n=Ot(e[s],t[s]);return n}function Ot(e,t){if(e===t)return!0;let n=As(e),s=As(t);if(n||s)return n&&s?e.getTime()===t.getTime():!1;if(n=Ve(e),s=Ve(t),n||s)return e===t;if(n=D(e),s=D(t),n||s)return n&&s?zi(e,t):!1;if(n=fe(e),s=fe(t),n||s){if(!n||!s)return!1;const l=Object.keys(e).length,i=Object.keys(t).length;if(l!==i)return!1;for(const o in e){const r=e.hasOwnProperty(o),c=t.hasOwnProperty(o);if(r&&!c||!r&&c||!Ot(e[o],t[o]))return!1}}return String(e)===String(t)}function Gn(e,t){return e.findIndex(n=>Ot(n,t))}const Fs=e=>!!(e&&e.__v_isRef===!0),_=e=>pe(e)?e:e==null?"":D(e)||fe(e)&&(e.toString===Rs||!W(e.toString))?Fs(e)?_(e.value):JSON.stringify(e,Ls,2):String(e),Ls=(e,t)=>Fs(t)?Ls(e,t.value):_t(t)?{[`Map(${t.size})`]:[...t.entries()].reduce((n,[s,l],i)=>(n[zn(s,i)+" =>"]=l,n),{})}:bt(t)?{[`Set(${t.size})`]:[...t.values()].map(n=>zn(n))}:Ve(t)?zn(t):fe(t)&&!D(t)&&!Os(t)?String(t):t,zn=(e,t="")=>{var n;return Ve(e)?`Symbol(${(n=e.description)!=null?n:t})`:e};/**
+* @vue/reactivity v3.5.13
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/let Te;class Ji{constructor(t=!1){this.detached=t,this._active=!0,this.effects=[],this.cleanups=[],this._isPaused=!1,this.parent=Te,!t&&Te&&(this.index=(Te.scopes||(Te.scopes=[])).push(this)-1)}get active(){return this._active}pause(){if(this._active){this._isPaused=!0;let t,n;if(this.scopes)for(t=0,n=this.scopes.length;t<n;t++)this.scopes[t].pause();for(t=0,n=this.effects.length;t<n;t++)this.effects[t].pause()}}resume(){if(this._active&&this._isPaused){this._isPaused=!1;let t,n;if(this.scopes)for(t=0,n=this.scopes.length;t<n;t++)this.scopes[t].resume();for(t=0,n=this.effects.length;t<n;t++)this.effects[t].resume()}}run(t){if(this._active){const n=Te;try{return Te=this,t()}finally{Te=n}}}on(){Te=this}off(){Te=this.parent}stop(t){if(this._active){this._active=!1;let n,s;for(n=0,s=this.effects.length;n<s;n++)this.effects[n].stop();for(this.effects.length=0,n=0,s=this.cleanups.length;n<s;n++)this.cleanups[n]();if(this.cleanups.length=0,this.scopes){for(n=0,s=this.scopes.length;n<s;n++)this.scopes[n].stop(!0);this.scopes.length=0}if(!this.detached&&this.parent&&!t){const l=this.parent.scopes.pop();l&&l!==this&&(this.parent.scopes[this.index]=l,l.index=this.index)}this.parent=void 0}}}function Yi(){return Te}let re;const Jn=new WeakSet;class Hs{constructor(t){this.fn=t,this.deps=void 0,this.depsTail=void 0,this.flags=5,this.next=void 0,this.cleanup=void 0,this.scheduler=void 0,Te&&Te.active&&Te.effects.push(this)}pause(){this.flags|=64}resume(){this.flags&64&&(this.flags&=-65,Jn.has(this)&&(Jn.delete(this),this.trigger()))}notify(){this.flags&2&&!(this.flags&32)||this.flags&8||Ds(this)}run(){if(!(this.flags&1))return this.fn();this.flags|=2,Ws(this),js(this);const t=re,n=Ne;re=this,Ne=!0;try{return this.fn()}finally{Ks(this),re=t,Ne=n,this.flags&=-3}}stop(){if(this.flags&1){for(let t=this.deps;t;t=t.nextDep)Qn(t);this.deps=this.depsTail=void 0,Ws(this),this.onStop&&this.onStop(),this.flags&=-2}}trigger(){this.flags&64?Jn.add(this):this.scheduler?this.scheduler():this.runIfDirty()}runIfDirty(){Xn(this)&&this.run()}get dirty(){return Xn(this)}}let Vs=0,It,Pt;function Ds(e,t=!1){if(e.flags|=8,t){e.next=Pt,Pt=e;return}e.next=It,It=e}function Yn(){Vs++}function Zn(){if(--Vs>0)return;if(Pt){let t=Pt;for(Pt=void 0;t;){const n=t.next;t.next=void 0,t.flags&=-9,t=n}}let e;for(;It;){let t=It;for(It=void 0;t;){const n=t.next;if(t.next=void 0,t.flags&=-9,t.flags&1)try{t.trigger()}catch(s){e||(e=s)}t=n}}if(e)throw e}function js(e){for(let t=e.deps;t;t=t.nextDep)t.version=-1,t.prevActiveLink=t.dep.activeLink,t.dep.activeLink=t}function Ks(e){let t,n=e.depsTail,s=n;for(;s;){const l=s.prevDep;s.version===-1?(s===n&&(n=l),Qn(s),Zi(s)):t=s,s.dep.activeLink=s.prevActiveLink,s.prevActiveLink=void 0,s=l}e.deps=t,e.depsTail=n}function Xn(e){for(let t=e.deps;t;t=t.nextDep)if(t.dep.version!==t.version||t.dep.computed&&(Us(t.dep.computed)||t.dep.version!==t.version))return!0;return!!e._dirty}function Us(e){if(e.flags&4&&!(e.flags&16)||(e.flags&=-17,e.globalVersion===Nt))return;e.globalVersion=Nt;const t=e.dep;if(e.flags|=2,t.version>0&&!e.isSSR&&e.deps&&!Xn(e)){e.flags&=-3;return}const n=re,s=Ne;re=e,Ne=!0;try{js(e);const l=e.fn(e._value);(t.version===0||it(l,e._value))&&(e._value=l,t.version++)}catch(l){throw t.version++,l}finally{re=n,Ne=s,Ks(e),e.flags&=-3}}function Qn(e,t=!1){const{dep:n,prevSub:s,nextSub:l}=e;if(s&&(s.nextSub=l,e.prevSub=void 0),l&&(l.prevSub=s,e.nextSub=void 0),n.subs===e&&(n.subs=s,!s&&n.computed)){n.computed.flags&=-5;for(let i=n.computed.deps;i;i=i.nextDep)Qn(i,!0)}!t&&!--n.sc&&n.map&&n.map.delete(n.key)}function Zi(e){const{prevDep:t,nextDep:n}=e;t&&(t.nextDep=n,e.prevDep=void 0),n&&(n.prevDep=t,e.nextDep=void 0)}let Ne=!0;const Bs=[];function Ye(){Bs.push(Ne),Ne=!1}function Ze(){const e=Bs.pop();Ne=e===void 0?!0:e}function Ws(e){const{cleanup:t}=e;if(e.cleanup=void 0,t){const n=re;re=void 0;try{t()}finally{re=n}}}let Nt=0;class Xi{constructor(t,n){this.sub=t,this.dep=n,this.version=n.version,this.nextDep=this.prevDep=this.nextSub=this.prevSub=this.prevActiveLink=void 0}}class es{constructor(t){this.computed=t,this.version=0,this.activeLink=void 0,this.subs=void 0,this.map=void 0,this.key=void 0,this.sc=0}track(t){if(!re||!Ne||re===this.computed)return;let n=this.activeLink;if(n===void 0||n.sub!==re)n=this.activeLink=new Xi(re,this),re.deps?(n.prevDep=re.depsTail,re.depsTail.nextDep=n,re.depsTail=n):re.deps=re.depsTail=n,Gs(n);else if(n.version===-1&&(n.version=this.version,n.nextDep)){const s=n.nextDep;s.prevDep=n.prevDep,n.prevDep&&(n.prevDep.nextDep=s),n.prevDep=re.depsTail,n.nextDep=void 0,re.depsTail.nextDep=n,re.depsTail=n,re.deps===n&&(re.deps=s)}return n}trigger(t){this.version++,Nt++,this.notify(t)}notify(t){Yn();try{for(let n=this.subs;n;n=n.prevSub)n.sub.notify()&&n.sub.dep.notify()}finally{Zn()}}}function Gs(e){if(e.dep.sc++,e.sub.flags&4){const t=e.dep.computed;if(t&&!e.dep.subs){t.flags|=20;for(let s=t.deps;s;s=s.nextDep)Gs(s)}const n=e.dep.subs;n!==e&&(e.prevSub=n,n&&(n.nextSub=e)),e.dep.subs=e}}const ts=new WeakMap,ft=Symbol(""),ns=Symbol(""),Ft=Symbol("");function ye(e,t,n){if(Ne&&re){let s=ts.get(e);s||ts.set(e,s=new Map);let l=s.get(n);l||(s.set(n,l=new es),l.map=s,l.key=n),l.track()}}function Xe(e,t,n,s,l,i){const o=ts.get(e);if(!o){Nt++;return}const r=c=>{c&&c.trigger()};if(Yn(),t==="clear")o.forEach(r);else{const c=D(e),p=c&&Bn(n);if(c&&n==="length"){const d=Number(s);o.forEach((g,v)=>{(v==="length"||v===Ft||!Ve(v)&&v>=d)&&r(g)})}else switch((n!==void 0||o.has(void 0))&&r(o.get(n)),p&&r(o.get(Ft)),t){case"add":c?p&&r(o.get("length")):(r(o.get(ft)),_t(e)&&r(o.get(ns)));break;case"delete":c||(r(o.get(ft)),_t(e)&&r(o.get(ns)));break;case"set":_t(e)&&r(o.get(ft));break}}Zn()}function xt(e){const t=X(e);return t===e?t:(ye(t,"iterate",Ft),Ie(e)?t:t.map(xe))}function pn(e){return ye(e=X(e),"iterate",Ft),e}const Qi={__proto__:null,[Symbol.iterator](){return ss(this,Symbol.iterator,xe)},concat(...e){return xt(this).concat(...e.map(t=>D(t)?xt(t):t))},entries(){return ss(this,"entries",e=>(e[1]=xe(e[1]),e))},every(e,t){return Qe(this,"every",e,t,void 0,arguments)},filter(e,t){return Qe(this,"filter",e,t,n=>n.map(xe),arguments)},find(e,t){return Qe(this,"find",e,t,xe,arguments)},findIndex(e,t){return Qe(this,"findIndex",e,t,void 0,arguments)},findLast(e,t){return Qe(this,"findLast",e,t,xe,arguments)},findLastIndex(e,t){return Qe(this,"findLastIndex",e,t,void 0,arguments)},forEach(e,t){return Qe(this,"forEach",e,t,void 0,arguments)},includes(...e){return ls(this,"includes",e)},indexOf(...e){return ls(this,"indexOf",e)},join(e){return xt(this).join(e)},lastIndexOf(...e){return ls(this,"lastIndexOf",e)},map(e,t){return Qe(this,"map",e,t,void 0,arguments)},pop(){return Lt(this,"pop")},push(...e){return Lt(this,"push",e)},reduce(e,...t){return zs(this,"reduce",e,t)},reduceRight(e,...t){return zs(this,"reduceRight",e,t)},shift(){return Lt(this,"shift")},some(e,t){return Qe(this,"some",e,t,void 0,arguments)},splice(...e){return Lt(this,"splice",e)},toReversed(){return xt(this).toReversed()},toSorted(e){return xt(this).toSorted(e)},toSpliced(...e){return xt(this).toSpliced(...e)},unshift(...e){return Lt(this,"unshift",e)},values(){return ss(this,"values",xe)}};function ss(e,t,n){const s=pn(e),l=s[t]();return s!==e&&!Ie(e)&&(l._next=l.next,l.next=()=>{const i=l._next();return i.value&&(i.value=n(i.value)),i}),l}const eo=Array.prototype;function Qe(e,t,n,s,l,i){const o=pn(e),r=o!==e&&!Ie(e),c=o[t];if(c!==eo[t]){const g=c.apply(e,i);return r?xe(g):g}let p=n;o!==e&&(r?p=function(g,v){return n.call(this,xe(g),v,e)}:n.length>2&&(p=function(g,v){return n.call(this,g,v,e)}));const d=c.call(o,p,s);return r&&l?l(d):d}function zs(e,t,n,s){const l=pn(e);let i=n;return l!==e&&(Ie(e)?n.length>3&&(i=function(o,r,c){return n.call(this,o,r,c,e)}):i=function(o,r,c){return n.call(this,o,xe(r),c,e)}),l[t](i,...s)}function ls(e,t,n){const s=X(e);ye(s,"iterate",Ft);const l=s[t](...n);return(l===-1||l===!1)&&rs(n[0])?(n[0]=X(n[0]),s[t](...n)):l}function Lt(e,t,n=[]){Ye(),Yn();const s=X(e)[t].apply(e,n);return Zn(),Ze(),s}const to=jn("__proto__,__v_isRef,__isVue"),Js=new Set(Object.getOwnPropertyNames(Symbol).filter(e=>e!=="arguments"&&e!=="caller").map(e=>Symbol[e]).filter(Ve));function no(e){Ve(e)||(e=String(e));const t=X(this);return ye(t,"has",e),t.hasOwnProperty(e)}class Ys{constructor(t=!1,n=!1){this._isReadonly=t,this._isShallow=n}get(t,n,s){if(n==="__v_skip")return t.__v_skip;const l=this._isReadonly,i=this._isShallow;if(n==="__v_isReactive")return!l;if(n==="__v_isReadonly")return l;if(n==="__v_isShallow")return i;if(n==="__v_raw")return s===(l?i?nl:tl:i?el:Qs).get(t)||Object.getPrototypeOf(t)===Object.getPrototypeOf(s)?t:void 0;const o=D(t);if(!l){let c;if(o&&(c=Qi[n]))return c;if(n==="hasOwnProperty")return no}const r=Reflect.get(t,n,_e(t)?t:s);return(Ve(n)?Js.has(n):to(n))||(l||ye(t,"get",n),i)?r:_e(r)?o&&Bn(n)?r:r.value:fe(r)?l?sl(r):os(r):r}}class Zs extends Ys{constructor(t=!1){super(!1,t)}set(t,n,s,l){let i=t[n];if(!this._isShallow){const c=dt(i);if(!Ie(s)&&!dt(s)&&(i=X(i),s=X(s)),!D(t)&&_e(i)&&!_e(s))return c?!1:(i.value=s,!0)}const o=D(t)&&Bn(n)?Number(n)<t.length:se(t,n),r=Reflect.set(t,n,s,_e(t)?t:l);return t===X(l)&&(o?it(s,i)&&Xe(t,"set",n,s):Xe(t,"add",n,s)),r}deleteProperty(t,n){const s=se(t,n);t[n];const l=Reflect.deleteProperty(t,n);return l&&s&&Xe(t,"delete",n,void 0),l}has(t,n){const s=Reflect.has(t,n);return(!Ve(n)||!Js.has(n))&&ye(t,"has",n),s}ownKeys(t){return ye(t,"iterate",D(t)?"length":ft),Reflect.ownKeys(t)}}class Xs extends Ys{constructor(t=!1){super(!0,t)}set(t,n){return!0}deleteProperty(t,n){return!0}}const so=new Zs,lo=new Xs,io=new Zs(!0),oo=new Xs(!0),is=e=>e,hn=e=>Reflect.getPrototypeOf(e);function ro(e,t,n){return function(...s){const l=this.__v_raw,i=X(l),o=_t(i),r=e==="entries"||e===Symbol.iterator&&o,c=e==="keys"&&o,p=l[e](...s),d=n?is:t?us:xe;return!t&&ye(i,"iterate",c?ns:ft),{next(){const{value:g,done:v}=p.next();return v?{value:g,done:v}:{value:r?[d(g[0]),d(g[1])]:d(g),done:v}},[Symbol.iterator](){return this}}}}function gn(e){return function(...t){return e==="delete"?!1:e==="clear"?void 0:this}}function uo(e,t){const n={get(l){const i=this.__v_raw,o=X(i),r=X(l);e||(it(l,r)&&ye(o,"get",l),ye(o,"get",r));const{has:c}=hn(o),p=t?is:e?us:xe;if(c.call(o,l))return p(i.get(l));if(c.call(o,r))return p(i.get(r));i!==o&&i.get(l)},get size(){const l=this.__v_raw;return!e&&ye(X(l),"iterate",ft),Reflect.get(l,"size",l)},has(l){const i=this.__v_raw,o=X(i),r=X(l);return e||(it(l,r)&&ye(o,"has",l),ye(o,"has",r)),l===r?i.has(l):i.has(l)||i.has(r)},forEach(l,i){const o=this,r=o.__v_raw,c=X(r),p=t?is:e?us:xe;return!e&&ye(c,"iterate",ft),r.forEach((d,g)=>l.call(i,p(d),p(g),o))}};return ke(n,e?{add:gn("add"),set:gn("set"),delete:gn("delete"),clear:gn("clear")}:{add(l){!t&&!Ie(l)&&!dt(l)&&(l=X(l));const i=X(this);return hn(i).has.call(i,l)||(i.add(l),Xe(i,"add",l,l)),this},set(l,i){!t&&!Ie(i)&&!dt(i)&&(i=X(i));const o=X(this),{has:r,get:c}=hn(o);let p=r.call(o,l);p||(l=X(l),p=r.call(o,l));const d=c.call(o,l);return o.set(l,i),p?it(i,d)&&Xe(o,"set",l,i):Xe(o,"add",l,i),this},delete(l){const i=X(this),{has:o,get:r}=hn(i);let c=o.call(i,l);c||(l=X(l),c=o.call(i,l)),r&&r.call(i,l);const p=i.delete(l);return c&&Xe(i,"delete",l,void 0),p},clear(){const l=X(this),i=l.size!==0,o=l.clear();return i&&Xe(l,"clear",void 0,void 0),o}}),["keys","values","entries",Symbol.iterator].forEach(l=>{n[l]=ro(l,e,t)}),n}function vn(e,t){const n=uo(e,t);return(s,l,i)=>l==="__v_isReactive"?!e:l==="__v_isReadonly"?e:l==="__v_raw"?s:Reflect.get(se(n,l)&&l in s?n:s,l,i)}const co={get:vn(!1,!1)},ao={get:vn(!1,!0)},fo={get:vn(!0,!1)},po={get:vn(!0,!0)},Qs=new WeakMap,el=new WeakMap,tl=new WeakMap,nl=new WeakMap;function ho(e){switch(e){case"Object":case"Array":return 1;case"Map":case"Set":case"WeakMap":case"WeakSet":return 2;default:return 0}}function go(e){return e.__v_skip||!Object.isExtensible(e)?0:ho(Vi(e))}function os(e){return dt(e)?e:mn(e,!1,so,co,Qs)}function vo(e){return mn(e,!1,io,ao,el)}function sl(e){return mn(e,!0,lo,fo,tl)}function Cf(e){return mn(e,!0,oo,po,nl)}function mn(e,t,n,s,l){if(!fe(e)||e.__v_raw&&!(t&&e.__v_isReactive))return e;const i=l.get(e);if(i)return i;const o=go(e);if(o===0)return e;const r=new Proxy(e,o===2?s:n);return l.set(e,r),r}function kt(e){return dt(e)?kt(e.__v_raw):!!(e&&e.__v_isReactive)}function dt(e){return!!(e&&e.__v_isReadonly)}function Ie(e){return!!(e&&e.__v_isShallow)}function rs(e){return e?!!e.__v_raw:!1}function X(e){const t=e&&e.__v_raw;return t?X(t):e}function mo(e){return!se(e,"__v_skip")&&Object.isExtensible(e)&&Is(e,"__v_skip",!0),e}const xe=e=>fe(e)?os(e):e,us=e=>fe(e)?sl(e):e;function _e(e){return e?e.__v_isRef===!0:!1}function ue(e){return _o(e,!1)}function _o(e,t){return _e(e)?e:new bo(e,t)}class bo{constructor(t,n){this.dep=new es,this.__v_isRef=!0,this.__v_isShallow=!1,this._rawValue=n?t:X(t),this._value=n?t:xe(t),this.__v_isShallow=n}get value(){return this.dep.track(),this._value}set value(t){const n=this._rawValue,s=this.__v_isShallow||Ie(t)||dt(t);t=s?t:X(t),it(t,n)&&(this._rawValue=t,this._value=s?t:xe(t),this.dep.trigger())}}function ce(e){return _e(e)?e.value:e}const yo={get:(e,t,n)=>t==="__v_raw"?e:ce(Reflect.get(e,t,n)),set:(e,t,n,s)=>{const l=e[t];return _e(l)&&!_e(n)?(l.value=n,!0):Reflect.set(e,t,n,s)}};function ll(e){return kt(e)?e:new Proxy(e,yo)}class xo{constructor(t,n,s){this.fn=t,this.setter=n,this._value=void 0,this.dep=new es(this),this.__v_isRef=!0,this.deps=void 0,this.depsTail=void 0,this.flags=16,this.globalVersion=Nt-1,this.next=void 0,this.effect=this,this.__v_isReadonly=!n,this.isSSR=s}notify(){if(this.flags|=16,!(this.flags&8)&&re!==this)return Ds(this,!0),!0}get value(){const t=this.dep.track();return Us(this),t&&(t.version=this.dep.version),this._value}set value(t){this.setter&&this.setter(t)}}function ko(e,t,n=!1){let s,l;return W(e)?s=e:(s=e.get,l=e.set),new xo(s,l,n)}const _n={},bn=new WeakMap;let pt;function wo(e,t=!1,n=pt){if(n){let s=bn.get(n);s||bn.set(n,s=[]),s.push(e)}}function $o(e,t,n=oe){const{immediate:s,deep:l,once:i,scheduler:o,augmentJob:r,call:c}=n,p=E=>l?E:Ie(E)||l===!1||l===0?et(E,1):et(E);let d,g,v,h,b=!1,A=!1;if(_e(e)?(g=()=>e.value,b=Ie(e)):kt(e)?(g=()=>p(e),b=!0):D(e)?(A=!0,b=e.some(E=>kt(E)||Ie(E)),g=()=>e.map(E=>{if(_e(E))return E.value;if(kt(E))return p(E);if(W(E))return c?c(E,2):E()})):W(e)?t?g=c?()=>c(e,2):e:g=()=>{if(v){Ye();try{v()}finally{Ze()}}const E=pt;pt=d;try{return c?c(e,3,[h]):e(h)}finally{pt=E}}:g=He,t&&l){const E=g,R=l===!0?1/0:l;g=()=>et(E(),R)}const le=Yi(),z=()=>{d.stop(),le&&le.active&&Un(le.effects,d)};if(i&&t){const E=t;t=(...R)=>{E(...R),z()}}let Q=A?new Array(e.length).fill(_n):_n;const te=E=>{if(!(!(d.flags&1)||!d.dirty&&!E))if(t){const R=d.run();if(l||b||(A?R.some((S,V)=>it(S,Q[V])):it(R,Q))){v&&v();const S=pt;pt=d;try{const V=[R,Q===_n?void 0:A&&Q[0]===_n?[]:Q,h];c?c(t,3,V):t(...V),Q=R}finally{pt=S}}}else d.run()};return r&&r(te),d=new Hs(g),d.scheduler=o?()=>o(te,!1):te,h=E=>wo(E,!1,d),v=d.onStop=()=>{const E=bn.get(d);if(E){if(c)c(E,4);else for(const R of E)R();bn.delete(d)}},t?s?te(!0):Q=d.run():o?o(te.bind(null,!0),!0):d.run(),z.pause=d.pause.bind(d),z.resume=d.resume.bind(d),z.stop=z,z}function et(e,t=1/0,n){if(t<=0||!fe(e)||e.__v_skip||(n=n||new Set,n.has(e)))return e;if(n.add(e),t--,_e(e))et(e.value,t,n);else if(D(e))for(let s=0;s<e.length;s++)et(e[s],t,n);else if(bt(e)||_t(e))e.forEach(s=>{et(s,t,n)});else if(Os(e)){for(const s in e)et(e[s],t,n);for(const s of Object.getOwnPropertySymbols(e))Object.prototype.propertyIsEnumerable.call(e,s)&&et(e[s],t,n)}return e}/**
+* @vue/runtime-core v3.5.13
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/const Ht=[];let cs=!1;function qf(e,...t){if(cs)return;cs=!0,Ye();const n=Ht.length?Ht[Ht.length-1].component:null,s=n&&n.appContext.config.warnHandler,l=Co();if(s)wt(s,n,11,[e+t.map(i=>{var o,r;return(r=(o=i.toString)==null?void 0:o.call(i))!=null?r:JSON.stringify(i)}).join(""),n&&n.proxy,l.map(({vnode:i})=>`at <${ii(n,i.type)}>`).join(`
+`),l]);else{const i=[`[Vue warn]: ${e}`,...t];l.length&&i.push(`
+`,...qo(l)),console.warn(...i)}Ze(),cs=!1}function Co(){let e=Ht[Ht.length-1];if(!e)return[];const t=[];for(;e;){const n=t[0];n&&n.vnode===e?n.recurseCount++:t.push({vnode:e,recurseCount:0});const s=e.component&&e.component.parent;e=s&&s.vnode}return t}function qo(e){const t=[];return e.forEach((n,s)=>{t.push(...s===0?[]:[`
+`],...Mo(n))}),t}function Mo({vnode:e,recurseCount:t}){const n=t>0?`... (${t} recursive calls)`:"",s=e.component?e.component.parent==null:!1,l=` at <${ii(e.component,e.type,s)}`,i=">"+n;return e.props?[l,...So(e.props),i]:[l+i]}function So(e){const t=[],n=Object.keys(e);return n.slice(0,3).forEach(s=>{t.push(...il(s,e[s]))}),n.length>3&&t.push(" ..."),t}function il(e,t,n){return pe(t)?(t=JSON.stringify(t),n?t:[`${e}=${t}`]):typeof t=="number"||typeof t=="boolean"||t==null?n?t:[`${e}=${t}`]:_e(t)?(t=il(e,X(t.value),!0),n?t:[`${e}=Ref<`,t,">"]):W(t)?[`${e}=fn${t.name?`<${t.name}>`:""}`]:(t=X(t),n?t:[`${e}=`,t])}function wt(e,t,n,s){try{return s?e(...s):e()}catch(l){yn(l,t,n)}}function De(e,t,n,s){if(W(e)){const l=wt(e,t,n,s);return l&&Es(l)&&l.catch(i=>{yn(i,t,n)}),l}if(D(e)){const l=[];for(let i=0;i<e.length;i++)l.push(De(e[i],t,n,s));return l}}function yn(e,t,n,s=!0){const l=t?t.vnode:null,{errorHandler:i,throwUnhandledErrorInProduction:o}=t&&t.appContext.config||oe;if(t){let r=t.parent;const c=t.proxy,p=`https://vuejs.org/error-reference/#runtime-${n}`;for(;r;){const d=r.ec;if(d){for(let g=0;g<d.length;g++)if(d[g](e,c,p)===!1)return}r=r.parent}if(i){Ye(),wt(i,null,10,[e,c,p]),Ze();return}}To(e,n,l,s,o)}function To(e,t,n,s=!0,l=!1){if(l)throw e;console.error(e)}const we=[];let je=-1;const $t=[];let ot=null,Ct=0;const ol=Promise.resolve();let xn=null;function Vt(e){const t=xn||ol;return e?t.then(this?e.bind(this):e):t}function Ao(e){let t=je+1,n=we.length;for(;t<n;){const s=t+n>>>1,l=we[s],i=Dt(l);i<e||i===e&&l.flags&2?t=s+1:n=s}return t}function as(e){if(!(e.flags&1)){const t=Dt(e),n=we[we.length-1];!n||!(e.flags&2)&&t>=Dt(n)?we.push(e):we.splice(Ao(t),0,e),e.flags|=1,rl()}}function rl(){xn||(xn=ol.then(al))}function Eo(e){D(e)?$t.push(...e):ot&&e.id===-1?ot.splice(Ct+1,0,e):e.flags&1||($t.push(e),e.flags|=1),rl()}function ul(e,t,n=je+1){for(;n<we.length;n++){const s=we[n];if(s&&s.flags&2){if(e&&s.id!==e.uid)continue;we.splice(n,1),n--,s.flags&4&&(s.flags&=-2),s(),s.flags&4||(s.flags&=-2)}}}function cl(e){if($t.length){const t=[...new Set($t)].sort((n,s)=>Dt(n)-Dt(s));if($t.length=0,ot){ot.push(...t);return}for(ot=t,Ct=0;Ct<ot.length;Ct++){const n=ot[Ct];n.flags&4&&(n.flags&=-2),n.flags&8||n(),n.flags&=-2}ot=null,Ct=0}}const Dt=e=>e.id==null?e.flags&2?-1:1/0:e.id;function al(e){try{for(je=0;je<we.length;je++){const t=we[je];t&&!(t.flags&8)&&(t.flags&4&&(t.flags&=-2),wt(t,t.i,t.i?15:14),t.flags&4||(t.flags&=-2))}}finally{for(;je<we.length;je++){const t=we[je];t&&(t.flags&=-2)}je=-1,we.length=0,cl(),xn=null,(we.length||$t.length)&&al()}}let qe=null,fl=null;function kn(e){const t=qe;return qe=e,fl=e&&e.type.__scopeId||null,t}function Ro(e,t=qe,n){if(!t||e._n)return e;const s=(...l)=>{s._d&&Jl(-1);const i=kn(t);let o;try{o=e(...l)}finally{kn(i),s._d&&Jl(1)}return o};return s._n=!0,s._c=!0,s._d=!0,s}function Ke(e,t){if(qe===null)return e;const n=Pn(qe),s=e.dirs||(e.dirs=[]);for(let l=0;l<t.length;l++){let[i,o,r,c=oe]=t[l];i&&(W(i)&&(i={mounted:i,updated:i}),i.deep&&et(o),s.push({dir:i,instance:n,value:o,oldValue:void 0,arg:r,modifiers:c}))}return e}function ht(e,t,n,s){const l=e.dirs,i=t&&t.dirs;for(let o=0;o<l.length;o++){const r=l[o];i&&(r.oldValue=i[o].value);let c=r.dir[s];c&&(Ye(),De(c,n,8,[e.el,r,e,t]),Ze())}}const dl=Symbol("_vte"),Oo=e=>e.__isTeleport,jt=e=>e&&(e.disabled||e.disabled===""),pl=e=>e&&(e.defer||e.defer===""),hl=e=>typeof SVGElement<"u"&&e instanceof SVGElement,gl=e=>typeof MathMLElement=="function"&&e instanceof MathMLElement,fs=(e,t)=>{const n=e&&e.to;return pe(n)?t?t(n):null:n},vl={name:"Teleport",__isTeleport:!0,process(e,t,n,s,l,i,o,r,c,p){const{mc:d,pc:g,pbc:v,o:{insert:h,querySelector:b,createText:A,createComment:le}}=p,z=jt(t.props);let{shapeFlag:Q,children:te,dynamicChildren:E}=t;if(e==null){const R=t.el=A(""),S=t.anchor=A("");h(R,n,s),h(S,n,s);const V=(F,U)=>{Q&16&&(l&&l.isCE&&(l.ce._teleportTarget=F),d(te,F,U,l,i,o,r,c))},G=()=>{const F=t.target=fs(t.props,b),U=ml(F,t,A,h);F&&(o!=="svg"&&hl(F)?o="svg":o!=="mathml"&&gl(F)&&(o="mathml"),z||(V(F,U),$n(t,!1)))};z&&(V(n,S),$n(t,!0)),pl(t.props)?Ce(()=>{G(),t.el.__isMounted=!0},i):G()}else{if(pl(t.props)&&!e.el.__isMounted){Ce(()=>{vl.process(e,t,n,s,l,i,o,r,c,p),delete e.el.__isMounted},i);return}t.el=e.el,t.targetStart=e.targetStart;const R=t.anchor=e.anchor,S=t.target=e.target,V=t.targetAnchor=e.targetAnchor,G=jt(e.props),F=G?n:S,U=G?R:V;if(o==="svg"||hl(S)?o="svg":(o==="mathml"||gl(S))&&(o="mathml"),E?(v(e.dynamicChildren,E,F,l,i,o,r),ks(e,t,!0)):c||g(e,t,F,U,l,i,o,r,!1),z)G?t.props&&e.props&&t.props.to!==e.props.to&&(t.props.to=e.props.to):wn(t,n,R,p,1);else if((t.props&&t.props.to)!==(e.props&&e.props.to)){const de=t.target=fs(t.props,b);de&&wn(t,de,null,p,0)}else G&&wn(t,S,V,p,1);$n(t,z)}},remove(e,t,n,{um:s,o:{remove:l}},i){const{shapeFlag:o,children:r,anchor:c,targetStart:p,targetAnchor:d,target:g,props:v}=e;if(g&&(l(p),l(d)),i&&l(c),o&16){const h=i||!jt(v);for(let b=0;b<r.length;b++){const A=r[b];s(A,t,n,h,!!A.dynamicChildren)}}},move:wn,hydrate:Io};function wn(e,t,n,{o:{insert:s},m:l},i=2){i===0&&s(e.targetAnchor,t,n);const{el:o,anchor:r,shapeFlag:c,children:p,props:d}=e,g=i===2;if(g&&s(o,t,n),(!g||jt(d))&&c&16)for(let v=0;v<p.length;v++)l(p[v],t,n,2);g&&s(r,t,n)}function Io(e,t,n,s,l,i,{o:{nextSibling:o,parentNode:r,querySelector:c,insert:p,createText:d}},g){const v=t.target=fs(t.props,c);if(v){const h=jt(t.props),b=v._lpa||v.firstChild;if(t.shapeFlag&16)if(h)t.anchor=g(o(e),t,r(e),n,s,l,i),t.targetStart=b,t.targetAnchor=b&&o(b);else{t.anchor=o(e);let A=b;for(;A;){if(A&&A.nodeType===8){if(A.data==="teleport start anchor")t.targetStart=A;else if(A.data==="teleport anchor"){t.targetAnchor=A,v._lpa=t.targetAnchor&&o(t.targetAnchor);break}}A=o(A)}t.targetAnchor||ml(v,t,d,p),g(b&&o(b),t,v,n,s,l,i)}$n(t,h)}return t.anchor&&o(t.anchor)}const Po=vl;function $n(e,t){const n=e.ctx;if(n&&n.ut){let s,l;for(t?(s=e.el,l=e.anchor):(s=e.targetStart,l=e.targetAnchor);s&&s!==l;)s.nodeType===1&&s.setAttribute("data-v-owner",n.uid),s=s.nextSibling;n.ut()}}function ml(e,t,n,s){const l=t.targetStart=n(""),i=t.targetAnchor=n("");return l[dl]=i,e&&(s(l,e),s(i,e)),i}function ds(e,t){e.shapeFlag&6&&e.component?(e.transition=t,ds(e.component.subTree,t)):e.shapeFlag&128?(e.ssContent.transition=t.clone(e.ssContent),e.ssFallback.transition=t.clone(e.ssFallback)):e.transition=t}function No(){const e=Rr();return e?(e.appContext.config.idPrefix||"v")+"-"+e.ids[0]+e.ids[1]++:""}function _l(e){e.ids=[e.ids[0]+e.ids[2]+++"-",0,0]}function Cn(e,t,n,s,l=!1){if(D(e)){e.forEach((b,A)=>Cn(b,t&&(D(t)?t[A]:t),n,s,l));return}if(Kt(s)&&!l){s.shapeFlag&512&&s.type.__asyncResolved&&s.component.subTree.component&&Cn(e,t,n,s.component.subTree);return}const i=s.shapeFlag&4?Pn(s.component):s.el,o=l?null:i,{i:r,r:c}=e,p=t&&t.r,d=r.refs===oe?r.refs={}:r.refs,g=r.setupState,v=X(g),h=g===oe?()=>!1:b=>se(v,b);if(p!=null&&p!==c&&(pe(p)?(d[p]=null,h(p)&&(g[p]=null)):_e(p)&&(p.value=null)),W(c))wt(c,r,12,[o,d]);else{const b=pe(c),A=_e(c);if(b||A){const le=()=>{if(e.f){const z=b?h(c)?g[c]:d[c]:c.value;l?D(z)&&Un(z,i):D(z)?z.includes(i)||z.push(i):b?(d[c]=[i],h(c)&&(g[c]=d[c])):(c.value=[i],e.k&&(d[e.k]=c.value))}else b?(d[c]=o,h(c)&&(g[c]=o)):A&&(c.value=o,e.k&&(d[e.k]=o))};o?(le.id=-1,Ce(le,n)):le()}}}dn().requestIdleCallback,dn().cancelIdleCallback;const Kt=e=>!!e.type.__asyncLoader,bl=e=>e.type.__isKeepAlive;function Fo(e,t){yl(e,"a",t)}function Lo(e,t){yl(e,"da",t)}function yl(e,t,n=be){const s=e.__wdc||(e.__wdc=()=>{let l=n;for(;l;){if(l.isDeactivated)return;l=l.parent}return e()});if(qn(t,s,n),n){let l=n.parent;for(;l&&l.parent;)bl(l.parent.vnode)&&Ho(s,t,n,l),l=l.parent}}function Ho(e,t,n,s){const l=qn(t,e,s,!0);xl(()=>{Un(s[t],l)},n)}function qn(e,t,n=be,s=!1){if(n){const l=n[e]||(n[e]=[]),i=t.__weh||(t.__weh=(...o)=>{Ye();const r=Jt(n),c=De(t,n,e,o);return r(),Ze(),c});return s?l.unshift(i):l.push(i),i}}const tt=e=>(t,n=be)=>{(!Yt||e==="sp")&&qn(e,(...s)=>t(...s),n)},Vo=tt("bm"),ps=tt("m"),Do=tt("bu"),jo=tt("u"),hs=tt("bum"),xl=tt("um"),Ko=tt("sp"),Uo=tt("rtg"),Bo=tt("rtc");function Wo(e,t=be){qn("ec",e,t)}const Go="components",kl=Symbol.for("v-ndc");function zo(e){return pe(e)?Jo(Go,e,!1)||e:e||kl}function Jo(e,t,n=!0,s=!1){const l=qe||be;if(l){const i=l.type;{const r=li(i,!1);if(r&&(r===t||r===Oe(t)||r===cn(Oe(t))))return i}const o=wl(l[e]||i[e],t)||wl(l.appContext[e],t);return!o&&s?i:o}}function wl(e,t){return e&&(e[t]||e[Oe(t)]||e[cn(Oe(t))])}function Y(e,t,n,s){let l;const i=n,o=D(e);if(o||pe(e)){const r=o&&kt(e);let c=!1;r&&(c=!Ie(e),e=pn(e)),l=new Array(e.length);for(let p=0,d=e.length;p<d;p++)l[p]=t(c?xe(e[p]):e[p],p,void 0,i)}else if(typeof e=="number"){l=new Array(e);for(let r=0;r<e;r++)l[r]=t(r+1,r,void 0,i)}else if(fe(e))if(e[Symbol.iterator])l=Array.from(e,(r,c)=>t(r,c,void 0,i));else{const r=Object.keys(e);l=new Array(r.length);for(let c=0,p=r.length;c<p;c++){const d=r[c];l[c]=t(e[d],d,c,i)}}else l=[];return l}const gs=e=>e?ti(e)?Pn(e):gs(e.parent):null,Ut=ke(Object.create(null),{$:e=>e,$el:e=>e.vnode.el,$data:e=>e.data,$props:e=>e.props,$attrs:e=>e.attrs,$slots:e=>e.slots,$refs:e=>e.refs,$parent:e=>gs(e.parent),$root:e=>gs(e.root),$host:e=>e.ce,$emit:e=>e.emit,$options:e=>Ml(e),$forceUpdate:e=>e.f||(e.f=()=>{as(e.update)}),$nextTick:e=>e.n||(e.n=Vt.bind(e.proxy)),$watch:e=>mr.bind(e)}),vs=(e,t)=>e!==oe&&!e.__isScriptSetup&&se(e,t),Yo={get({_:e},t){if(t==="__v_skip")return!0;const{ctx:n,setupState:s,data:l,props:i,accessCache:o,type:r,appContext:c}=e;let p;if(t[0]!=="$"){const h=o[t];if(h!==void 0)switch(h){case 1:return s[t];case 2:return l[t];case 4:return n[t];case 3:return i[t]}else{if(vs(s,t))return o[t]=1,s[t];if(l!==oe&&se(l,t))return o[t]=2,l[t];if((p=e.propsOptions[0])&&se(p,t))return o[t]=3,i[t];if(n!==oe&&se(n,t))return o[t]=4,n[t];ms&&(o[t]=0)}}const d=Ut[t];let g,v;if(d)return t==="$attrs"&&ye(e.attrs,"get",""),d(e);if((g=r.__cssModules)&&(g=g[t]))return g;if(n!==oe&&se(n,t))return o[t]=4,n[t];if(v=c.config.globalProperties,se(v,t))return v[t]},set({_:e},t,n){const{data:s,setupState:l,ctx:i}=e;return vs(l,t)?(l[t]=n,!0):s!==oe&&se(s,t)?(s[t]=n,!0):se(e.props,t)||t[0]==="$"&&t.slice(1)in e?!1:(i[t]=n,!0)},has({_:{data:e,setupState:t,accessCache:n,ctx:s,appContext:l,propsOptions:i}},o){let r;return!!n[o]||e!==oe&&se(e,o)||vs(t,o)||(r=i[0])&&se(r,o)||se(s,o)||se(Ut,o)||se(l.config.globalProperties,o)},defineProperty(e,t,n){return n.get!=null?e._.accessCache[t]=0:se(n,"value")&&this.set(e,t,n.value,null),Reflect.defineProperty(e,t,n)}};function $l(e){return D(e)?e.reduce((t,n)=>(t[n]=null,t),{}):e}let ms=!0;function Zo(e){const t=Ml(e),n=e.proxy,s=e.ctx;ms=!1,t.beforeCreate&&Cl(t.beforeCreate,e,"bc");const{data:l,computed:i,methods:o,watch:r,provide:c,inject:p,created:d,beforeMount:g,mounted:v,beforeUpdate:h,updated:b,activated:A,deactivated:le,beforeDestroy:z,beforeUnmount:Q,destroyed:te,unmounted:E,render:R,renderTracked:S,renderTriggered:V,errorCaptured:G,serverPrefetch:F,expose:U,inheritAttrs:de,components:ge,directives:I,filters:q}=t;if(p&&Xo(p,s,null),o)for(const J in o){const ne=o[J];W(ne)&&(s[J]=ne.bind(n))}if(l){const J=l.call(n,n);fe(J)&&(e.data=os(J))}if(ms=!0,i)for(const J in i){const ne=i[J],We=W(ne)?ne.bind(n,n):W(ne.get)?ne.get.bind(n,n):He,at=!W(ne)&&W(ne.set)?ne.set.bind(n):He,Pe=he({get:We,set:at});Object.defineProperty(s,J,{enumerable:!0,configurable:!0,get:()=>Pe.value,set:me=>Pe.value=me})}if(r)for(const J in r)ql(r[J],s,n,J);if(c){const J=W(c)?c.call(n):c;Reflect.ownKeys(J).forEach(ne=>{lr(ne,J[ne])})}d&&Cl(d,e,"c");function K(J,ne){D(ne)?ne.forEach(We=>J(We.bind(n))):ne&&J(ne.bind(n))}if(K(Vo,g),K(ps,v),K(Do,h),K(jo,b),K(Fo,A),K(Lo,le),K(Wo,G),K(Bo,S),K(Uo,V),K(hs,Q),K(xl,E),K(Ko,F),D(U))if(U.length){const J=e.exposed||(e.exposed={});U.forEach(ne=>{Object.defineProperty(J,ne,{get:()=>n[ne],set:We=>n[ne]=We})})}else e.exposed||(e.exposed={});R&&e.render===He&&(e.render=R),de!=null&&(e.inheritAttrs=de),ge&&(e.components=ge),I&&(e.directives=I),F&&_l(e)}function Xo(e,t,n=He){D(e)&&(e=_s(e));for(const s in e){const l=e[s];let i;fe(l)?"default"in l?i=Sn(l.from||s,l.default,!0):i=Sn(l.from||s):i=Sn(l),_e(i)?Object.defineProperty(t,s,{enumerable:!0,configurable:!0,get:()=>i.value,set:o=>i.value=o}):t[s]=i}}function Cl(e,t,n){De(D(e)?e.map(s=>s.bind(t.proxy)):e.bind(t.proxy),t,n)}function ql(e,t,n,s){let l=s.includes(".")?Ul(n,s):()=>n[s];if(pe(e)){const i=t[e];W(i)&&Mt(l,i)}else if(W(e))Mt(l,e.bind(n));else if(fe(e))if(D(e))e.forEach(i=>ql(i,t,n,s));else{const i=W(e.handler)?e.handler.bind(n):t[e.handler];W(i)&&Mt(l,i,e)}}function Ml(e){const t=e.type,{mixins:n,extends:s}=t,{mixins:l,optionsCache:i,config:{optionMergeStrategies:o}}=e.appContext,r=i.get(t);let c;return r?c=r:!l.length&&!n&&!s?c=t:(c={},l.length&&l.forEach(p=>Mn(c,p,o,!0)),Mn(c,t,o)),fe(t)&&i.set(t,c),c}function Mn(e,t,n,s=!1){const{mixins:l,extends:i}=t;i&&Mn(e,i,n,!0),l&&l.forEach(o=>Mn(e,o,n,!0));for(const o in t)if(!(s&&o==="expose")){const r=Qo[o]||n&&n[o];e[o]=r?r(e[o],t[o]):t[o]}return e}const Qo={data:Sl,props:Tl,emits:Tl,methods:Bt,computed:Bt,beforeCreate:$e,created:$e,beforeMount:$e,mounted:$e,beforeUpdate:$e,updated:$e,beforeDestroy:$e,beforeUnmount:$e,destroyed:$e,unmounted:$e,activated:$e,deactivated:$e,errorCaptured:$e,serverPrefetch:$e,components:Bt,directives:Bt,watch:tr,provide:Sl,inject:er};function Sl(e,t){return t?e?function(){return ke(W(e)?e.call(this,this):e,W(t)?t.call(this,this):t)}:t:e}function er(e,t){return Bt(_s(e),_s(t))}function _s(e){if(D(e)){const t={};for(let n=0;n<e.length;n++)t[e[n]]=e[n];return t}return e}function $e(e,t){return e?[...new Set([].concat(e,t))]:t}function Bt(e,t){return e?ke(Object.create(null),e,t):t}function Tl(e,t){return e?D(e)&&D(t)?[...new Set([...e,...t])]:ke(Object.create(null),$l(e),$l(t??{})):t}function tr(e,t){if(!e)return t;if(!t)return e;const n=ke(Object.create(null),e);for(const s in t)n[s]=$e(e[s],t[s]);return n}function Al(){return{app:null,config:{isNativeTag:Li,performance:!1,globalProperties:{},optionMergeStrategies:{},errorHandler:void 0,warnHandler:void 0,compilerOptions:{}},mixins:[],components:{},directives:{},provides:Object.create(null),optionsCache:new WeakMap,propsCache:new WeakMap,emitsCache:new WeakMap}}let nr=0;function sr(e,t){return function(s,l=null){W(s)||(s=ke({},s)),l!=null&&!fe(l)&&(l=null);const i=Al(),o=new WeakSet,r=[];let c=!1;const p=i.app={_uid:nr++,_component:s,_props:l,_container:null,_context:i,_instance:null,version:Vr,get config(){return i.config},set config(d){},use(d,...g){return o.has(d)||(d&&W(d.install)?(o.add(d),d.install(p,...g)):W(d)&&(o.add(d),d(p,...g))),p},mixin(d){return i.mixins.includes(d)||i.mixins.push(d),p},component(d,g){return g?(i.components[d]=g,p):i.components[d]},directive(d,g){return g?(i.directives[d]=g,p):i.directives[d]},mount(d,g,v){if(!c){const h=p._ceVNode||Fe(s,l);return h.appContext=i,v===!0?v="svg":v===!1&&(v=void 0),e(h,d,v),c=!0,p._container=d,d.__vue_app__=p,Pn(h.component)}},onUnmount(d){r.push(d)},unmount(){c&&(De(r,p._instance,16),e(null,p._container),delete p._container.__vue_app__)},provide(d,g){return i.provides[d]=g,p},runWithContext(d){const g=qt;qt=p;try{return d()}finally{qt=g}}};return p}}let qt=null;function lr(e,t){if(be){let n=be.provides;const s=be.parent&&be.parent.provides;s===n&&(n=be.provides=Object.create(s)),n[e]=t}}function Sn(e,t,n=!1){const s=be||qe;if(s||qt){const l=qt?qt._context.provides:s?s.parent==null?s.vnode.appContext&&s.vnode.appContext.provides:s.parent.provides:void 0;if(l&&e in l)return l[e];if(arguments.length>1)return n&&W(t)?t.call(s&&s.proxy):t}}const El={},Rl=()=>Object.create(El),Ol=e=>Object.getPrototypeOf(e)===El;function ir(e,t,n,s=!1){const l={},i=Rl();e.propsDefaults=Object.create(null),Il(e,t,l,i);for(const o in e.propsOptions[0])o in l||(l[o]=void 0);n?e.props=s?l:vo(l):e.type.props?e.props=l:e.props=i,e.attrs=i}function or(e,t,n,s){const{props:l,attrs:i,vnode:{patchFlag:o}}=e,r=X(l),[c]=e.propsOptions;let p=!1;if((s||o>0)&&!(o&16)){if(o&8){const d=e.vnode.dynamicProps;for(let g=0;g<d.length;g++){let v=d[g];if(Tn(e.emitsOptions,v))continue;const h=t[v];if(c)if(se(i,v))h!==i[v]&&(i[v]=h,p=!0);else{const b=Oe(v);l[b]=bs(c,r,b,h,e,!1)}else h!==i[v]&&(i[v]=h,p=!0)}}}else{Il(e,t,l,i)&&(p=!0);let d;for(const g in r)(!t||!se(t,g)&&((d=lt(g))===g||!se(t,d)))&&(c?n&&(n[g]!==void 0||n[d]!==void 0)&&(l[g]=bs(c,r,g,void 0,e,!0)):delete l[g]);if(i!==r)for(const g in i)(!t||!se(t,g))&&(delete i[g],p=!0)}p&&Xe(e.attrs,"set","")}function Il(e,t,n,s){const[l,i]=e.propsOptions;let o=!1,r;if(t)for(let c in t){if(Rt(c))continue;const p=t[c];let d;l&&se(l,d=Oe(c))?!i||!i.includes(d)?n[d]=p:(r||(r={}))[d]=p:Tn(e.emitsOptions,c)||(!(c in s)||p!==s[c])&&(s[c]=p,o=!0)}if(i){const c=X(n),p=r||oe;for(let d=0;d<i.length;d++){const g=i[d];n[g]=bs(l,c,g,p[g],e,!se(p,g))}}return o}function bs(e,t,n,s,l,i){const o=e[n];if(o!=null){const r=se(o,"default");if(r&&s===void 0){const c=o.default;if(o.type!==Function&&!o.skipFactory&&W(c)){const{propsDefaults:p}=l;if(n in p)s=p[n];else{const d=Jt(l);s=p[n]=c.call(null,t),d()}}else s=c;l.ce&&l.ce._setProp(n,s)}o[0]&&(i&&!r?s=!1:o[1]&&(s===""||s===lt(n))&&(s=!0))}return s}const rr=new WeakMap;function Pl(e,t,n=!1){const s=n?rr:t.propsCache,l=s.get(e);if(l)return l;const i=e.props,o={},r=[];let c=!1;if(!W(e)){const d=g=>{c=!0;const[v,h]=Pl(g,t,!0);ke(o,v),h&&r.push(...h)};!n&&t.mixins.length&&t.mixins.forEach(d),e.extends&&d(e.extends),e.mixins&&e.mixins.forEach(d)}if(!i&&!c)return fe(e)&&s.set(e,mt),mt;if(D(i))for(let d=0;d<i.length;d++){const g=Oe(i[d]);Nl(g)&&(o[g]=oe)}else if(i)for(const d in i){const g=Oe(d);if(Nl(g)){const v=i[d],h=o[g]=D(v)||W(v)?{type:v}:ke({},v),b=h.type;let A=!1,le=!0;if(D(b))for(let z=0;z<b.length;++z){const Q=b[z],te=W(Q)&&Q.name;if(te==="Boolean"){A=!0;break}else te==="String"&&(le=!1)}else A=W(b)&&b.name==="Boolean";h[0]=A,h[1]=le,(A||se(h,"default"))&&r.push(g)}}const p=[o,r];return fe(e)&&s.set(e,p),p}function Nl(e){return e[0]!=="$"&&!Rt(e)}const Fl=e=>e[0]==="_"||e==="$stable",ys=e=>D(e)?e.map(Ue):[Ue(e)],ur=(e,t,n)=>{if(t._n)return t;const s=Ro((...l)=>ys(t(...l)),n);return s._c=!1,s},Ll=(e,t,n)=>{const s=e._ctx;for(const l in e){if(Fl(l))continue;const i=e[l];if(W(i))t[l]=ur(l,i,s);else if(i!=null){const o=ys(i);t[l]=()=>o}}},Hl=(e,t)=>{const n=ys(t);e.slots.default=()=>n},Vl=(e,t,n)=>{for(const s in t)(n||s!=="_")&&(e[s]=t[s])},cr=(e,t,n)=>{const s=e.slots=Rl();if(e.vnode.shapeFlag&32){const l=t._;l?(Vl(s,t,n),n&&Is(s,"_",l,!0)):Ll(t,s)}else t&&Hl(e,t)},ar=(e,t,n)=>{const{vnode:s,slots:l}=e;let i=!0,o=oe;if(s.shapeFlag&32){const r=t._;r?n&&r===1?i=!1:Vl(l,t,n):(i=!t.$stable,Ll(t,l)),o=t}else t&&(Hl(e,t),o={default:1});if(i)for(const r in l)!Fl(r)&&o[r]==null&&delete l[r]},Ce=$r;function fr(e){return dr(e)}function dr(e,t){const n=dn();n.__VUE__=!0;const{insert:s,remove:l,patchProp:i,createElement:o,createText:r,createComment:c,setText:p,setElementText:d,parentNode:g,nextSibling:v,setScopeId:h=He,insertStaticContent:b}=e,A=(a,f,m,$=null,k=null,w=null,O=void 0,T=null,M=!!f.dynamicChildren)=>{if(a===f)return;a&&!zt(a,f)&&($=Dn(a),me(a,k,w,!0),a=null),f.patchFlag===-2&&(M=!1,f.dynamicChildren=null);const{type:C,ref:j,shapeFlag:P}=f;switch(C){case An:le(a,f,m,$);break;case vt:z(a,f,m,$);break;case En:a==null&&Q(f,m,$,O);break;case H:ge(a,f,m,$,k,w,O,T,M);break;default:P&1?R(a,f,m,$,k,w,O,T,M):P&6?I(a,f,m,$,k,w,O,T,M):(P&64||P&128)&&C.process(a,f,m,$,k,w,O,T,M,ln)}j!=null&&k&&Cn(j,a&&a.ref,w,f||a,!f)},le=(a,f,m,$)=>{if(a==null)s(f.el=r(f.children),m,$);else{const k=f.el=a.el;f.children!==a.children&&p(k,f.children)}},z=(a,f,m,$)=>{a==null?s(f.el=c(f.children||""),m,$):f.el=a.el},Q=(a,f,m,$)=>{[a.el,a.anchor]=b(a.children,f,m,$,a.el,a.anchor)},te=({el:a,anchor:f},m,$)=>{let k;for(;a&&a!==f;)k=v(a),s(a,m,$),a=k;s(f,m,$)},E=({el:a,anchor:f})=>{let m;for(;a&&a!==f;)m=v(a),l(a),a=m;l(f)},R=(a,f,m,$,k,w,O,T,M)=>{f.type==="svg"?O="svg":f.type==="math"&&(O="mathml"),a==null?S(f,m,$,k,w,O,T,M):F(a,f,k,w,O,T,M)},S=(a,f,m,$,k,w,O,T)=>{let M,C;const{props:j,shapeFlag:P,transition:L,dirs:B}=a;if(M=a.el=o(a.type,w,j&&j.is,j),P&8?d(M,a.children):P&16&&G(a.children,M,null,$,k,xs(a,w),O,T),B&&ht(a,null,$,"created"),V(M,a,a.scopeId,O,$),j){for(const ae in j)ae!=="value"&&!Rt(ae)&&i(M,ae,null,j[ae],w,$);"value"in j&&i(M,"value",null,j.value,w),(C=j.onVnodeBeforeMount)&&Be(C,$,a)}B&&ht(a,null,$,"beforeMount");const Z=pr(k,L);Z&&L.beforeEnter(M),s(M,f,m),((C=j&&j.onVnodeMounted)||Z||B)&&Ce(()=>{C&&Be(C,$,a),Z&&L.enter(M),B&&ht(a,null,$,"mounted")},k)},V=(a,f,m,$,k)=>{if(m&&h(a,m),$)for(let w=0;w<$.length;w++)h(a,$[w]);if(k){let w=k.subTree;if(f===w||zl(w.type)&&(w.ssContent===f||w.ssFallback===f)){const O=k.vnode;V(a,O,O.scopeId,O.slotScopeIds,k.parent)}}},G=(a,f,m,$,k,w,O,T,M=0)=>{for(let C=M;C<a.length;C++){const j=a[C]=T?rt(a[C]):Ue(a[C]);A(null,j,f,m,$,k,w,O,T)}},F=(a,f,m,$,k,w,O)=>{const T=f.el=a.el;let{patchFlag:M,dynamicChildren:C,dirs:j}=f;M|=a.patchFlag&16;const P=a.props||oe,L=f.props||oe;let B;if(m&&gt(m,!1),(B=L.onVnodeBeforeUpdate)&&Be(B,m,f,a),j&&ht(f,a,m,"beforeUpdate"),m&&gt(m,!0),(P.innerHTML&&L.innerHTML==null||P.textContent&&L.textContent==null)&&d(T,""),C?U(a.dynamicChildren,C,T,m,$,xs(f,k),w):O||ne(a,f,T,null,m,$,xs(f,k),w,!1),M>0){if(M&16)de(T,P,L,m,k);else if(M&2&&P.class!==L.class&&i(T,"class",null,L.class,k),M&4&&i(T,"style",P.style,L.style,k),M&8){const Z=f.dynamicProps;for(let ae=0;ae<Z.length;ae++){const ie=Z[ae],Ee=P[ie],Se=L[ie];(Se!==Ee||ie==="value")&&i(T,ie,Ee,Se,k,m)}}M&1&&a.children!==f.children&&d(T,f.children)}else!O&&C==null&&de(T,P,L,m,k);((B=L.onVnodeUpdated)||j)&&Ce(()=>{B&&Be(B,m,f,a),j&&ht(f,a,m,"updated")},$)},U=(a,f,m,$,k,w,O)=>{for(let T=0;T<f.length;T++){const M=a[T],C=f[T],j=M.el&&(M.type===H||!zt(M,C)||M.shapeFlag&70)?g(M.el):m;A(M,C,j,null,$,k,w,O,!0)}},de=(a,f,m,$,k)=>{if(f!==m){if(f!==oe)for(const w in f)!Rt(w)&&!(w in m)&&i(a,w,f[w],null,k,$);for(const w in m){if(Rt(w))continue;const O=m[w],T=f[w];O!==T&&w!=="value"&&i(a,w,T,O,k,$)}"value"in m&&i(a,"value",f.value,m.value,k)}},ge=(a,f,m,$,k,w,O,T,M)=>{const C=f.el=a?a.el:r(""),j=f.anchor=a?a.anchor:r("");let{patchFlag:P,dynamicChildren:L,slotScopeIds:B}=f;B&&(T=T?T.concat(B):B),a==null?(s(C,m,$),s(j,m,$),G(f.children||[],m,j,k,w,O,T,M)):P>0&&P&64&&L&&a.dynamicChildren?(U(a.dynamicChildren,L,m,k,w,O,T),(f.key!=null||k&&f===k.subTree)&&ks(a,f,!0)):ne(a,f,m,j,k,w,O,T,M)},I=(a,f,m,$,k,w,O,T,M)=>{f.slotScopeIds=T,a==null?f.shapeFlag&512?k.ctx.activate(f,m,$,O,M):q(f,m,$,k,w,O,M):N(a,f,M)},q=(a,f,m,$,k,w,O)=>{const T=a.component=Er(a,$,k);if(bl(a)&&(T.ctx.renderer=ln),Or(T,!1,O),T.asyncDep){if(k&&k.registerDep(T,K,O),!a.el){const M=T.subTree=Fe(vt);z(null,M,f,m)}}else K(T,a,f,m,k,w,O)},N=(a,f,m)=>{const $=f.component=a.component;if(kr(a,f,m))if($.asyncDep&&!$.asyncResolved){J($,f,m);return}else $.next=f,$.update();else f.el=a.el,$.vnode=f},K=(a,f,m,$,k,w,O)=>{const T=()=>{if(a.isMounted){let{next:P,bu:L,u:B,parent:Z,vnode:ae}=a;{const ze=Dl(a);if(ze){P&&(P.el=ae.el,J(a,P,O)),ze.asyncDep.then(()=>{a.isUnmounted||T()});return}}let ie=P,Ee;gt(a,!1),P?(P.el=ae.el,J(a,P,O)):P=ae,L&&an(L),(Ee=P.props&&P.props.onVnodeBeforeUpdate)&&Be(Ee,Z,P,ae),gt(a,!0);const Se=Wl(a),Ge=a.subTree;a.subTree=Se,A(Ge,Se,g(Ge.el),Dn(Ge),a,k,w),P.el=Se.el,ie===null&&wr(a,Se.el),B&&Ce(B,k),(Ee=P.props&&P.props.onVnodeUpdated)&&Ce(()=>Be(Ee,Z,P,ae),k)}else{let P;const{el:L,props:B}=f,{bm:Z,m:ae,parent:ie,root:Ee,type:Se}=a,Ge=Kt(f);gt(a,!1),Z&&an(Z),!Ge&&(P=B&&B.onVnodeBeforeMount)&&Be(P,ie,f),gt(a,!0);{Ee.ce&&Ee.ce._injectChildStyle(Se);const ze=a.subTree=Wl(a);A(null,ze,m,$,a,k,w),f.el=ze.el}if(ae&&Ce(ae,k),!Ge&&(P=B&&B.onVnodeMounted)){const ze=f;Ce(()=>Be(P,ie,ze),k)}(f.shapeFlag&256||ie&&Kt(ie.vnode)&&ie.vnode.shapeFlag&256)&&a.a&&Ce(a.a,k),a.isMounted=!0,f=m=$=null}};a.scope.on();const M=a.effect=new Hs(T);a.scope.off();const C=a.update=M.run.bind(M),j=a.job=M.runIfDirty.bind(M);j.i=a,j.id=a.uid,M.scheduler=()=>as(j),gt(a,!0),C()},J=(a,f,m)=>{f.component=a;const $=a.vnode.props;a.vnode=f,a.next=null,or(a,f.props,$,m),ar(a,f.children,m),Ye(),ul(a),Ze()},ne=(a,f,m,$,k,w,O,T,M=!1)=>{const C=a&&a.children,j=a?a.shapeFlag:0,P=f.children,{patchFlag:L,shapeFlag:B}=f;if(L>0){if(L&128){at(C,P,m,$,k,w,O,T,M);return}else if(L&256){We(C,P,m,$,k,w,O,T,M);return}}B&8?(j&16&&sn(C,k,w),P!==C&&d(m,P)):j&16?B&16?at(C,P,m,$,k,w,O,T,M):sn(C,k,w,!0):(j&8&&d(m,""),B&16&&G(P,m,$,k,w,O,T,M))},We=(a,f,m,$,k,w,O,T,M)=>{a=a||mt,f=f||mt;const C=a.length,j=f.length,P=Math.min(C,j);let L;for(L=0;L<P;L++){const B=f[L]=M?rt(f[L]):Ue(f[L]);A(a[L],B,m,null,k,w,O,T,M)}C>j?sn(a,k,w,!0,!1,P):G(f,m,$,k,w,O,T,M,P)},at=(a,f,m,$,k,w,O,T,M)=>{let C=0;const j=f.length;let P=a.length-1,L=j-1;for(;C<=P&&C<=L;){const B=a[C],Z=f[C]=M?rt(f[C]):Ue(f[C]);if(zt(B,Z))A(B,Z,m,null,k,w,O,T,M);else break;C++}for(;C<=P&&C<=L;){const B=a[P],Z=f[L]=M?rt(f[L]):Ue(f[L]);if(zt(B,Z))A(B,Z,m,null,k,w,O,T,M);else break;P--,L--}if(C>P){if(C<=L){const B=L+1,Z=B<j?f[B].el:$;for(;C<=L;)A(null,f[C]=M?rt(f[C]):Ue(f[C]),m,Z,k,w,O,T,M),C++}}else if(C>L)for(;C<=P;)me(a[C],k,w,!0),C++;else{const B=C,Z=C,ae=new Map;for(C=Z;C<=L;C++){const Re=f[C]=M?rt(f[C]):Ue(f[C]);Re.key!=null&&ae.set(Re.key,C)}let ie,Ee=0;const Se=L-Z+1;let Ge=!1,ze=0;const on=new Array(Se);for(C=0;C<Se;C++)on[C]=0;for(C=B;C<=P;C++){const Re=a[C];if(Ee>=Se){me(Re,k,w,!0);continue}let Je;if(Re.key!=null)Je=ae.get(Re.key);else for(ie=Z;ie<=L;ie++)if(on[ie-Z]===0&&zt(Re,f[ie])){Je=ie;break}Je===void 0?me(Re,k,w,!0):(on[Je-Z]=C+1,Je>=ze?ze=Je:Ge=!0,A(Re,f[Je],m,null,k,w,O,T,M),Ee++)}const Ni=Ge?hr(on):mt;for(ie=Ni.length-1,C=Se-1;C>=0;C--){const Re=Z+C,Je=f[Re],Fi=Re+1<j?f[Re+1].el:$;on[C]===0?A(null,Je,m,Fi,k,w,O,T,M):Ge&&(ie<0||C!==Ni[ie]?Pe(Je,m,Fi,2):ie--)}}},Pe=(a,f,m,$,k=null)=>{const{el:w,type:O,transition:T,children:M,shapeFlag:C}=a;if(C&6){Pe(a.component.subTree,f,m,$);return}if(C&128){a.suspense.move(f,m,$);return}if(C&64){O.move(a,f,m,ln);return}if(O===H){s(w,f,m);for(let P=0;P<M.length;P++)Pe(M[P],f,m,$);s(a.anchor,f,m);return}if(O===En){te(a,f,m);return}if($!==2&&C&1&&T)if($===0)T.beforeEnter(w),s(w,f,m),Ce(()=>T.enter(w),k);else{const{leave:P,delayLeave:L,afterLeave:B}=T,Z=()=>s(w,f,m),ae=()=>{P(w,()=>{Z(),B&&B()})};L?L(w,Z,ae):ae()}else s(w,f,m)},me=(a,f,m,$=!1,k=!1)=>{const{type:w,props:O,ref:T,children:M,dynamicChildren:C,shapeFlag:j,patchFlag:P,dirs:L,cacheIndex:B}=a;if(P===-2&&(k=!1),T!=null&&Cn(T,null,m,a,!0),B!=null&&(f.renderCache[B]=void 0),j&256){f.ctx.deactivate(a);return}const Z=j&1&&L,ae=!Kt(a);let ie;if(ae&&(ie=O&&O.onVnodeBeforeUnmount)&&Be(ie,f,a),j&6)wf(a.component,m,$);else{if(j&128){a.suspense.unmount(m,$);return}Z&&ht(a,null,f,"beforeUnmount"),j&64?a.type.remove(a,f,m,ln,$):C&&!C.hasOnce&&(w!==H||P>0&&P&64)?sn(C,f,m,!1,!0):(w===H&&P&384||!k&&j&16)&&sn(M,f,m),$&&nn(a)}(ae&&(ie=O&&O.onVnodeUnmounted)||Z)&&Ce(()=>{ie&&Be(ie,f,a),Z&&ht(a,null,f,"unmounted")},m)},nn=a=>{const{type:f,el:m,anchor:$,transition:k}=a;if(f===H){kf(m,$);return}if(f===En){E(a);return}const w=()=>{l(m),k&&!k.persisted&&k.afterLeave&&k.afterLeave()};if(a.shapeFlag&1&&k&&!k.persisted){const{leave:O,delayLeave:T}=k,M=()=>O(m,w);T?T(a.el,w,M):M()}else w()},kf=(a,f)=>{let m;for(;a!==f;)m=v(a),l(a),a=m;l(f)},wf=(a,f,m)=>{const{bum:$,scope:k,job:w,subTree:O,um:T,m:M,a:C}=a;jl(M),jl(C),$&&an($),k.stop(),w&&(w.flags|=8,me(O,a,f,m)),T&&Ce(T,f),Ce(()=>{a.isUnmounted=!0},f),f&&f.pendingBranch&&!f.isUnmounted&&a.asyncDep&&!a.asyncResolved&&a.suspenseId===f.pendingId&&(f.deps--,f.deps===0&&f.resolve())},sn=(a,f,m,$=!1,k=!1,w=0)=>{for(let O=w;O<a.length;O++)me(a[O],f,m,$,k)},Dn=a=>{if(a.shapeFlag&6)return Dn(a.component.subTree);if(a.shapeFlag&128)return a.suspense.next();const f=v(a.anchor||a.el),m=f&&f[dl];return m?v(m):f};let Ts=!1;const Pi=(a,f,m)=>{a==null?f._vnode&&me(f._vnode,null,null,!0):A(f._vnode||null,a,f,null,null,null,m),f._vnode=a,Ts||(Ts=!0,ul(),cl(),Ts=!1)},ln={p:A,um:me,m:Pe,r:nn,mt:q,mc:G,pc:ne,pbc:U,n:Dn,o:e};return{render:Pi,hydrate:void 0,createApp:sr(Pi)}}function xs({type:e,props:t},n){return n==="svg"&&e==="foreignObject"||n==="mathml"&&e==="annotation-xml"&&t&&t.encoding&&t.encoding.includes("html")?void 0:n}function gt({effect:e,job:t},n){n?(e.flags|=32,t.flags|=4):(e.flags&=-33,t.flags&=-5)}function pr(e,t){return(!e||e&&!e.pendingBranch)&&t&&!t.persisted}function ks(e,t,n=!1){const s=e.children,l=t.children;if(D(s)&&D(l))for(let i=0;i<s.length;i++){const o=s[i];let r=l[i];r.shapeFlag&1&&!r.dynamicChildren&&((r.patchFlag<=0||r.patchFlag===32)&&(r=l[i]=rt(l[i]),r.el=o.el),!n&&r.patchFlag!==-2&&ks(o,r)),r.type===An&&(r.el=o.el)}}function hr(e){const t=e.slice(),n=[0];let s,l,i,o,r;const c=e.length;for(s=0;s<c;s++){const p=e[s];if(p!==0){if(l=n[n.length-1],e[l]<p){t[s]=l,n.push(s);continue}for(i=0,o=n.length-1;i<o;)r=i+o>>1,e[n[r]]<p?i=r+1:o=r;p<e[n[i]]&&(i>0&&(t[s]=n[i-1]),n[i]=s)}}for(i=n.length,o=n[i-1];i-- >0;)n[i]=o,o=t[o];return n}function Dl(e){const t=e.subTree.component;if(t)return t.asyncDep&&!t.asyncResolved?t:Dl(t)}function jl(e){if(e)for(let t=0;t<e.length;t++)e[t].flags|=8}const gr=Symbol.for("v-scx"),vr=()=>Sn(gr);function Mt(e,t,n){return Kl(e,t,n)}function Kl(e,t,n=oe){const{immediate:s,deep:l,flush:i,once:o}=n,r=ke({},n),c=t&&s||!t&&i!=="post";let p;if(Yt){if(i==="sync"){const h=vr();p=h.__watcherHandles||(h.__watcherHandles=[])}else if(!c){const h=()=>{};return h.stop=He,h.resume=He,h.pause=He,h}}const d=be;r.call=(h,b,A)=>De(h,d,b,A);let g=!1;i==="post"?r.scheduler=h=>{Ce(h,d&&d.suspense)}:i!=="sync"&&(g=!0,r.scheduler=(h,b)=>{b?h():as(h)}),r.augmentJob=h=>{t&&(h.flags|=4),g&&(h.flags|=2,d&&(h.id=d.uid,h.i=d))};const v=$o(e,t,r);return Yt&&(p?p.push(v):c&&v()),v}function mr(e,t,n){const s=this.proxy,l=pe(e)?e.includes(".")?Ul(s,e):()=>s[e]:e.bind(s,s);let i;W(t)?i=t:(i=t.handler,n=t);const o=Jt(this),r=Kl(l,i.bind(s),n);return o(),r}function Ul(e,t){const n=t.split(".");return()=>{let s=e;for(let l=0;l<n.length&&s;l++)s=s[n[l]];return s}}const _r=(e,t)=>t==="modelValue"||t==="model-value"?e.modelModifiers:e[`${t}Modifiers`]||e[`${Oe(t)}Modifiers`]||e[`${lt(t)}Modifiers`];function br(e,t,...n){if(e.isUnmounted)return;const s=e.vnode.props||oe;let l=n;const i=t.startsWith("update:"),o=i&&_r(s,t.slice(7));o&&(o.trim&&(l=n.map(d=>pe(d)?d.trim():d)),o.number&&(l=n.map(fn)));let r,c=s[r=Wn(t)]||s[r=Wn(Oe(t))];!c&&i&&(c=s[r=Wn(lt(t))]),c&&De(c,e,6,l);const p=s[r+"Once"];if(p){if(!e.emitted)e.emitted={};else if(e.emitted[r])return;e.emitted[r]=!0,De(p,e,6,l)}}function Bl(e,t,n=!1){const s=t.emitsCache,l=s.get(e);if(l!==void 0)return l;const i=e.emits;let o={},r=!1;if(!W(e)){const c=p=>{const d=Bl(p,t,!0);d&&(r=!0,ke(o,d))};!n&&t.mixins.length&&t.mixins.forEach(c),e.extends&&c(e.extends),e.mixins&&e.mixins.forEach(c)}return!i&&!r?(fe(e)&&s.set(e,null),null):(D(i)?i.forEach(c=>o[c]=null):ke(o,i),fe(e)&&s.set(e,o),o)}function Tn(e,t){return!e||!rn(t)?!1:(t=t.slice(2).replace(/Once$/,""),se(e,t[0].toLowerCase()+t.slice(1))||se(e,lt(t))||se(e,t))}function Mf(){}function Wl(e){const{type:t,vnode:n,proxy:s,withProxy:l,propsOptions:[i],slots:o,attrs:r,emit:c,render:p,renderCache:d,props:g,data:v,setupState:h,ctx:b,inheritAttrs:A}=e,le=kn(e);let z,Q;try{if(n.shapeFlag&4){const E=l||s,R=E;z=Ue(p.call(R,E,d,g,h,v,b)),Q=r}else{const E=t;z=Ue(E.length>1?E(g,{attrs:r,slots:o,emit:c}):E(g,null)),Q=t.props?r:yr(r)}}catch(E){Wt.length=0,yn(E,e,1),z=Fe(vt)}let te=z;if(Q&&A!==!1){const E=Object.keys(Q),{shapeFlag:R}=te;E.length&&R&7&&(i&&E.some(Kn)&&(Q=xr(Q,i)),te=St(te,Q,!1,!0))}return n.dirs&&(te=St(te,null,!1,!0),te.dirs=te.dirs?te.dirs.concat(n.dirs):n.dirs),n.transition&&ds(te,n.transition),z=te,kn(le),z}const yr=e=>{let t;for(const n in e)(n==="class"||n==="style"||rn(n))&&((t||(t={}))[n]=e[n]);return t},xr=(e,t)=>{const n={};for(const s in e)(!Kn(s)||!(s.slice(9)in t))&&(n[s]=e[s]);return n};function kr(e,t,n){const{props:s,children:l,component:i}=e,{props:o,children:r,patchFlag:c}=t,p=i.emitsOptions;if(t.dirs||t.transition)return!0;if(n&&c>=0){if(c&1024)return!0;if(c&16)return s?Gl(s,o,p):!!o;if(c&8){const d=t.dynamicProps;for(let g=0;g<d.length;g++){const v=d[g];if(o[v]!==s[v]&&!Tn(p,v))return!0}}}else return(l||r)&&(!r||!r.$stable)?!0:s===o?!1:s?o?Gl(s,o,p):!0:!!o;return!1}function Gl(e,t,n){const s=Object.keys(t);if(s.length!==Object.keys(e).length)return!0;for(let l=0;l<s.length;l++){const i=s[l];if(t[i]!==e[i]&&!Tn(n,i))return!0}return!1}function wr({vnode:e,parent:t},n){for(;t;){const s=t.subTree;if(s.suspense&&s.suspense.activeBranch===e&&(s.el=e.el),s===e)(e=t.vnode).el=n,t=t.parent;else break}}const zl=e=>e.__isSuspense;function $r(e,t){t&&t.pendingBranch?D(e)?t.effects.push(...e):t.effects.push(e):Eo(e)}const H=Symbol.for("v-fgt"),An=Symbol.for("v-txt"),vt=Symbol.for("v-cmt"),En=Symbol.for("v-stc"),Wt=[];let Ae=null;function y(e=!1){Wt.push(Ae=e?null:[])}function Cr(){Wt.pop(),Ae=Wt[Wt.length-1]||null}let Gt=1;function Jl(e,t=!1){Gt+=e,e<0&&Ae&&t&&(Ae.hasOnce=!0)}function Yl(e){return e.dynamicChildren=Gt>0?Ae||mt:null,Cr(),Gt>0&&Ae&&Ae.push(e),e}function x(e,t,n,s,l,i){return Yl(u(e,t,n,s,l,i,!0))}function Rn(e,t,n,s,l){return Yl(Fe(e,t,n,s,l,!0))}function Zl(e){return e?e.__v_isVNode===!0:!1}function zt(e,t){return e.type===t.type&&e.key===t.key}const Xl=({key:e})=>e??null,On=({ref:e,ref_key:t,ref_for:n})=>(typeof e=="number"&&(e=""+e),e!=null?pe(e)||_e(e)||W(e)?{i:qe,r:e,k:t,f:!!n}:e:null);function u(e,t=null,n=null,s=0,l=null,i=e===H?0:1,o=!1,r=!1){const c={__v_isVNode:!0,__v_skip:!0,type:e,props:t,key:t&&Xl(t),ref:t&&On(t),scopeId:fl,slotScopeIds:null,children:n,component:null,suspense:null,ssContent:null,ssFallback:null,dirs:null,transition:null,el:null,anchor:null,target:null,targetStart:null,targetAnchor:null,staticCount:0,shapeFlag:i,patchFlag:s,dynamicProps:l,dynamicChildren:null,appContext:null,ctx:qe};return r?(ws(c,n),i&128&&e.normalize(c)):n&&(c.shapeFlag|=pe(n)?8:16),Gt>0&&!o&&Ae&&(c.patchFlag>0||i&6)&&c.patchFlag!==32&&Ae.push(c),c}const Fe=qr;function qr(e,t=null,n=null,s=0,l=null,i=!1){if((!e||e===kl)&&(e=vt),Zl(e)){const r=St(e,t,!0);return n&&ws(r,n),Gt>0&&!i&&Ae&&(r.shapeFlag&6?Ae[Ae.indexOf(e)]=r:Ae.push(r)),r.patchFlag=-2,r}if(Hr(e)&&(e=e.__vccOpts),t){t=Mr(t);let{class:r,style:c}=t;r&&!pe(r)&&(t.class=ve(r)),fe(c)&&(rs(c)&&!D(c)&&(c=ke({},c)),t.style=yt(c))}const o=pe(e)?1:zl(e)?128:Oo(e)?64:fe(e)?4:W(e)?2:0;return u(e,t,n,s,l,o,i,!0)}function Mr(e){return e?rs(e)||Ol(e)?ke({},e):e:null}function St(e,t,n=!1,s=!1){const{props:l,ref:i,patchFlag:o,children:r,transition:c}=e,p=t?Ql(l||{},t):l,d={__v_isVNode:!0,__v_skip:!0,type:e.type,props:p,key:p&&Xl(p),ref:t&&t.ref?n&&i?D(i)?i.concat(On(t)):[i,On(t)]:On(t):i,scopeId:e.scopeId,slotScopeIds:e.slotScopeIds,children:r,target:e.target,targetStart:e.targetStart,targetAnchor:e.targetAnchor,staticCount:e.staticCount,shapeFlag:e.shapeFlag,patchFlag:t&&e.type!==H?o===-1?16:o|16:o,dynamicProps:e.dynamicProps,dynamicChildren:e.dynamicChildren,appContext:e.appContext,dirs:e.dirs,transition:c,component:e.component,suspense:e.suspense,ssContent:e.ssContent&&St(e.ssContent),ssFallback:e.ssFallback&&St(e.ssFallback),el:e.el,anchor:e.anchor,ctx:e.ctx,ce:e.ce};return c&&s&&ds(d,c.clone(d)),d}function ee(e=" ",t=0){return Fe(An,null,e,t)}function Sr(e,t){const n=Fe(En,null,e);return n.staticCount=t,n}function Me(e="",t=!1){return t?(y(),Rn(vt,null,e)):Fe(vt,null,e)}function Ue(e){return e==null||typeof e=="boolean"?Fe(vt):D(e)?Fe(H,null,e.slice()):Zl(e)?rt(e):Fe(An,null,String(e))}function rt(e){return e.el===null&&e.patchFlag!==-1||e.memo?e:St(e)}function ws(e,t){let n=0;const{shapeFlag:s}=e;if(t==null)t=null;else if(D(t))n=16;else if(typeof t=="object")if(s&65){const l=t.default;l&&(l._c&&(l._d=!1),ws(e,l()),l._c&&(l._d=!0));return}else{n=32;const l=t._;!l&&!Ol(t)?t._ctx=qe:l===3&&qe&&(qe.slots._===1?t._=1:(t._=2,e.patchFlag|=1024))}else W(t)?(t={default:t,_ctx:qe},n=32):(t=String(t),s&64?(n=16,t=[ee(t)]):n=8);e.children=t,e.shapeFlag|=n}function Ql(...e){const t={};for(let n=0;n<e.length;n++){const s=e[n];for(const l in s)if(l==="class")t.class!==s.class&&(t.class=ve([t.class,s.class]));else if(l==="style")t.style=yt([t.style,s.style]);else if(rn(l)){const i=t[l],o=s[l];o&&i!==o&&!(D(i)&&i.includes(o))&&(t[l]=i?[].concat(i,o):o)}else l!==""&&(t[l]=s[l])}return t}function Be(e,t,n,s=null){De(e,t,7,[n,s])}const Tr=Al();let Ar=0;function Er(e,t,n){const s=e.type,l=(t?t.appContext:e.appContext)||Tr,i={uid:Ar++,vnode:e,type:s,parent:t,appContext:l,root:null,next:null,subTree:null,effect:null,update:null,job:null,scope:new Ji(!0),render:null,proxy:null,exposed:null,exposeProxy:null,withProxy:null,provides:t?t.provides:Object.create(l.provides),ids:t?t.ids:["",0,0],accessCache:null,renderCache:[],components:null,directives:null,propsOptions:Pl(s,l),emitsOptions:Bl(s,l),emit:null,emitted:null,propsDefaults:oe,inheritAttrs:s.inheritAttrs,ctx:oe,data:oe,props:oe,attrs:oe,slots:oe,refs:oe,setupState:oe,setupContext:null,suspense:n,suspenseId:n?n.pendingId:0,asyncDep:null,asyncResolved:!1,isMounted:!1,isUnmounted:!1,isDeactivated:!1,bc:null,c:null,bm:null,m:null,bu:null,u:null,um:null,bum:null,da:null,a:null,rtg:null,rtc:null,ec:null,sp:null};return i.ctx={_:i},i.root=t?t.root:i,i.emit=br.bind(null,i),e.ce&&e.ce(i),i}let be=null;const Rr=()=>be||qe;let In,$s;{const e=dn(),t=(n,s)=>{let l;return(l=e[n])||(l=e[n]=[]),l.push(s),i=>{l.length>1?l.forEach(o=>o(i)):l[0](i)}};In=t("__VUE_INSTANCE_SETTERS__",n=>be=n),$s=t("__VUE_SSR_SETTERS__",n=>Yt=n)}const Jt=e=>{const t=be;return In(e),e.scope.on(),()=>{e.scope.off(),In(t)}},ei=()=>{be&&be.scope.off(),In(null)};function ti(e){return e.vnode.shapeFlag&4}let Yt=!1;function Or(e,t=!1,n=!1){t&&$s(t);const{props:s,children:l}=e.vnode,i=ti(e);ir(e,s,i,t),cr(e,l,n);const o=i?Ir(e,t):void 0;return t&&$s(!1),o}function Ir(e,t){const n=e.type;e.accessCache=Object.create(null),e.proxy=new Proxy(e.ctx,Yo);const{setup:s}=n;if(s){Ye();const l=e.setupContext=s.length>1?Nr(e):null,i=Jt(e),o=wt(s,e,0,[e.props,l]),r=Es(o);if(Ze(),i(),(r||e.sp)&&!Kt(e)&&_l(e),r){if(o.then(ei,ei),t)return o.then(c=>{ni(e,c)}).catch(c=>{yn(c,e,0)});e.asyncDep=o}else ni(e,o)}else si(e)}function ni(e,t,n){W(t)?e.type.__ssrInlineRender?e.ssrRender=t:e.render=t:fe(t)&&(e.setupState=ll(t)),si(e)}function si(e,t,n){const s=e.type;e.render||(e.render=s.render||He);{const l=Jt(e);Ye();try{Zo(e)}finally{Ze(),l()}}}const Pr={get(e,t){return ye(e,"get",""),e[t]}};function Nr(e){const t=n=>{e.exposed=n||{}};return{attrs:new Proxy(e.attrs,Pr),slots:e.slots,emit:e.emit,expose:t}}function Pn(e){return e.exposed?e.exposeProxy||(e.exposeProxy=new Proxy(ll(mo(e.exposed)),{get(t,n){if(n in t)return t[n];if(n in Ut)return Ut[n](e)},has(t,n){return n in t||n in Ut}})):e.proxy}const Fr=/(?:^|[-_])(\w)/g,Lr=e=>e.replace(Fr,t=>t.toUpperCase()).replace(/[-_]/g,"");function li(e,t=!0){return W(e)?e.displayName||e.name:e.name||t&&e.__name}function ii(e,t,n=!1){let s=li(t);if(!s&&t.__file){const l=t.__file.match(/([^/\\]+)\.\w+$/);l&&(s=l[1])}if(!s&&e&&e.parent){const l=i=>{for(const o in i)if(i[o]===t)return o};s=l(e.components||e.parent.type.components)||l(e.appContext.components)}return s?Lr(s):n?"App":"Anonymous"}function Hr(e){return W(e)&&"__vccOpts"in e}const he=(e,t)=>ko(e,t,Yt),Vr="3.5.13";/**
+* @vue/runtime-dom v3.5.13
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/let Cs;const oi=typeof window<"u"&&window.trustedTypes;if(oi)try{Cs=oi.createPolicy("vue",{createHTML:e=>e})}catch{}const ri=Cs?e=>Cs.createHTML(e):e=>e,Dr="http://www.w3.org/2000/svg",jr="http://www.w3.org/1998/Math/MathML",nt=typeof document<"u"?document:null,ui=nt&&nt.createElement("template"),Kr={insert:(e,t,n)=>{t.insertBefore(e,n||null)},remove:e=>{const t=e.parentNode;t&&t.removeChild(e)},createElement:(e,t,n,s)=>{const l=t==="svg"?nt.createElementNS(Dr,e):t==="mathml"?nt.createElementNS(jr,e):n?nt.createElement(e,{is:n}):nt.createElement(e);return e==="select"&&s&&s.multiple!=null&&l.setAttribute("multiple",s.multiple),l},createText:e=>nt.createTextNode(e),createComment:e=>nt.createComment(e),setText:(e,t)=>{e.nodeValue=t},setElementText:(e,t)=>{e.textContent=t},parentNode:e=>e.parentNode,nextSibling:e=>e.nextSibling,querySelector:e=>nt.querySelector(e),setScopeId(e,t){e.setAttribute(t,"")},insertStaticContent(e,t,n,s,l,i){const o=n?n.previousSibling:t.lastChild;if(l&&(l===i||l.nextSibling))for(;t.insertBefore(l.cloneNode(!0),n),!(l===i||!(l=l.nextSibling)););else{ui.innerHTML=ri(s==="svg"?`<svg>${e}</svg>`:s==="mathml"?`<math>${e}</math>`:e);const r=ui.content;if(s==="svg"||s==="mathml"){const c=r.firstChild;for(;c.firstChild;)r.appendChild(c.firstChild);r.removeChild(c)}t.insertBefore(r,n)}return[o?o.nextSibling:t.firstChild,n?n.previousSibling:t.lastChild]}},Ur=Symbol("_vtc");function Br(e,t,n){const s=e[Ur];s&&(t=(t?[t,...s]:[...s]).join(" ")),t==null?e.removeAttribute("class"):n?e.setAttribute("class",t):e.className=t}const Nn=Symbol("_vod"),ci=Symbol("_vsh"),Wr={beforeMount(e,{value:t},{transition:n}){e[Nn]=e.style.display==="none"?"":e.style.display,n&&t?n.beforeEnter(e):Zt(e,t)},mounted(e,{value:t},{transition:n}){n&&t&&n.enter(e)},updated(e,{value:t,oldValue:n},{transition:s}){!t!=!n&&(s?t?(s.beforeEnter(e),Zt(e,!0),s.enter(e)):s.leave(e,()=>{Zt(e,!1)}):Zt(e,t))},beforeUnmount(e,{value:t}){Zt(e,t)}};function Zt(e,t){e.style.display=t?e[Nn]:"none",e[ci]=!t}const Gr=Symbol(""),zr=/(^|;)\s*display\s*:/;function Jr(e,t,n){const s=e.style,l=pe(n);let i=!1;if(n&&!l){if(t)if(pe(t))for(const o of t.split(";")){const r=o.slice(0,o.indexOf(":")).trim();n[r]==null&&Fn(s,r,"")}else for(const o in t)n[o]==null&&Fn(s,o,"");for(const o in n)o==="display"&&(i=!0),Fn(s,o,n[o])}else if(l){if(t!==n){const o=s[Gr];o&&(n+=";"+o),s.cssText=n,i=zr.test(n)}}else t&&e.removeAttribute("style");Nn in e&&(e[Nn]=i?s.display:"",e[ci]&&(s.display="none"))}const ai=/\s*!important$/;function Fn(e,t,n){if(D(n))n.forEach(s=>Fn(e,t,s));else if(n==null&&(n=""),t.startsWith("--"))e.setProperty(t,n);else{const s=Yr(e,t);ai.test(n)?e.setProperty(lt(s),n.replace(ai,""),"important"):e[s]=n}}const fi=["Webkit","Moz","ms"],qs={};function Yr(e,t){const n=qs[t];if(n)return n;let s=Oe(t);if(s!=="filter"&&s in e)return qs[t]=s;s=cn(s);for(let l=0;l<fi.length;l++){const i=fi[l]+s;if(i in e)return qs[t]=i}return t}const di="http://www.w3.org/1999/xlink";function pi(e,t,n,s,l,i=Gi(t)){s&&t.startsWith("xlink:")?n==null?e.removeAttributeNS(di,t.slice(6,t.length)):e.setAttributeNS(di,t,n):n==null||i&&!Ns(n)?e.removeAttribute(t):e.setAttribute(t,i?"":Ve(n)?String(n):n)}function hi(e,t,n,s,l){if(t==="innerHTML"||t==="textContent"){n!=null&&(e[t]=t==="innerHTML"?ri(n):n);return}const i=e.tagName;if(t==="value"&&i!=="PROGRESS"&&!i.includes("-")){const r=i==="OPTION"?e.getAttribute("value")||"":e.value,c=n==null?e.type==="checkbox"?"on":"":String(n);(r!==c||!("_value"in e))&&(e.value=c),n==null&&e.removeAttribute(t),e._value=n;return}let o=!1;if(n===""||n==null){const r=typeof e[t];r==="boolean"?n=Ns(n):n==null&&r==="string"?(n="",o=!0):r==="number"&&(n=0,o=!0)}try{e[t]=n}catch{}o&&e.removeAttribute(l||t)}function ut(e,t,n,s){e.addEventListener(t,n,s)}function Zr(e,t,n,s){e.removeEventListener(t,n,s)}const gi=Symbol("_vei");function Xr(e,t,n,s,l=null){const i=e[gi]||(e[gi]={}),o=i[t];if(s&&o)o.value=s;else{const[r,c]=Qr(t);if(s){const p=i[t]=nu(s,l);ut(e,r,p,c)}else o&&(Zr(e,r,o,c),i[t]=void 0)}}const vi=/(?:Once|Passive|Capture)$/;function Qr(e){let t;if(vi.test(e)){t={};let s;for(;s=e.match(vi);)e=e.slice(0,e.length-s[0].length),t[s[0].toLowerCase()]=!0}return[e[2]===":"?e.slice(3):lt(e.slice(2)),t]}let Ms=0;const eu=Promise.resolve(),tu=()=>Ms||(eu.then(()=>Ms=0),Ms=Date.now());function nu(e,t){const n=s=>{if(!s._vts)s._vts=Date.now();else if(s._vts<=n.attached)return;De(su(s,n.value),t,5,[s])};return n.value=e,n.attached=tu(),n}function su(e,t){if(D(t)){const n=e.stopImmediatePropagation;return e.stopImmediatePropagation=()=>{n.call(e),e._stopped=!0},t.map(s=>l=>!l._stopped&&s&&s(l))}else return t}const mi=e=>e.charCodeAt(0)===111&&e.charCodeAt(1)===110&&e.charCodeAt(2)>96&&e.charCodeAt(2)<123,lu=(e,t,n,s,l,i)=>{const o=l==="svg";t==="class"?Br(e,s,o):t==="style"?Jr(e,n,s):rn(t)?Kn(t)||Xr(e,t,n,s,i):(t[0]==="."?(t=t.slice(1),!0):t[0]==="^"?(t=t.slice(1),!1):iu(e,t,s,o))?(hi(e,t,s),!e.tagName.includes("-")&&(t==="value"||t==="checked"||t==="selected")&&pi(e,t,s,o,i,t!=="value")):e._isVueCE&&(/[A-Z]/.test(t)||!pe(s))?hi(e,Oe(t),s,i,t):(t==="true-value"?e._trueValue=s:t==="false-value"&&(e._falseValue=s),pi(e,t,s,o))};function iu(e,t,n,s){if(s)return!!(t==="innerHTML"||t==="textContent"||t in e&&mi(t)&&W(n));if(t==="spellcheck"||t==="draggable"||t==="translate"||t==="form"||t==="list"&&e.tagName==="INPUT"||t==="type"&&e.tagName==="TEXTAREA")return!1;if(t==="width"||t==="height"){const l=e.tagName;if(l==="IMG"||l==="VIDEO"||l==="CANVAS"||l==="SOURCE")return!1}return mi(t)&&pe(n)?!1:t in e}const Tt=e=>{const t=e.props["onUpdate:modelValue"]||!1;return D(t)?n=>an(t,n):t};function ou(e){e.target.composing=!0}function _i(e){const t=e.target;t.composing&&(t.composing=!1,t.dispatchEvent(new Event("input")))}const st=Symbol("_assign"),Xt={created(e,{modifiers:{lazy:t,trim:n,number:s}},l){e[st]=Tt(l);const i=s||l.props&&l.props.type==="number";ut(e,t?"change":"input",o=>{if(o.target.composing)return;let r=e.value;n&&(r=r.trim()),i&&(r=fn(r)),e[st](r)}),n&&ut(e,"change",()=>{e.value=e.value.trim()}),t||(ut(e,"compositionstart",ou),ut(e,"compositionend",_i),ut(e,"change",_i))},mounted(e,{value:t}){e.value=t??""},beforeUpdate(e,{value:t,oldValue:n,modifiers:{lazy:s,trim:l,number:i}},o){if(e[st]=Tt(o),e.composing)return;const r=(i||e.type==="number")&&!/^0\d/.test(e.value)?fn(e.value):e.value,c=t??"";r!==c&&(document.activeElement===e&&e.type!=="range"&&(s&&t===n||l&&e.value.trim()===c)||(e.value=c))}},bi={deep:!0,created(e,t,n){e[st]=Tt(n),ut(e,"change",()=>{const s=e._modelValue,l=Qt(e),i=e.checked,o=e[st];if(D(s)){const r=Gn(s,l),c=r!==-1;if(i&&!c)o(s.concat(l));else if(!i&&c){const p=[...s];p.splice(r,1),o(p)}}else if(bt(s)){const r=new Set(s);i?r.add(l):r.delete(l),o(r)}else o(wi(e,i))})},mounted:yi,beforeUpdate(e,t,n){e[st]=Tt(n),yi(e,t,n)}};function yi(e,{value:t,oldValue:n},s){e._modelValue=t;let l;if(D(t))l=Gn(t,s.props.value)>-1;else if(bt(t))l=t.has(s.props.value);else{if(t===n)return;l=Ot(t,wi(e,!0))}e.checked!==l&&(e.checked=l)}const xi={deep:!0,created(e,{value:t,modifiers:{number:n}},s){const l=bt(t);ut(e,"change",()=>{const i=Array.prototype.filter.call(e.options,o=>o.selected).map(o=>n?fn(Qt(o)):Qt(o));e[st](e.multiple?l?new Set(i):i:i[0]),e._assigning=!0,Vt(()=>{e._assigning=!1})}),e[st]=Tt(s)},mounted(e,{value:t}){ki(e,t)},beforeUpdate(e,t,n){e[st]=Tt(n)},updated(e,{value:t}){e._assigning||ki(e,t)}};function ki(e,t){const n=e.multiple,s=D(t);if(!(n&&!s&&!bt(t))){for(let l=0,i=e.options.length;l<i;l++){const o=e.options[l],r=Qt(o);if(n)if(s){const c=typeof r;c==="string"||c==="number"?o.selected=t.some(p=>String(p)===String(r)):o.selected=Gn(t,r)>-1}else o.selected=t.has(r);else if(Ot(Qt(o),t)){e.selectedIndex!==l&&(e.selectedIndex=l);return}}!n&&e.selectedIndex!==-1&&(e.selectedIndex=-1)}}function Qt(e){return"_value"in e?e._value:e.value}function wi(e,t){const n=t?"_trueValue":"_falseValue";return n in e?e[n]:t}const ru=["ctrl","shift","alt","meta"],uu={stop:e=>e.stopPropagation(),prevent:e=>e.preventDefault(),self:e=>e.target!==e.currentTarget,ctrl:e=>!e.ctrlKey,shift:e=>!e.shiftKey,alt:e=>!e.altKey,meta:e=>!e.metaKey,left:e=>"button"in e&&e.button!==0,middle:e=>"button"in e&&e.button!==1,right:e=>"button"in e&&e.button!==2,exact:(e,t)=>ru.some(n=>e[`${n}Key`]&&!t.includes(n))},Le=(e,t)=>{const n=e._withMods||(e._withMods={}),s=t.join(".");return n[s]||(n[s]=(l,...i)=>{for(let o=0;o<t.length;o++){const r=uu[t[o]];if(r&&r(l,t))return}return e(l,...i)})},cu={esc:"escape",space:" ",up:"arrow-up",left:"arrow-left",right:"arrow-right",down:"arrow-down",delete:"backspace"},au=(e,t)=>{const n=e._withKeys||(e._withKeys={}),s=t.join(".");return n[s]||(n[s]=l=>{if(!("key"in l))return;const i=lt(l.key);if(t.some(o=>o===i||cu[o]===i))return e(l)})},fu=ke({patchProp:lu},Kr);let $i;function du(){return $i||($i=fr(fu))}const Ci=(...e)=>{const t=du().createApp(...e),{mount:n}=t;return t.mount=s=>{const l=hu(s);if(!l)return;const i=t._component;!W(i)&&!i.render&&!i.template&&(i.template=l.innerHTML),l.nodeType===1&&(l.textContent="");const o=n(l,!1,pu(l));return l instanceof Element&&(l.removeAttribute("v-cloak"),l.setAttribute("data-v-app","")),o},t};function pu(e){if(e instanceof SVGElement)return"svg";if(typeof MathMLElement=="function"&&e instanceof MathMLElement)return"mathml"}function hu(e){return pe(e)?document.querySelector(e):e}const Ln={title:"使用 Gemini Neon 4 构建可靠的 AI 智能体",description:"中文翻译与交互图解。用一笔退款理解智能体的六个组成部分、架构选择、生产环境与发布评测。",date:"2026-12-17",originalTitle:"Building Reliable AI Agents with Gemini Neon 4",sourceUrl:"https://docs.google.com/document/d/1hf0lKt1NqZoJ8pdXcOgArjJULEgaFw5a"},gu={chapters:["核心理念","选择架构","推荐的生产环境架构","工具设计","图工程","循环工程","智能体团队与交接","上下文与技能","智能体记忆","评测策略","CI/CD 与确定性门禁","可观测性","建议的项目结构","Gemini Neon 4 的系统提示词模板","独立审查者提示词","实施路线图","反模式","生产环境检查清单","简明操作要诀","编写本指南所用的资料来源"],sections:[`<h1>使用 Gemini Neon 4 构建可靠的 AI 智能体</h1>
+<p>一份涵盖智能体架构、循环、图、记忆、工具、防护机制、审查和评测的实用指南。</p>
+<p>本文使用 Gemini Neon 4 作为所选推理模型的名称。请将其替换为你所用 SDK 中的实际模型标识符。下文介绍的架构不依赖于特定的模型或框架。</p>
+`,`<h2>1. 核心理念</h2>
+<p>单靠一大段提示词构建不出可靠的智能体。可靠的智能体是围绕模型构建的软件系统。</p>
+<p>用模型来解读信息、进行推理，并在不确定的情况下做决策。用常规代码处理精确计算、强制检查、权限控制、关键步骤的执行顺序以及不可逆操作。</p>
+<pre><code class="language-text">智能体系统 = 模型 + 工具 + 状态 + 控制流 + 防护机制 + 评测
+</code></pre>
+<p>实践准则：</p>
+<pre><code class="language-text">确定性工作          → 函数或服务
+存在歧义的推理      → Gemini Neon 4
+必须遵循的执行顺序  → 工作流或图
+迭代改进            → 有界循环
+不可逆操作          → 验证 + 确认 + 审计
+</code></pre>
+<p>能用代码保证准确性时，就不要靠叮嘱模型“务必准确”。</p>
+`,`<h2>2. 选择架构</h2>
+<p>从能解决问题的最简设计开始。只有在具备可量化的依据时，才增加复杂度。</p>
+<table>
+<thead>
+<tr>
+<th>架构</th>
+<th>最适用的场景</th>
+<th>主要优势</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单智能体</td>
+<td>任务小、工具少、操作顺序需灵活调整</td>
+<td>简单灵活</td>
+<td>随着复杂度增加，容易失去控制</td>
+</tr>
+<tr>
+<td>顺序工作流</td>
+<td>各步骤始终按固定顺序执行</td>
+<td>可预测</td>
+<td>缺乏灵活性</td>
+</tr>
+<tr>
+<td>并行工作流</td>
+<td>子任务相互独立</td>
+<td>延迟更低</td>
+<td>成本更高，结果合并更复杂</td>
+</tr>
+<tr>
+<td>智能体团队</td>
+<td>各专职智能体的职责稳定</td>
+<td>指令与上下文相互隔离</td>
+<td>委派和交接可能失败</td>
+</tr>
+<tr>
+<td>图工作流</td>
+<td>存在必经步骤、分支、审批或暂停点</td>
+<td>便于控制和审计</td>
+<td>工程开销更大</td>
+</tr>
+<tr>
+<td>动态图</td>
+<td>工作流的结构取决于输入</td>
+<td>能灵活适应输入</td>
+<td>更难测试和约束</td>
+</tr>
+</tbody>
+</table>
+<h3>决策树</h3>
+<ol>
+<li>一个模型配合两到五个工具，能否可靠地完成任务？
+<ul>
+<li>能：从一个智能体开始。</li>
+<li>不能：继续往下判断。</li>
+</ul>
+</li>
+<li>是否存在稳定且相互独立的职责领域？
+<ul>
+<li>有：引入专职智能体。</li>
+</ul>
+</li>
+<li>是否存在必经步骤、涉及资金的操作、审批或策略要求？
+<ul>
+<li>有：通过图和确定性节点强制落实这些要求。</li>
+</ul>
+</li>
+<li>是否有一些读取操作或调研任务彼此独立？
+<ul>
+<li>有：并行执行，并增加一个汇合或综合分析步骤。</li>
+</ul>
+</li>
+<li>是否必须反复执行，直到达到某个客观标准？
+<ul>
+<li>是：使用配有外部评测器的有界循环。</li>
+</ul>
+</li>
+</ol>
+<h3>何时不应使用图</h3>
+<p>不要仅仅因为一个系统被称为“智能体系统”，就为它构建一张图。几个函数加上一个智能体，通常运行得更快、成本更低，也更容易维护。</p>
+<p>需要明确控制以下事项时，使用图：</p>
+<ul>
+<li>必经步骤</li>
+<li>并行执行</li>
+<li>数据依赖关系</li>
+<li>停止点</li>
+<li>人工决策</li>
+<li>产生某个结果的执行路径</li>
+</ul>
+`,`<h2>3. 推荐的生产环境架构</h2>
+<pre><code class="language-text">用户 / 事件
+    │
+    ▼
+输入验证 ──► 身份认证 / 授权
+    │
+    ▼
+确定性路由器
+    │
+    ├──► 简单回复
+    ├──► 单智能体循环
+    ├──► 顺序工作流
+    └──► 图工作流
+              │
+              ├──► 数据检索节点
+              ├──► Gemini Neon 4 推理节点
+              ├──► 确定性策略节点
+              ├──► 工具 / 操作节点
+              ├──► 独立审查者
+              └──► 人工审批
+    │
+    ▼
+输出验证 ──► 审计日志 ──► 回复
+</code></pre>
+<h3>围绕模型构建的四个层次</h3>
+<h4>第一层：学习</h4>
+<p>只向智能体提供与任务相关且符合当前情况的上下文：</p>
+<ul>
+<li>简明的代码仓库导航或领域概览</li>
+<li>当前计划和任务状态</li>
+<li>相关文档</li>
+<li>按需加载的技能</li>
+<li>准确的用户事实信息和相关语义记忆</li>
+</ul>
+<p>不要把整本手册塞进系统提示词。</p>
+<h4>第二层：防护</h4>
+<p>在模型外围设置确定性控制措施：</p>
+<ul>
+<li>数据模式（Schema）验证</li>
+<li>类型检查与编译</li>
+<li>单元测试和集成测试</li>
+<li>代码静态检查工具（Linter）</li>
+<li>机密信息扫描</li>
+<li>静态应用安全测试（SAST）和依赖扫描</li>
+<li>时间、迭代次数、Token 用量和成本预算</li>
+<li>工具和路径白名单</li>
+<li>服务端对每项操作的授权检查</li>
+</ul>
+<h4>第三层：审查</h4>
+<p>将生成与评审分开：</p>
+<ul>
+<li>让审查者在全新、独立的上下文中工作。</li>
+<li>对照需求和评分标准检查结果。</li>
+<li>对于用户界面（UI）相关工作，检查截图或视频。</li>
+<li>对于代码变更，审查代码差异、架构和改动范围。</li>
+<li>关键操作的最终审批权由人保留。</li>
+</ul>
+<h4>第四层：评分</h4>
+<p>评测应覆盖整套智能体运行框架（Harness），不能只看最终答案：</p>
+<ul>
+<li>工具选择</li>
+<li>工具参数</li>
+<li>操作顺序</li>
+<li>交接质量</li>
+<li>在现实环境中取得的实际结果</li>
+<li>成本和延迟</li>
+<li>多次运行结果的一致性</li>
+<li>更换模型、提示词或工具后出现的回归问题</li>
+</ul>
+`,`<h2>4. 工具设计</h2>
+<p>工具是模型与现实世界之间的契约。工具对外暴露的接口应当比底层服务提供的接口范围更窄。</p>
+<h3>好的工具应具备以下特征</h3>
+<ul>
+<li>单一且明确的职责</li>
+<li>严格的输入数据模式</li>
+<li>结构化的返回结果</li>
+<li>明确的错误类型</li>
+<li>符合最小权限原则的访问权限</li>
+<li>超时限制</li>
+<li>在可能的情况下具备幂等性</li>
+<li>链路追踪 ID</li>
+<li>明确区分读取操作和会产生副作用的操作</li>
+</ul>
+<p>示例：</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;create_refund&quot;,
+  &quot;description&quot;: &quot;只有在核实退款资格后才创建退款&quot;,
+  &quot;input_schema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;required&quot;: [&quot;order_id&quot;, &quot;amount&quot;, &quot;eligibility_token&quot;],
+    &quot;properties&quot;: {
+      &quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;},
+      &quot;amount&quot;: {&quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0},
+      &quot;eligibility_token&quot;: {&quot;type&quot;: &quot;string&quot;},
+      &quot;idempotency_key&quot;: {&quot;type&quot;: &quot;string&quot;}
+    },
+    &quot;additionalProperties&quot;: false
+  },
+  &quot;side_effect&quot;: true,
+  &quot;requires_confirmation&quot;: true
+}
+</code></pre>
+<p>避免使用职责范围过宽的工具：</p>
+<pre><code class="language-text">manage_order(order_id, action, options)
+</code></pre>
+<p>优先采用职责范围较窄的操作：</p>
+<pre><code class="language-text">get_order(order_id)
+check_refund_eligibility(order_id)
+preview_refund(order_id, amount)
+create_refund(order_id, amount, eligibility_token, idempotency_key)
+</code></pre>
+<p>模型不应自行计算精确的退款金额、核验自身权限或宣称操作已成功。这些工作必须由代码完成。</p>
+`,`<h2>5. 图工程</h2>
+<p>图描述了各个工作单元之间的关系。</p>
+<ul>
+<li><strong>节点</strong>：函数、模型调用、智能体、等待状态或人工操作。</li>
+<li><strong>边</strong>：状态转移条件和数据契约。</li>
+<li><strong>状态</strong>：有明确类型定义的工作流状态。</li>
+</ul>
+<h3>最简图</h3>
+<pre><code class="language-text">开始
+  │
+  ▼
+load_facts()          # 由代码执行，不调用模型
+  │
+  ▼
+reason_with_gemini()  # 由模型推理
+  │
+  ▼
+validate_output()     # 由代码执行
+  │
+  ▼
+结束
+</code></pre>
+<h3>扇出与扇入</h3>
+<pre><code class="language-text">               ┌──► get_order ─────┐
+开始 ── 扇出 ──┼──► get_payment ───┼──► 汇合 ──► policy_check
+               └──► get_history ───┘
+</code></pre>
+<p>相互独立的读取操作并发执行。汇合节点等待所有必需的分支完成，再将各分支的结果合并成一个有明确类型定义的对象。</p>
+<h3>路由</h3>
+<p>当可选路径是封闭集合，且结构化数据中已有判断所需的信号时，采用确定性路由：</p>
+<pre><code class="language-python">def route(case):
+    if case.missing_fields:
+        return &quot;request_information&quot;
+    if case.requires_exception:
+        return &quot;human_review&quot;
+    if case.eligible:
+        return &quot;execute_action&quot;
+    return &quot;reject&quot;
+</code></pre>
+<p>当输入是开放式的自然语言，常规规则难以可靠地对其分类时，使用 Gemini Neon 4 作为路由器。随后对照白名单验证所选路径。</p>
+<h3>人工介入</h3>
+<p>工作流必须将自身状态持久化，并在人工做出决策后恢复执行。</p>
+<pre><code class="language-text">proposed_action
+    │
+    ▼
+risk_check ── 高风险 ──► WAITING_FOR_APPROVAL
+    │                              │
+    低风险                         ▼
+    │                         resume(event)
+    └──────────────► execute_action
+</code></pre>
+<p>不要用提示词指令模拟等待。应在应用层暂停工作流。</p>
+`,`<h2>6. 循环工程</h2>
+<p>循环适用于有明确边界、需要重复执行且结果可验证的任务。</p>
+<pre><code class="language-text">规划 → 行动 → 观察 → 检查 → 改进
+               ▲             │
+               └─────────────┘
+</code></pre>
+<p>每个循环都需要：</p>
+<ul>
+<li>最大迭代次数（<code>max_iterations</code>）</li>
+<li>最长运行时间（<code>max_duration</code>）</li>
+<li>Token 用量上限（<code>max_tokens</code>）或成本上限（<code>max_cost</code>）</li>
+<li>可衡量的成功条件</li>
+<li>操作白名单</li>
+<li>反复失败时的停止规则</li>
+<li>预算耗尽后转交人工处理的机制</li>
+</ul>
+<pre><code class="language-python">def run_loop(task, budget, evaluator):
+    state = create_state(task)
+
+    for attempt in range(budget.max_iterations):
+        proposal = gemini_neon_4.act(state)
+        action = validate_action(proposal.action)
+        observation = execute(action)
+        score = evaluator.evaluate(task, observation)
+        state.record(proposal, observation, score)
+
+        if score.passed:
+            return success(state)
+        if state.cost &gt;= budget.max_cost:
+            break
+        if state.repeated_failure_count &gt;= 2:
+            break
+
+    return escalate_to_human(state)
+</code></pre>
+<h3>四种常见的循环失效情形</h3>
+<ol>
+<li><strong>循环失控</strong>：没有停止规则，因而不断消耗 Token 和资金。</li>
+<li><strong>自主执行缺乏验证</strong>：智能体在受污染的上下文中给自己的工作打分。</li>
+<li><strong>目标无法验证</strong>：“让它变得更好”缺乏可衡量的完成条件。</li>
+<li><strong>复杂度过高</strong>：试图用一个循环生成包含多个部分的大型产物。</li>
+</ol>
+<p>解决这些问题的方法是强制执行预算限制、使用独立评测器、定义客观标准，并将复杂工作放进图中，在各个节点内部使用规模更小的循环。</p>
+`,`<h2>7. 智能体团队与交接</h2>
+<p>如果某个角色具备以下各项独立要素，就有理由为它设置专职智能体：</p>
+<ul>
+<li>指令</li>
+<li>工具</li>
+<li>上下文</li>
+<li>完成标准</li>
+<li>职责边界</li>
+</ul>
+<pre><code class="language-text">协调智能体
+  ├── 物流专职智能体
+  ├── 账务专职智能体
+  └── 策略专职智能体
+</code></pre>
+<p>所有专职智能体都可以使用同一个底层模型。各自的角色由其指令、工具和上下文决定。</p>
+<p>只要能使用结构化数据，交接时就不要使用自由格式的摘要：</p>
+<pre><code class="language-json">{
+  &quot;task_id&quot;: &quot;case-123&quot;,
+  &quot;from&quot;: &quot;shipping_agent&quot;,
+  &quot;to&quot;: &quot;billing_agent&quot;,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;facts&quot;: {
+    &quot;carrier_status&quot;: &quot;lost&quot;,
+    &quot;tracking_id&quot;: &quot;TRK-42&quot;
+  },
+  &quot;evidence&quot;: [&quot;carrier-api:response-991&quot;],
+  &quot;uncertainties&quot;: [],
+  &quot;requested_next_action&quot;: &quot;check_refund_eligibility&quot;
+}
+</code></pre>
+<p>评测以下两点：</p>
+<ol>
+<li>任务是否委派给了合适的专职智能体？</li>
+<li>交接时是否准确传递了相关事实，并完整保留了用户更新的信息？</li>
+</ol>
+`,`<h2>8. 上下文与技能</h2>
+<p>过长的系统提示词容易过时，还会挤占有用的上下文空间。应采用渐进式披露。</p>
+<h3>技能加载的三个阶段</h3>
+<ol>
+<li><strong>发现</strong>：只读取技能名称和简短描述。</li>
+<li><strong>激活</strong>：任务与技能匹配时，加载主文件 <code>SKILL.md</code>。</li>
+<li><strong>执行</strong>：仅在需要时加载配套脚本和参考资料。</li>
+</ol>
+<pre><code class="language-text">skills/
+  refund-processing/
+    SKILL.md
+    references/
+      policy.md
+      error-codes.md
+    scripts/
+      validate_refund.py
+</code></pre>
+<p>技能元数据必须准确说明技能的适用场景。技能指令应明确流程、约束、验证步骤和停止条件。</p>
+<p>用简明的代码仓库导航代替完整手册：</p>
+<pre><code class="language-markdown"># 代码仓库导航
+
+- API：\`src/api/\`
+- 领域规则：\`src/domain/\`
+- 工具适配器：\`src/tools/\`
+- 智能体工作流：\`src/agents/\`
+- 评测：\`evals/\`
+- 命令：\`docs/development.md\`
+
+编辑前，先找到与待修改代码最接近的测试，并阅读相关领域规则。
+</code></pre>
+`,`<h2>9. 智能体记忆</h2>
+<p>不要把所有记忆都放进同一个向量存储中。</p>
+<table>
+<thead>
+<tr>
+<th>记忆类型</th>
+<th>示例</th>
+<th>存储方式</th>
+<th>检索方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会话状态</td>
+<td>当前目标和工具返回的结果</td>
+<td>运行时存储或会话存储</td>
+<td>精确读取</td>
+</tr>
+<tr>
+<td>结构化事实</td>
+<td>订单、日期、订阅</td>
+<td>SQL 数据库或事务型数据库</td>
+<td>按键值查询</td>
+</tr>
+<tr>
+<td>语义理解</td>
+<td>稳定的偏好和行为模式</td>
+<td>向量存储或记忆库</td>
+<td>相似性搜索</td>
+</tr>
+<tr>
+<td>原始产物</td>
+<td>音频、视频、文件</td>
+<td>对象存储</td>
+<td>显式引用</td>
+</tr>
+</tbody>
+</table>
+<h3>写入规则</h3>
+<ul>
+<li>立即写入已确认的事实。</li>
+<li>只有在信号足够强时，才创建语义记忆。</li>
+<li>在对延迟敏感的关键路径之外执行语义提取。</li>
+<li>不要自动将原始媒体视为记忆。</li>
+<li>保存来源、时间、所有者、置信度和删除策略。</li>
+<li>允许用户查看、更正和删除自己的记忆。</li>
+</ul>
+<h3>会话生命周期</h3>
+<pre><code class="language-text">会话开始
+  ├── 从 SQL 数据库加载确切事实
+  ├── 检索相关语义记忆
+  └── 构建大小受限的上下文
+
+会话期间
+  ├── 同步写入已确认的事实
+  └── 将语义提取任务加入异步队列
+
+会话结束
+  ├── 提取值得长期保留的理解和认识
+  ├── 去重、合并、处理过期记忆
+  └── 保存来源和置信度
+</code></pre>
+<p>语义记忆示例：</p>
+<pre><code class="language-json">{
+  &quot;memory_id&quot;: &quot;mem-123&quot;,
+  &quot;user_id&quot;: &quot;user-42&quot;,
+  &quot;statement&quot;: &quot;偏好简洁的技术解答&quot;,
+  &quot;confidence&quot;: 0.86,
+  &quot;source_session_ids&quot;: [&quot;session-7&quot;, &quot;session-12&quot;],
+  &quot;created_at&quot;: &quot;...&quot;,
+  &quot;last_confirmed_at&quot;: &quot;...&quot;,
+  &quot;expires_at&quot;: null,
+  &quot;sensitivity&quot;: &quot;low&quot;
+}
+</code></pre>
+`,`<h2>10. 评测策略</h2>
+<p>从两个层面评测智能体：</p>
+<ol>
+<li><strong>结果</strong>：最终结果是否正确？</li>
+<li><strong>执行轨迹</strong>：智能体是否采取了正确的步骤？</li>
+</ol>
+<p>一段令人信服的文字回复无法证明外部操作确实已经执行。</p>
+<table>
+<thead>
+<tr>
+<th>评测对象</th>
+<th>方法</th>
+<th>最适用的场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考答案</td>
+<td>精确比对器或语义比对器</td>
+<td>有已知答案的稳定任务</td>
+</tr>
+<tr>
+<td>需求</td>
+<td>检查器</td>
+<td>有多种有效答案的任务</td>
+</tr>
+<tr>
+<td>确切事实与规则</td>
+<td>代码</td>
+<td>日期、限额、数据模式（Schema）、权限</td>
+</tr>
+<tr>
+<td>含义与质量</td>
+<td>大语言模型评判</td>
+<td>清晰度、完整性、对评分标准的符合程度</td>
+</tr>
+</tbody>
+</table>
+<p>优先采用确定性检查。仅在评测标准确实需要解读时，才使用模型进行评判。</p>
+<h3>评测套件的覆盖范围</h3>
+<p>应包括：</p>
+<ul>
+<li>正常成功的情况</li>
+<li>边界值</li>
+<li>数据缺失或相互冲突</li>
+<li>工具不可用</li>
+<li>重复请求执行有副作用的操作</li>
+<li>多轮对话中的需求变更</li>
+<li>提示词注入尝试</li>
+<li>错误交接</li>
+<li>延迟超标和预算超支</li>
+<li>用户取消或拒绝</li>
+</ul>
+<h3>工具评测</h3>
+<p>验证以下各项：</p>
+<ul>
+<li>工具选择是否正确</li>
+<li>参数是否准确</li>
+<li>调用顺序是否符合要求</li>
+<li>是否避免了不必要的调用</li>
+<li>是否避免了重复产生副作用</li>
+<li>最终回复是否与工具实际返回的结果一致</li>
+</ul>
+<p>对于涉及资金或会改变外部状态的操作，使用模拟对象或沙箱。</p>
+<h3>测试评测器</h3>
+<p>在信任评测器之前，先用已标注的样例运行评测，确认以下各项：</p>
+<ul>
+<li>已知正确的结果能够通过。</li>
+<li>已知错误的结果无法通过。</li>
+<li>多种有效解法均能通过。</li>
+<li>评测器不会在未作说明的情况下自行补全不完整的答案。</li>
+<li>面对不同措辞，评测器能够一致地应用评分标准。</li>
+</ul>
+<h3>稳定性</h3>
+<p>单次运行成功不足以证明系统可靠。应重复运行关键用例并测量通过率。</p>
+<pre><code class="language-text">发布门禁：
+  critical_cases_pass_rate = 100%
+  overall_pass_rate &gt;= 95%
+  side_effect_errors = 0
+  p95_latency &lt;= target
+  mean_cost &lt;= budget
+</code></pre>
+`,`<h2>11. CI/CD 与确定性门禁</h2>
+<p>在语义审查之前，先执行成本较低的客观检查：</p>
+<pre><code class="language-text">格式化
+→ 静态检查
+→ 类型检查
+→ 单元测试
+→ 集成测试
+→ 机密信息扫描
+→ 依赖扫描
+→ 策略检查
+→ 智能体评测
+→ 独立语义审查
+→ 人工审批
+→ 部署
+</code></pre>
+<h3>防止利用测试漏洞过关</h3>
+<ul>
+<li>新增测试必须先在旧实现上运行失败。</li>
+<li>修改现有测试需要单独审批。</li>
+<li>拦截意料之外的跳过测试标记、弱化断言的改动，以及禁用静态检查工具的行为。</li>
+<li>阻止测试覆盖率下降或测试数量减少。</li>
+<li>要求提供依赖锁定文件，并扫描新增依赖。</li>
+<li>将门禁配置置于智能体可写范围之外。</li>
+<li>重新运行测试，检测测试结果是否不稳定。</li>
+</ul>
+<p>门禁未通过时，将原始诊断信息返回给智能体，包括规则 ID、文件、行号和断言。达到限定的重试次数后，停止重试并转交人工处理。</p>
+`,`<h2>12. 可观测性</h2>
+<p>每次运行都应生成一份可用于调试和评测的链路追踪记录。</p>
+<p>至少应包含以下事件：</p>
+<pre><code class="language-text">run_started
+context_loaded
+model_called
+tool_requested
+tool_validated
+tool_completed
+route_selected
+approval_requested
+approval_received
+memory_written
+evaluation_completed
+run_completed / run_failed / run_escalated
+</code></pre>
+<p>记录以下信息：</p>
+<ul>
+<li><code>run_id</code>、<code>trace_id</code> 和 <code>user_id</code></li>
+<li>时间戳和延迟</li>
+<li>模型、提示词和工具的版本</li>
+<li>工具名称和经过安全过滤的参数</li>
+<li>Token 用量和成本</li>
+<li>验证结果</li>
+<li>图中的节点跳转</li>
+<li>停止原因</li>
+</ul>
+<p>严禁将机密信息或未经脱敏的敏感数据写入日志。</p>
+`,`<h2>13. 建议的项目结构</h2>
+<pre><code class="language-text">agent-system/
+  app/
+    api/
+    models/
+    agents/
+      coordinator.py
+      specialists/
+    workflows/
+      main_graph.py
+      state.py
+      routes.py
+    tools/
+      read/
+      write/
+      schemas/
+    memory/
+      session.py
+      structured.py
+      semantic.py
+    policies/
+    reviewers/
+    observability/
+  skills/
+  prompts/
+    system.md
+    reviewer.md
+  evals/
+    cases/
+    rubrics/
+    metrics/
+    regression/
+  tests/
+  docs/
+    architecture.md
+    repository-map.md
+    operations.md
+</code></pre>
+`,`<h2>14. Gemini Neon 4 的系统提示词模板</h2>
+<p>用提示词定义行为，不要用它取代应用层的控制措施。</p>
+<pre><code class="language-markdown"># 角色
+
+你是智能体系统中的推理组件。你只能在当前工作流内通过提供的工具执行操作。
+
+# 目标
+
+依据已确认的事实，仅执行实现用户目标所必需的最少操作。
+
+# 规则
+
+1. 严禁编造工具结果、外部事实或已完成的操作。
+2. 请求调用工具前，先验证必填参数。
+3. 工具返回确认结果后，才能宣告成功。
+4. 如果数据相互冲突，指出冲突并请求决策。
+5. 执行不可逆操作前，必须获得所需的确认。
+6. 一旦满足成功标准，立即停止。
+7. 不要无限重复某项操作。应以结构化的形式返回阻塞原因。
+8. 区分事实、推断和假设。
+
+# 输出约定
+
+返回以下格式的 JSON：
+
+{
+  &quot;status&quot;: &quot;continue | done | needs_input | blocked&quot;,
+  &quot;reasoning_summary&quot;: &quot;简要说明&quot;,
+  &quot;facts_used&quot;: [],
+  &quot;next_action&quot;: {
+    &quot;type&quot;: &quot;tool | response | handoff&quot;,
+    &quot;name&quot;: &quot;...&quot;,
+    &quot;arguments&quot;: {}
+  },
+  &quot;uncertainties&quot;: [],
+  &quot;success_evidence&quot;: []
+}
+</code></pre>
+<p>在应用层验证 JSON，并拒绝未知操作。</p>
+`,`<h2>15. 独立审查者提示词</h2>
+<pre><code class="language-markdown"># 角色
+
+你是一名独立审查者。你未参与生成这份结果，也不得为主智能体的决策辩护。
+
+# 输入
+
+- 原始任务
+- 验收标准
+- 事实与证据
+- 工具调用轨迹
+- 生成的结果
+
+# 审查流程
+
+1. 逐项评估每条验收标准。
+2. 核实每项声明是否有证据支持。
+3. 找出遗漏的需求和非预期的副作用。
+4. 区分阻塞性缺陷与改进建议。
+5. 不得在未作说明的情况下修正结果。
+
+# 输出
+
+{
+  &quot;verdict&quot;: &quot;pass | fail | uncertain&quot;,
+  &quot;score&quot;: 0.0,
+  &quot;blocking_issues&quot;: [],
+  &quot;non_blocking_issues&quot;: [],
+  &quot;evidence_checked&quot;: [],
+  &quot;recommended_next_step&quot;: &quot;accept | revise | human_review&quot;
+}
+</code></pre>
+`,`<h2>16. 实施路线图</h2>
+<h3>第一阶段：建立基线</h3>
+<ul>
+<li>一个智能体</li>
+<li>两到五个只读工具</li>
+<li>严格的数据模式</li>
+<li>完整的链路追踪</li>
+<li>步数和成本限制</li>
+<li>20～30 个评测用例</li>
+</ul>
+<h3>第二阶段：保障操作安全</h3>
+<ul>
+<li>读写工具分离</li>
+<li>幂等键</li>
+<li>策略检查</li>
+<li>对有副作用的操作进行确认</li>
+<li>审计日志</li>
+<li>用于评测的模拟工具</li>
+</ul>
+<h3>第三阶段：构建工作流</h3>
+<ul>
+<li>有明确类型定义的状态</li>
+<li>确定性策略节点</li>
+<li>路由</li>
+<li>状态持久化与执行恢复</li>
+<li>人工审批</li>
+<li>并行执行相互独立的读取操作</li>
+</ul>
+<h3>第四阶段：专业化分工</h3>
+<ul>
+<li>仅按照稳定的职责边界拆分智能体</li>
+<li>结构化交接</li>
+<li>分别评测专职智能体和协调智能体</li>
+<li>多智能体成本控制</li>
+</ul>
+<h3>第五阶段：引入记忆</h3>
+<ul>
+<li>会话状态</li>
+<li>结构化事实</li>
+<li>带有来源信息的语义记忆</li>
+<li>异步提取</li>
+<li>供用户查看和删除记忆的功能</li>
+</ul>
+<h3>第六阶段：加固生产系统</h3>
+<ul>
+<li>确定性门禁</li>
+<li>独立审查者</li>
+<li>持续集成（CI）中的评测</li>
+<li>金丝雀发布与回滚</li>
+<li>质量、成本和延迟监控</li>
+<li>从每起故障中提炼回归用例</li>
+</ul>
+`,`<h2>17. 反模式</h2>
+<ul>
+<li>用一条庞大的提示词代替系统架构。</li>
+<li>授予模型执行任意操作的权限。</li>
+<li>省略对工具输入或输出的验证。</li>
+<li>让智能体在同一上下文中给自己的工作打分。</li>
+<li>循环没有迭代次数、时间和成本预算。</li>
+<li>把目标表述为“让它变得更好”。</li>
+<li>把所有记忆存入同一个向量数据库。</li>
+<li>执行有副作用的操作时不使用幂等键。</li>
+<li>仅靠提示词中的指令落实人工审批。</li>
+<li>把一次成功的演示当作系统可靠的证明。</li>
+<li>允许智能体修改测试和门禁配置。</li>
+<li>把增加智能体数量作为默认解决方案。</li>
+<li>并行执行存在依赖关系的步骤。</li>
+<li>用传递整段对话代替结构化交接。</li>
+<li>在缺乏外部操作生效证据的情况下宣告成功。</li>
+</ul>
+`,`<h2>18. 生产环境检查清单</h2>
+<h3>架构</h3>
+<ul>
+<li>每次模型调用都有明确的理由。</li>
+<li>精确规则已用代码实现。</li>
+<li>工作流强制执行规定的步骤顺序。</li>
+<li>并行操作确实相互独立。</li>
+<li>每个智能体都有清晰的职责边界。</li>
+</ul>
+<h3>工具与安全</h3>
+<ul>
+<li>工具的输入和输出都有明确的数据模式。</li>
+<li>读写操作已分离。</li>
+<li>有副作用的操作需要确认，且具备幂等性。</li>
+<li>服务端强制执行授权检查。</li>
+<li>模型无法访问机密信息，日志中也不包含机密信息。</li>
+<li>智能体无法修改自身的门禁。</li>
+</ul>
+<h3>循环</h3>
+<ul>
+<li>已设置迭代次数、时间、Token 用量和成本预算。</li>
+<li>能够客观验证是否成功。</li>
+<li>反复失败会触发循环终止。</li>
+<li>支持转交人工处理。</li>
+</ul>
+<h3>记忆</h3>
+<ul>
+<li>会话状态、事实、语义记忆和产物已分开存储。</li>
+<li>记忆包含来源和置信度。</li>
+<li>语义提取不会阻塞实时处理流程。</li>
+<li>支持设置记忆的生存时间（TTL），也支持更正和删除记忆。</li>
+</ul>
+<h3>评测</h3>
+<ul>
+<li>同时测试结果和执行轨迹。</li>
+<li>评测覆盖工具选择、参数和调用顺序。</li>
+<li>已有多轮交互和交接用例。</li>
+<li>已使用标注样例测试评测器。</li>
+<li>对关键用例进行重复测试。</li>
+<li>出现回归问题时会阻止发布。</li>
+</ul>
+<h3>可观测性</h3>
+<ul>
+<li>每次运行都有链路追踪记录。</li>
+<li>已记录模型、提示词和工具的版本。</li>
+<li>已监控通过率、p95 延迟和成本。</li>
+<li>将故障转化为回归用例。</li>
+</ul>
+`,`<h2>19. 简明操作要诀</h2>
+<pre><code class="language-text">从一个智能体开始。
+为它提供功能范围明确且有限的工具。
+将精确规则移入代码。
+将必经步骤写入工作流图。
+并行执行相互独立的步骤。
+为每个循环设置预算和可衡量的目标。
+将生成与评审分开。
+精确存储事实，以语义形式存储理解。
+同时评测结果和执行路径。
+具备确定性门禁和回归评测后，方可发布。
+</code></pre>
+`,`<h2>20. 编写本指南所用的资料来源</h2>
+<p>本指南综合了八段视频经清理的字幕和本地转录稿。编写时按主题重新组织了材料，并用自己的话转述了内容，未逐字照录原稿。</p>
+<ol>
+<li>使用 ADK 进行图工程开发</li>
+<li>为什么大家都在讨论 AI 中的图（以及何时可以不用图）</li>
+<li>循环工程的四种失败方式（以及如何修复）</li>
+<li>为你的智能体构建自定义评测</li>
+<li>设计智能体系统的三种方法</li>
+<li>AI 智能体的记忆架构</li>
+<li>Google 工程师如何在生产环境中构建 AI 智能体</li>
+<li>AI 智能体设计模式</li>
+</ol>
+`],checks:[{name:"架构",tasks:["每次模型调用都有明确的理由。","精确规则已用代码实现。","工作流强制执行规定的步骤顺序。","并行操作确实相互独立。","每个智能体都有清晰的职责边界。"]},{name:"工具与安全",tasks:["工具的输入和输出都有明确的数据模式。","读写操作已分离。","有副作用的操作需要确认，且具备幂等性。","服务端强制执行授权检查。","模型无法访问机密信息，日志中也不包含机密信息。","智能体无法修改自身的门禁。"]},{name:"循环",tasks:["已设置迭代次数、时间、Token 用量和成本预算。","能够客观验证是否成功。","反复失败会触发循环终止。","支持转交人工处理。"]},{name:"记忆",tasks:["会话状态、事实、语义记忆和产物已分开存储。","记忆包含来源和置信度。","语义提取不会阻塞实时处理流程。","支持设置记忆的生存时间（TTL），也支持更正和删除记忆。"]},{name:"评测",tasks:["同时测试结果和执行轨迹。","评测覆盖工具选择、参数和调用顺序。","已有多轮交互和交接用例。","已使用标注样例测试评测器。","对关键用例进行重复测试。","出现回归问题时会阻止发布。"]},{name:"可观测性",tasks:["每次运行都有链路追踪记录。","已记录模型、提示词和工具的版本。","已监控通过率、p95 延迟和成本。","将故障转化为回归用例。"]}]},{chapters:Ss,sections:qi,checks:vu}=gu,{sourceUrl:en}=Ln,Hn=[["使用 Gemini Neon 4 构建可靠的 AI 智能体","导言",0],["一个智能体系统由什么组成？","系统设计",1],["哪一步让模型判断，哪一步交给代码？","系统设计",1],["六种架构分别解决什么问题？","架构选择",2],["什么时候值得增加复杂度？","架构选择",2],["一条请求怎样穿过生产系统？","生产架构",3],["模型周围的四层分别管什么？","生产架构",3],["一笔退款，谁有权提交？","工具与工作流",5],["智能体怎样知道该停了？","工具与工作流",6],["物流和账务之间要交接什么？","分工与记忆",7],["哪些信息值得放进上下文？","分工与记忆",8],["订单和用户偏好应该存在一起吗？","分工与记忆",9],["回复看起来正确，任务就算通过吗？","评测与上线",10],["这版智能体能发布吗？","评测与上线",11],["从一个智能体到生产系统","实施路线",16],["回到最初的问题，退款到底成功了吗？","复盘与资料",19]].map(([e,t,n],s)=>({title:e,unit:t,chapter:n,number:s+1})),tn=e=>String(e).padStart(2,"0"),Vn=[["模型","Model","理解用户到底想做什么","“没收到货，钱能回来吗？”这句话没有出现“退款”两个字。模型可以识别意图，并在补发和退款之间追问。","申请退款","让模型猜金额，会把语言判断混进账务计算。"],["工具","Tools","连接订单、支付等真实系统","把查订单、核验资格、预览金额和创建退款拆成四个接口。每个接口只暴露必要的参数和权限。","get_order(order_id)","只看聊天记录，无法知道这笔订单的实付金额。"],["状态","State","保存这次任务已经确认的事实","把订单号、已核验的金额、等待状态和回执存起来。用户稍后回来时，系统才能从上次暂停的步骤继续。","WAITING_FOR_APPROVAL","丢掉暂停点，重试就可能从头执行一遍。"],["控制流","Control flow","决定下一步可以去哪里","缺少订单号就补资料，遇到例外转人工。三项查询可以并行，资格判断必须等它们全部返回。","查询汇合后再判断资格","先写入再检查，错误就可能已经发生。"],["防护机制","Guardrails","用程序限制哪些动作可以执行","服务端复核身份、参数、资格凭证和确认状态。为同一笔写入复用幂等键，防止重试造成重复退款。","未确认，禁止提交","工具能调用，不代表这位用户有权限操作这笔订单。"],["评测","Evals","检查实际结果和执行路径","逐项比对工具回执和回复，检查是否跳过审批、是否重复写入。对关键场景重复运行，再比较结果。","一次有效写入，有确认记录","一段流畅的回复也可能掩盖工具失败。"]],ct=(e,t)=>{const n=e.__vccOpts||e;for(const[s,l]of t)n[s]=l;return n},mu={key:0,class:"thumbnail","data-preview-ready":""},_u={viewBox:"0 0 500 490","aria-hidden":"true"},bu=["d"],yu=["cx","cy","fill"],xu={key:1,class:"intro"},ku={class:"opening"},wu={class:"start"},$u={class:"credit"},Cu=["href"],qu={class:"orbit"},Mu={viewBox:"0 0 500 490","aria-hidden":"true"},Su=["d"],Tu=["cx","cy","fill"],Au=["onClick"],Mi=ct({__name:"Cover",props:{embedded:Boolean},emits:["jump"],setup(e){const t=[[250,56],[419,148],[419,342],[250,434],[81,342],[81,148]];return(n,s)=>e.embedded?(y(),x("div",mu,[s[4]||(s[4]=u("div",null,"中文翻译与图解　 /　 智能体工程",-1)),s[5]||(s[5]=u("h1",null,[ee("使用 Gemini Neon 4"),u("br"),ee("构建可靠的 AI 智能体")],-1)),s[6]||(s[6]=u("span",null,"架构选择　　工具与控制流　　评测与上线",-1)),(y(),x("svg",_u,[s[2]||(s[2]=u("path",{d:"M250 56 419 148 419 342 250 434 81 342 81 148Z",fill:"none",stroke:"#b3bbff","stroke-width":"5"},null,-1)),(y(),x(H,null,Y(t,([l,i],o)=>u("g",{key:l+"-"+i},[u("path",{d:"M250 245L"+l+" "+i,stroke:"#b3bbff","stroke-width":"5"},null,8,bu),u("circle",{cx:l,cy:i,r:"24",fill:o%2?"#86efce":"#fff"},null,8,yu)])),64)),s[3]||(s[3]=u("circle",{cx:"250",cy:"245",r:"60",fill:"white"},null,-1))]))])):(y(),x("section",xu,[u("div",ku,[s[9]||(s[9]=u("p",{class:"kicker"},"中文翻译与图解",-1)),s[10]||(s[10]=u("h1",null,[ee("使用 "),u("span",null,"Gemini Neon 4"),u("br"),ee("构建可靠的 AI 智能体")],-1)),s[11]||(s[11]=u("p",{class:"lead"},[ee("用户说包裹丢了，助手回答“已经为你退款”。"),u("br"),ee("要相信这句话，你想看到什么证据？")],-1)),u("div",wu,[u("button",{class:"go next",onClick:s[0]||(s[0]=l=>n.$emit("jump",2))},"从六个组成部分开始 ↓"),u("button",{class:"go",onClick:s[1]||(s[1]=l=>n.$emit("jump",8))},"试试退款案例")]),u("div",$u,[s[7]||(s[7]=ee("英文原文")),s[8]||(s[8]=u("br",null,null,-1)),u("a",{href:ce(Ln).sourceUrl,target:"_blank",rel:"noopener noreferrer"},_(ce(Ln).originalTitle)+" ↗",9,Cu)]),s[12]||(s[12]=u("p",{class:"note"},"Gemini Neon 4 是原文中的示例名称。接入时请用 SDK 的实际模型标识符。",-1))]),u("div",qu,[(y(),x("svg",Mu,[s[13]||(s[13]=u("circle",{cx:"250",cy:"245",r:"190",stroke:"#ccd3ed","stroke-dasharray":"4 6",fill:"none"},null,-1)),s[14]||(s[14]=u("circle",{cx:"250",cy:"245",r:"113",stroke:"#e3e4fe",fill:"#f1f2ff"},null,-1)),(y(),x(H,null,Y(t,([l,i],o)=>u("g",{key:o},[u("path",{d:"M250 245L"+l+" "+i,stroke:"#bac0eb","stroke-width":"2.4"},null,8,Su),u("circle",{cx:250+(l-250)*.645,cy:245+(i-245)*.645,r:"4",fill:o%2?"#12a38b":"#6254e7"},null,8,Tu)])),64)),s[15]||(s[15]=u("circle",{cx:"250",cy:"245",r:"88",fill:"#433ac2"},null,-1)),s[16]||(s[16]=u("text",{x:"250",y:"241","text-anchor":"middle","font-weight":"700",fill:"white","font-size":"22"},"智能体系统",-1)),s[17]||(s[17]=u("text",{x:"250",y:"267","text-anchor":"middle",fill:"#dfdcff","font-size":"15"},"Agent system",-1))])),(y(),x(H,null,Y(t,([l,i],o)=>u("button",{key:o,style:yt({left:l/5+"%",top:i/4.9+"%"}),onClick:r=>n.$emit("jump",2,o)},[u("b",null,_(ce(Vn)[o][0]),1),u("small",null,_(ce(Vn)[o][1]),1)],12,Au)),64))])]))}},[["__scopeId","data-v-cdbd1165"]]),Eu={key:0,class:"sheet formula"},Ru={class:"equation","aria-label":"智能体系统 = 模型 + 工具 + 状态 + 控制流 + 防护机制 + 评测"},Ou={key:0},Iu=["aria-pressed","onClick"],Pu={class:"split detail","aria-live":"polite"},Nu={class:"copy"},Fu={class:"kicker"},Lu={class:"copy consequence"},Hu={class:"note"},Vu={key:1,class:"sheet split"},Du={class:"choices scenarios"},ju=["aria-pressed","onClick"],Ku={class:"copy","aria-live":"polite"},Uu={class:"kicker"},Bu={class:"hint"},Si=ct({__name:"SystemDesign",props:{page:Number,step:Number},emits:["seek"],setup(e){const t=e,n=[["这笔订单还能退多少钱？","确定性工作","函数或服务","实付 128 元，已退 30 元。把金额换成分，由账务服务精确相减。让模型写一句通俗的解释即可。","12 800 分 − 3 000 分 = 9 800 分"],["“钱能回来吗”是要立即退款吗？","有歧义的推理","模型理解，用户澄清","这可能是咨询退款政策，也可能是请求退款。模型可以提出两种解释，请用户选择要办的事。","“你想先查退款条件，还是为这笔订单申请退款？”"],["能不能先退款，再补资格检查？","必经步骤","工作流或图","为写入设置前置条件。流程只有收齐证据、通过资格判断并获得确认，才能到达提交节点。","缺少资格凭证 → 禁止提交"],["材料不完整，要让它反复补吗？","迭代改进","有界循环","用外部检查器列出缺失的字段。每轮只补缺项，满足要求就停止。超过轮数、时间或费用预算，保存进度并转人工。","缺 2 项 → 缺 1 项 → 齐备，停止"],["按一下“提交”，如何避免重复扣账？","有副作用的操作","验证、确认和审计","服务端核验身份和具体金额，向用户展示方案并等待确认。用同一个幂等键重试，保留回执和操作日志。","请求两次 → 同一回执 → 一笔退款"]],s=he(()=>(t.page===2?Vn:n)[t.step]);return(l,i)=>e.page===2?(y(),x("section",Eu,[u("div",Ru,[i[0]||(i[0]=u("strong",null,"智能体系统",-1)),i[1]||(i[1]=u("i",null,"=",-1)),(y(!0),x(H,null,Y(ce(Vn),([o,r],c)=>(y(),x(H,{key:r},[c?(y(),x("i",Ou,"+")):Me("",!0),u("button",{"aria-pressed":e.step===c,onClick:p=>l.$emit("seek",c)},[ee(_(o),1),u("small",null,_(r),1)],8,Iu)],64))),128))]),u("div",Pu,[u("div",Nu,[u("span",Fu,_(ce(tn)(e.step+1))+"　"+_(s.value[0])+" / "+_(s.value[1]),1),u("h2",null,_(s.value[2]),1),u("p",null,_(s.value[3]),1)]),u("div",Lu,[i[3]||(i[3]=u("b",null,"退款案例",-1)),u("code",null,_(s.value[4]),1),u("span",Hu,[i[2]||(i[2]=u("b",null,"失效风险　",-1)),ee(_(s.value[5]),1)])])])])):(y(),x("section",Vu,[u("div",Du,[(y(),x(H,null,Y(n,([o],r)=>u("button",{key:r,class:ve({selected:e.step===r}),"aria-pressed":e.step===r,onClick:c=>l.$emit("seek",r)},[u("span",null,_(ce(tn)(r+1)),1),u("b",null,_(o),1)],10,ju)),64))]),u("div",Ku,[u("span",Uu,_(s.value[1]),1),u("h2",null,_(s.value[2]),1),u("p",null,_(s.value[3]),1),u("div",Bu,_(s.value[4]),1)])]))}},[["__scopeId","data-v-d3d45058"]]),Wu=["一个模型配 2～5 个工具就能可靠完成吗？","职责是否稳定且彼此独立？","涉及资金、必经步骤、审批或强制策略吗？","有可以独立完成的查询或调研吗？","需要反复改进，直到满足客观标准吗？"],Ti=[["查物流",[!0,!1,!1,!1,!1]],["申请退款",[!1,!1,!0,!0,!1]],["跨部门核查",[!1,!0,!0,!0,!0]]];function Gu([e,t,n,s,l]){const i=[];return e?i.push(["单智能体",t?"先验证单智能体的表现。等职责之间的干扰可测时再拆分。":"工具少、验证通过，先保留一个智能体。"]):t&&i.push(["专职智能体","按职责分开物流与账务，交接时传递证据和待办。"]),n&&i.push(["图工作流","把资格检查和审批做成必经节点，由代码验证后才能写入。"]),s&&i.push(["并行与汇合","独立读取可以并行。收齐必要结果再判断，比较延迟收益和额外成本。"]),l&&i.push(["有界循环","外部评测器判断目标是否达成，同时限制轮数、时间和成本。"]),i.length||i.push(["定位失败步骤","先看失败记录。如果顺序固定，用顺序工作流串起步骤。否则先修正工具或上下文，再做评测。"]),i}const zu={key:0,class:"sheet split"},Ju={class:"patterns"},Yu=["aria-pressed","onClick"],Zu={viewBox:"0 0 104 56",width:"98",height:"53","aria-hidden":"true"},Xu=["d","stroke-dasharray"],Qu=["cx","cy","r","fill"],ec={class:"copy","aria-live":"polite"},tc={class:"kicker"},nc={class:"note"},sc={key:1,class:"sheet split"},lc={class:"questions"},ic={class:"presets"},oc=["aria-pressed","onClick"],rc=["onUpdate:modelValue"],uc={class:"copy plan","aria-live":"polite"},Ai=ct({__name:"Architecture",props:{page:Number,step:Number},emits:["seek"],setup(e){const t=e,n=[["单智能体","少量工具就能完成的小任务","查一件包裹的进度。一个模型根据问题选择查订单或查物流，工具少，调整方便。","工具越来越多时，容易选错操作。","M24 28 80 9M24 28 80 47",[[24,28],[80,9],[80,47]]],["顺序工作流","步骤每次都一样","先取账单，再核对金额，最后导出报告。上一步的输出是下一步的输入，执行顺序可预测。","流程一旦常有例外，固定顺序就缺乏弹性。","M10 28H94",[[10,28],[52,28],[94,28]]],["并行工作流","任务之间没有依赖","同时查订单、支付和历史，等三路结果汇合后再计算可退金额。响应时间主要取决于最慢的一路。","并发消耗更多资源，还要处理超时与结果冲突。","M8 28 52 8 96 28 52 48ZM8 28H96",[[8,28],[52,8],[52,28],[52,48],[96,28]]],["智能体团队","专业职责边界稳定","让物流专员查明包裹去向，账务专员核验退款资格。各自使用独立的上下文和工具。","分工不清或漏传证据，会让交接失败。","M52 9V24M12 46V24H92V46M52 24V46",[[52,9],[12,46],[52,46],[92,46]]],["图工作流","必须控制分支与暂停点","符合条件就等待用户确认，政策例外则转人工。把决策和状态转移写清楚，便于暂停、恢复和审计。","要维护状态、分支和恢复逻辑，工程成本更高。","M9 28H40L70 9H96M40 28 70 47",[[9,28],[40,28],[70,9],[96,9],[70,47]]],["动态图","输入决定有哪些节点","一张工单附带数量不定、类型不同的材料。解析后再确定证据节点和依赖关系。预设的两个分支就能解决时，用普通图即可。","运行前要限制可生成的节点、工具和规模，测试范围更大。","M9 28H39L67 9H96M39 28 67 47H96M39 28H96",[[9,28],[39,28],[67,9],[96,9],[67,47],[96,47],[96,28]]]],s=he(()=>n[t.step]),l=ue([...Ti[1][1]]),i=he(()=>Gu(l.value));return(o,r)=>e.page===4?(y(),x("section",zu,[u("div",Ju,[(y(),x(H,null,Y(n,([c,,,,p,d],g)=>u("button",{key:g,"aria-pressed":g===e.step,onClick:v=>o.$emit("seek",g)},[(y(),x("svg",Zu,[u("path",{d:p,stroke:"currentColor",fill:"none","stroke-dasharray":g===5?"5 3":void 0,"stroke-width":"2"},null,8,Xu),(y(!0),x(H,null,Y(d,([v,h],b)=>(y(),x("circle",{key:b,cx:v,cy:h,r:b?5:7,fill:b?"white":"currentColor",stroke:"currentColor","stroke-width":"2.5"},null,8,Qu))),128))])),ee(" "+_(c),1)],8,Yu)),64))]),u("div",ec,[u("span",tc,_(s.value[0]),1),u("h2",null,_(s.value[1]),1),u("p",null,_(s.value[2]),1),u("div",nc,[r[0]||(r[0]=u("b",null,"代价　",-1)),ee(_(s.value[3]),1)])])])):(y(),x("section",sc,[u("div",lc,[u("div",ic,[(y(!0),x(H,null,Y(ce(Ti),([c,p])=>(y(),x("button",{key:c,"aria-pressed":p.every((d,g)=>d===l.value[g]),onClick:d=>l.value=[...p]},_(c),9,oc))),128))]),(y(!0),x(H,null,Y(ce(Wu),(c,p)=>(y(),x("label",{key:p},[Ke(u("input",{type:"checkbox","onUpdate:modelValue":d=>l.value[p]=d},null,8,rc),[[bi,l.value[p]]]),u("span",null,_(c),1)]))),128)),r[1]||(r[1]=u("p",{class:"note"},"选择案例或勾选符合的条件，观察建议怎样变化。",-1))]),u("div",uc,[r[2]||(r[2]=u("span",{class:"kicker"},"架构建议",-1)),r[3]||(r[3]=u("h2",null,"从最简单的可行方案开始",-1)),(y(!0),x(H,null,Y(i.value,([c,p])=>(y(),x("div",{key:c,class:"advice"},[u("b",null,_(c),1),u("span",null,_(p),1)]))),128)),r[4]||(r[4]=u("div",{class:"hint"},"用通过率、延迟和成本验证收益。只有工作流结构随输入变化时，才考虑动态图。",-1))])]))}},[["__scopeId","data-v-619d963d"]]),cc={key:0,class:"sheet production"},ac={class:"diagram","aria-label":"请求从接入到回复的四条可选路线"},fc={viewBox:"0 0 800 60",preserveAspectRatio:"none",class:"links","aria-hidden":"true"},dc=["d"],pc=["d"],hc=["d"],gc={class:"lanes",role:"group","aria-label":"选择路线查看案例"},vc=["aria-pressed","onClick"],mc={viewBox:"0 0 24 24","aria-hidden":"true"},_c=["d"],bc={viewBox:"0 0 800 60",preserveAspectRatio:"none",class:"links","aria-hidden":"true"},yc=["d"],xc=["d"],kc={class:"example","aria-live":"polite"},wc={class:"kicker"},$c={key:0,class:"nodes","aria-label":"图工作流可选节点"},Cc={class:"takeaway"},qc={key:0},Mc={key:1,class:"sheet protection"},Sc={class:"levels",role:"group","aria-label":"选择退款系统的一个层次"},Tc=["aria-pressed","onClick"],Ac={viewBox:"0 0 24 24","aria-hidden":"true"},Ec=["d"],Rc={class:"case","aria-live":"polite"},Oc={class:"kicker"},Ic={class:"record"},Pc={class:"hint"},Ei=ct({__name:"Production",props:{page:Number,step:Number},emits:["seek"],setup(e,{emit:t}){const n=e,s=t,l=[{name:"简单回复",cue:"答案固定",icon:"M3 4h18v13H9l-6 4zM7 9h10M7 13h6",example:"“在哪里查看退款进度？”",why:"用户只问入口。路由器识别到帮助菜单里的固定问题，直接返回已审核的操作说明，无需读取订单。",result:"打开「我的订单」，选择这笔订单，再查看「退款进度」。"},{name:"单智能体循环",cue:"按需找证据",icon:"M20 9A8.4 8.4 0 0 0 5 7L3 10m0-6v6h6M4 15a8.4 8.4 0 0 0 15 2l2-3m0 6v-6h-6",example:"“包裹好几天没动，怎么了？”",why:"允许智能体在只读工具中选择。先查物流，再根据返回内容决定是否查网点公告。找到证据就停止，达到查询上限仍无结果则转人工。",result:"物流记录停在中转站。网点公告显示，暴雨导致派送延迟。"},{name:"顺序工作流",cue:"步骤固定",icon:"M2 9h5v6H2zM17 9h5v6h-5zM7 12h10m-6-3 3 3-3 3",example:"“帮我整理这笔订单的物流时间线。”",why:"固定执行三个步骤。先读取物流记录，再按时间排序，最后生成摘要。每一步都依赖上一步的结果，查询失败就暂停。",result:"周一已揽收，周二抵达中转站。尚未收到下一条扫描记录。"},{name:"图工作流",cue:"分支与审批",icon:"M2 9h6v6H2zM16 2h6v6h-6zM16 16h6v6h-6zM8 12h4V5h4M12 12v7h4",example:"“包裹丢了，能帮我退款吗？”",why:"先并行查订单、支付和历史，再汇合判断资格。遇到政策例外就转人工。",result:"节点按依赖关系连接，顺序因任务而异。退款写入前必须取得用户确认并复核授权。"}],i=["数据检索","Gemini Neon 4 推理","确定性策略","工具 / 操作","独立审查","人工审批"],o=[{name:"学习",purpose:"提供当前上下文",icon:"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",question:"模型此刻需要知道什么？",body:"这里的“学习”指在运行时提供上下文。只给模型与当前订单有关的事实、适用规则和任务进度，避免无关信息干扰判断。",label:"当前任务快照",evidence:[["订单","ORD-123 · 物流确认丢失"],["支付","实付 128 元，此前未退"],["进度","已生成退款预览，等待用户确认"]],lesson:"模型可以解释拟退金额，此时还不能告诉用户退款已受理。"},{name:"防护",purpose:"用代码约束操作",icon:"M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6",question:"谁能真正提交退款？",body:"模型提出工具调用，服务端逐项验证参数、权限和资格凭证。即使金额和订单号都正确，只要用户还没确认，系统就应拦截写入。",label:"写入前检查",evidence:[["工具","create_refund · 申请 128 元"],["权限","订单归属和退款资格已核验"],["确认","尚未收到，拒绝执行"]],lesson:"收到针对这笔退款的明确确认后，服务端再次校验，才可提交。"},{name:"审查",purpose:"独立核对结论",icon:"M16 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0Zm-2 5 7 7M7 10l2 2 4-4",question:"可以向用户说“已到账”吗？",body:"假设用户已确认，工具返回受理回执。审查者使用独立上下文，对照需求和工具证据检查回复。关键操作仍由人保留最终审批权。",label:"核对回复",evidence:[["回执","RF-123 · 128 元退款已受理"],["草稿","“128 元已到账。”"],["修正","“退款已受理，回执号 RF-123。”"]],lesson:"要说“已到账”，还需要支付渠道的到账记录。"},{name:"评分",purpose:"评测整条执行路径",icon:"M3 3v18h18M8 16v-4m5 4V6m5 10V9",question:"回复正确，就能给满分吗？",body:"对照运行轨迹核验工具、参数、调用顺序和交接。再检查业务系统里的实际结果。即使回复完全正确，重复写入也要判失败。",label:"本次模拟评测",evidence:[["执行顺序","先确认，后提交"],["实际结果","128 元 · 仅一次有效写入"],["回复依据","RF-123 · 与受理状态一致"]],lesson:"这次通过后，还需重复运行，比较成本、延迟和更换模型后的表现。"}],r=he(()=>l[n.step]),c=he(()=>o[n.step]),p=[100,300,500,700];function d(g,v){return g===v?"M"+g+" 0V60":"M"+g+" 0V20q0 10 -10 10H"+(v+10)+"q-10 0 -10 10V60"}return(g,v)=>e.page===6?(y(),x("section",cc,[u("div",ac,[v[0]||(v[0]=u("div",{class:"flow entry"},[u("span",null,"用户 / 事件"),u("span",null,[ee("输入验证"),u("br"),ee("身份认证与授权")]),u("span",null,"确定性路由器")],-1)),(y(),x("svg",fc,[(y(),x(H,null,Y(p,h=>u("path",{key:h,d:d(700,h)},null,8,dc)),64)),u("path",{class:"chosen",d:d(700,p[e.step])},null,8,pc),(y(),x(H,null,Y(p,(h,b)=>u("path",{key:"head"+b,class:ve({chosen:b===e.step}),d:"M"+(h-6)+" 50l6 8 6-8"},null,10,hc)),64))])),u("div",gc,[(y(),x(H,null,Y(l,(h,b)=>u("button",{key:h.name,type:"button","aria-pressed":b===e.step,onClick:A=>s("seek",b)},[(y(),x("svg",mc,[u("path",{d:h.icon},null,8,_c)])),u("b",null,_(h.name),1),u("small",null,_(h.cue),1)],8,vc)),64))]),(y(),x("svg",bc,[(y(),x(H,null,Y(p,h=>u("path",{key:h,d:d(h,100)},null,8,yc)),64)),u("path",{class:"chosen",d:d(p[e.step],100)+"M94 50l6 8 6-8"},null,8,xc)])),v[1]||(v[1]=u("div",{class:"flow exit"},[u("span",null,"输出验证"),u("span",null,"审计日志"),u("span",null,"回复")],-1)),v[2]||(v[2]=u("p",{class:"note"},"点击任一路线看案例。所有路线都要经过相同的接入和输出检查。",-1))]),u("div",kc,[u("p",wc,"路线 0"+_(e.step+1)+"　"+_(r.value.name),1),u("h2",null,_(r.value.example),1),u("p",null,_(r.value.why),1),e.step===3?(y(),x("ul",$c,[(y(),x(H,null,Y(i,h=>u("li",{key:h},_(h),1)),64))])):Me("",!0),u("div",Cc,[e.step!==3?(y(),x("b",qc,"模拟回复")):Me("",!0),ee(" "+_(r.value.result),1)])])])):(y(),x("section",Mc,[u("div",Sc,[(y(),x(H,null,Y(o,(h,b)=>u("button",{key:h.name,type:"button","aria-pressed":b===e.step,onClick:A=>s("seek",b)},[(y(),x("svg",Ac,[u("path",{d:h.icon},null,8,Ec)])),u("b",null,_(h.name),1),u("span",null,_(h.purpose),1)],8,Tc)),64))]),u("div",Rc,[u("p",Oc,"模拟退款　/　第 "+_(e.step+1)+" 层",1),u("h2",null,_(c.value.question),1),u("p",null,_(c.value.body),1),u("div",Ic,[u("h3",null,_(c.value.label),1),u("dl",null,[(y(!0),x(H,null,Y(c.value.evidence,([h,b])=>(y(),x("div",{key:h},[u("dt",null,_(h),1),u("dd",null,_(b),1)]))),128))])]),u("p",Pc,_(c.value.lesson),1)])]))}},[["__scopeId","data-v-5e03fa55"]]),Nc={class:"refund-lab","aria-label":"退款工作流模拟"},Fc={class:"refund-board"},Lc={class:"refund-tools"},Hc=["value"],Vc=["aria-pressed"],Dc={key:0,class:"refund-map"},jc={class:"rf-wires",viewBox:"0 0 710 346","aria-hidden":"true"},Kc=["id"],Uc=["fill"],Bc=["d","stroke","marker-end"],Wc=["aria-pressed","title","onClick"],Gc={viewBox:"0 0 24 24",width:"22",height:"22",fill:"none",stroke:"currentColor","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},zc=["d"],Jc={class:"rf-legend"},Yc={key:1,class:"rf-trace","aria-label":"模拟事件记录"},Zc={class:"refund-panel","aria-live":"polite"},Xc={class:"rf-evidence"},Qc={class:"rf-actions"},ea=ct({__name:"RefundLab",props:{step:{type:Number,default:0}},emits:["seek"],setup(e,{emit:t}){const n=e,s=t,l=ue("ok"),i=ue(!1),o=ue(!1),r=ue(-1),c=[["ok","包裹丢失，申请退款"],["missing","缺少订单号"],["exception","例外订单，需人工复核"],["deny","此前已全额退款"],["twice","重复提交同一笔退款"]],p=[["用户请求","接入层","先核实身份。即使用户说得再清楚，系统也需要核对这笔订单属于谁。","已登录的用户可以操作哪些订单？","M3 4h18v13H9l-6 4zM8 9h8M8 13h5"],["理解意图","模型","把“我的包裹丢了”解释成候选意图。如有多种可能，先向用户澄清。","用户想补发还是退款？","M12 3v4M10 3h4M7 12v2M17 12v2M3 12H1M21 12h2M4 7h16v13H4z"],["校验参数","服务端代码","检查订单号、参数类型和工具白名单，逐次核验操作权限。缺少字段时先补充信息。","能否查询指定订单？","M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"],["读取订单","get_order","查询订单和物流记录。物流团队交接时要附上丢失状态和证据编号。","物流状态有证据吗？","M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7 5l9 5"],["核对支付","get_payment","从交易记录读取实际支付金额。商品标价可能没有扣除优惠。","用户实际支付了多少钱？","M2 5h20v14H2zM2 10h20M6 15h4"],["查询历史","get_history","读取历史退款金额，用于计算剩余可退额度。之后还要在写入时复核。","这笔订单已经退过款吗？","M3 11a9 9 0 1 1 1 6M3 5v6h6M12 7v5l3 2"],["判断资格","策略代码","等订单、支付和历史都返回后，按规则判断资格、计算金额。遇到政策例外时转交人工。","可以退款，还是需要人工复核？","M2 9h6v6H2zM16 2h6v6h-6zM16 16h6v6h-6zM8 12h4V5h4M12 12v7h4"],["确认退款","人工确认","把金额和退款方式展示给用户。应用保存等待状态，收到明确的确认事件后才能恢复执行。","用户同意这笔具体退款了吗？","M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-2a8 6 0 0 1 16 0v2"],["提交退款","create_refund","写入前再次验证权限、资格凭证和确认记录。重试同一笔请求时，复用相同的幂等键。","重试会不会多退一次钱？","M3 21l5-1 13-13-4-4L4 16zM14 6l4 4M13 21h8"],["验证与审计","服务端代码","读取工具回执后再向用户报告结果。审计记录保留必要的追踪标识和决策依据，并过滤敏感数据。","什么证据能支持回复里的结论？","M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"]],d=[[0],[1],[2],[3,4,5],[6],[7],[8],[9]],g={missing:2,exception:4,deny:4},v=he(()=>g[l.value]??(i.value?5:7)),h=he(()=>Math.max(0,Math.min(n.step,v.value))),b=he(()=>h.value===v.value&&h.value<7),A=he(()=>p.map((G,F)=>d[h.value].includes(F)?b.value?"blocked":"active":F<d[h.value][0]?"done":"pending")),le=he(()=>{const G=h.value;if(r.value>=0){const[F,U,de,ge]=p[r.value];return[F,de,U,ge]}return b.value?i.value?["用户拒绝退款","记录用户的决定，结束流程。可以打开运行轨迹，检查是否还有写入操作。","操作结果","已取消，未提交退款"]:l.value==="missing"?["先补齐订单号","没有订单号，无法判断用户要退哪一笔。先请用户补充信息，后续查询暂停。","模拟回复","请提供要退款的订单号。"]:l.value==="exception"?["转交人工复核","这笔订单涉及政策例外。保存当前状态，把三份证据一起交给审核人员。","等待决定","复核期间不提交退款"]:["剩余额度为零","历史记录显示，原订单已经全额退款。策略检查到这里就可以拒绝新申请。","可退金额","128 元 − 128 元 = 0 元"]:G===3&&l.value==="deny"?["同时读三份数据","三个读取操作互不依赖。请留意历史记录，猜猜接下来会走哪条路。","模拟查询结果","物流丢失，实付和已退均为 128 元"]:G===6&&l.value==="twice"?["只生成一笔退款","第一次请求已受理。重试时带上相同的幂等键，服务端查到原回执，直接返回。","两次调用的回执号","均为 RF-123，只写入一次"]:[["收到退款申请","系统先核实身份，再把用户的自然语言请求交给模型。","用户输入","包裹丢了，能帮我退款吗？"],["模型识别意图","模型识别出退款意图，建议查询订单。金额和退款资格由服务端依据记录核定。","模型提出的下一步","查询退款资格"],["先检查能否查询","检查订单号和参数格式，再核验用户的订单访问权限。通过后才调用只读工具。","已验证的订单号","ORD-123"],["同时读三份数据","三项读取相互独立，可以并行执行。要判断资格，必须等所有必需的结果都返回。","模拟查询结果","物流丢失，实付 128 元，此前未退"],["规则给出退款方案","代码用实付金额减去已退金额，核验资格后生成凭证。此刻账单还没有变化。","拟退金额","128.00 元"],["等用户明确确认","应用保存进度，等待决定。选择同意或拒绝，观察系统会不会提交退款。","拟执行的操作","原路退回 128.00 元"],["提交已确认的退款","服务端复核授权、资格凭证和用户确认记录，再带上幂等键调用退款工具。","模拟工具回执","RF-123　已受理"],["核验回执再回复","系统核实受理记录，保存脱敏后的审计日志。到账时间仍取决于支付渠道。","模拟回复","退款已受理，回执号 RF-123。"]][G]}),z=he(()=>{const G=[["run_started","记录申请，核实身份"],["model_called","识别退款意图"],["tool_validated","参数与权限通过"],["tool_completed","订单、支付和历史已返回"],["route_selected","生成退款预览"],["approval_requested","保存状态，等候用户决定"],["tool_completed","create_refund 返回 RF-123"],["run_completed","已核验受理记录并留存审计"]].slice(0,h.value+1);return b.value&&(i.value?G.push(["approval_received","用户拒绝，停止提交"]):l.value==="missing"?G[2]=["route_selected","缺少订单号，请求补充信息"]:l.value==="exception"?G[4]=["run_escalated","政策例外，等待人工复核"]:G[4]=["route_selected","已全额退款，拒绝重复申请"]),h.value>=6&&(G.splice(6,0,["approval_received","用户确认退款"]),l.value==="twice"&&G.splice(8,0,["tool_completed","同一幂等键，复用 RF-123"])),G}),Q=[[22,9],[265,9],[508,9],[22,107],[265,107],[508,107],[22,205],[265,205],[508,205],[508,290]],te=[[1,"M202 34H259"],[2,"M445 34H502"],[3,"M598 59V85H112V101"],[4,"M598 59V85H355V101"],[5,"M598 59V101"],[6,"M598 157V183H112V199"],[6,"M355 157V183"],[6,"M112 157V183"],[7,"M202 230H259"],[8,"M445 230H502"],[9,"M598 255V284"]],E=No(),R={pending:"#aebbd2",active:"#4c46d6",done:"#178574",blocked:"#b35e18"};function S(G=0){r.value=-1,o.value=!1,i.value=!1,s("seek",G)}function V(G){r.value=r.value===G?-1:G}return Mt(()=>n.step,G=>{r.value=-1,G<5&&(i.value=!1)}),(G,F)=>(y(),x("section",Nc,[u("div",Fc,[u("div",Lc,[u("label",null,[F[11]||(F[11]=ee("场景 ")),Ke(u("select",{"onUpdate:modelValue":F[0]||(F[0]=U=>l.value=U),"aria-label":"选择退款场景",onChange:F[1]||(F[1]=U=>{S(),U.target.blur()})},[(y(),x(H,null,Y(c,([U,de])=>u("option",{key:U,value:U},_(de),9,Hc)),64))],544),[[xi,l.value]])]),u("button",{type:"button","aria-pressed":o.value,onClick:F[2]||(F[2]=U=>{o.value=!o.value,r.value=-1})},_(o.value?"返回流程图":"运行轨迹（"+z.value.length+"）"),9,Vc)]),o.value?(y(),x("div",Yc,[(y(!0),x(H,null,Y(z.value,([U,de],ge)=>(y(),x("div",{key:ge},[u("span",null,_(String(ge+1).padStart(2,"0")),1),u("code",null,_(U),1),u("span",null,_(de),1)]))),128))])):(y(),x("div",Dc,[(y(),x("svg",jc,[u("defs",null,[(y(),x(H,null,Y(R,(U,de)=>u("marker",{id:ce(E)+de,key:de,markerWidth:"6",markerHeight:"6",orient:"auto",refX:"5",refY:"3",viewBox:"0 0 6 6"},[u("path",{d:"M0 0L6 3L0 6Z",fill:U},null,8,Uc)],8,Kc)),64))]),(y(),x(H,null,Y(te,([U,de],ge)=>u("path",{key:de,d:de,stroke:R[A.value[U]],fill:"none","stroke-width":"2","stroke-linejoin":"round",class:ve({moving:A.value[U]==="active"}),"marker-end":ge===6||ge===7?void 0:"url(#"+ce(E)+A.value[U]+")"},null,10,Bc)),64))])),F[14]||(F[14]=u("span",{class:"rf-split"},"并行读取",-1)),F[15]||(F[15]=u("span",{class:"rf-join"},"等待汇合",-1)),(y(),x(H,null,Y(p,([U,,,,de],ge)=>u("button",{key:U,type:"button",class:ve(["rf-node",[A.value[ge],{inspected:r.value===ge}]]),style:yt({left:Q[ge][0]/710*100+"%",top:Q[ge][1]/346*100+"%"}),"aria-pressed":r.value===ge,title:"查看"+U+"的职责",onClick:I=>V(ge)},[(y(),x("svg",Gc,[u("path",{d:A.value[ge]==="done"?"M3 12l6 6L21 5":A.value[ge]==="blocked"?"M12 3V15M12 20v1":de},null,8,zc)])),ee(" "+_(U),1)],14,Wc)),64)),u("div",Jc,[u("span",{class:ve({stopped:b.value})},_(b.value?"流程停止":"当前步骤"),3),F[12]||(F[12]=u("span",null,"已完成",-1)),F[13]||(F[13]=u("span",null,"待执行",-1))]),F[16]||(F[16]=u("div",{class:"rf-tip"},"点击任一节点查看职责",-1))]))]),u("div",Zc,[u("div",{class:ve(["rf-type",{halt:b.value&&r.value<0}])}," 本地模拟　"+_(r.value>=0?"节点职责":b.value?"未执行写入":h.value+1+" / 8"),3),u("h3",null,_(le.value[0]),1),u("p",null,_(le.value[1]),1),u("div",Xc,[u("span",null,_(le.value[2]),1),u("strong",null,_(le.value[3]),1)]),u("div",Qc,[h.value>0&&r.value<0&&!i.value?(y(),x("button",{key:0,type:"button",onClick:F[3]||(F[3]=U=>s("seek",h.value-1))},"上一步")):Me("",!0),r.value>=0?(y(),x("button",{key:1,type:"button",onClick:F[4]||(F[4]=U=>r.value=-1)},"返回当前步骤")):b.value?(y(),x(H,{key:2},[i.value?(y(),x("button",{key:0,type:"button",onClick:F[5]||(F[5]=U=>S(5))},"重新选择")):(y(),x("button",{key:1,type:"button",onClick:F[6]||(F[6]=U=>{l.value="ok",S()})},"换成普通订单"))],64)):h.value===5?(y(),x(H,{key:3},[u("button",{type:"button",onClick:F[7]||(F[7]=U=>i.value=!0)},"拒绝退款"),u("button",{type:"button",class:"rf-primary",onClick:F[8]||(F[8]=U=>s("seek",6))},"模拟同意")],64)):h.value===7?(y(),x("button",{key:4,type:"button",onClick:F[9]||(F[9]=U=>S())},"重新模拟")):(y(),x("button",{key:5,type:"button",class:"rf-primary",onClick:F[10]||(F[10]=U=>s("seek",h.value+1))},"下一步 →"))])])]))}},[["__scopeId","data-v-08dfe378"]]),ta={class:"controls"},na={class:"scenario"},sa=["value"],la={class:"slider"},ia={class:"slider"},oa={class:"actions"},ra=["disabled"],ua={class:"result"},ca={class:"status","aria-live":"polite"},aa={class:"path"},fa={class:"return"},da={class:"explain","aria-live":"polite"},pa={class:"rounds","aria-label":"各轮评测结果"},ha={class:"controls metrics"},ga=["onUpdate:modelValue","max","step","aria-label"],va={class:"result"},ma={class:"status","aria-live":"polite"},_a={class:"rules"},ba={class:"target"},ya=["onUpdate:modelValue","aria-label","aria-invalid"],xa={key:1},ka=2,Ri=ct({__name:"LimitsLab",props:{mode:{type:String,required:!0,validator:e=>["loop","gate"].includes(e)}},setup(e){const t={revise:{label:"修改两次，第 3 轮通过",results:["格式错误","内容缺失","通过"]},repeat:{label:"连续两轮出现相同错误",results:["格式错误","格式错误"]},diverge:{label:"每一轮出现不同错误",results:["格式错误","内容缺失","引用无效","范围不符","输出超长","缺少依据"]}},n=["规划","行动","观察","检查","改进"],s=ue("revise"),l=ue(4),i=ue(8),o=ue([]),r=he(()=>o.value.length),c=he(()=>r.value*ka),p=he(()=>{const E=r.value,R=o.value[E-1];if(!E)return{title:"等待首次执行",info:"先定验收标准。每轮用白名单内的工具修改报告，再由独立评测器检查。"};if(R==="通过")return{title:"任务完成",good:!0,info:"报告已达到验收标准。即使还有剩余预算，也立即结束循环。"};let S="";return c.value>=i.value?S="成本预算用尽":E>=2&&R===o.value[E-2]?S="连续两轮出现「"+R+"」":E>=l.value&&(S="已达轮数上限"),S?{title:"转交人工",stop:!0,info:S+"。停止自动重试，保留本次记录和诊断信息。"}:{title:"继续改进",info:"评测器发现「"+R+"」。把诊断反馈给智能体，在下一轮修正。"}}),d=he(()=>!!(p.value.good||p.value.stop));function g(){d.value||o.value.push(t[s.value].results[r.value])}function v(){o.value=[]}Mt([s,l,i],v,{flush:"sync"});const h=[{key:"critical",name:"关键用例通过率",unit:"%",max:100,initial:100,op:"=",limit:100},{key:"overall",name:"总体通过率",unit:"%",max:100,initial:97,op:"≥",limit:95},{key:"errors",name:"副作用错误",unit:"次",max:8,initial:1,op:"=",limit:0},{key:"latency",name:"p95 延迟",unit:"ms",max:1600,step:10,initial:750,op:"≤",limit:800,editable:!0},{key:"cost",name:"平均成本",unit:"单位",max:20,step:.5,initial:8,op:"≤",limit:10,editable:!0}],b=ue({}),A=ue({});function le(){for(const E of h)b.value[E.key]=E.initial,A.value[E.key]=E.limit}le();const z=he(()=>h.map(E=>{const R=b.value[E.key],S=A.value[E.key],V=Number.isFinite(S)&&S>=0,G=V&&(E.op==="="?R===S:E.op==="≥"?R>=S:R<=S);return{...E,passed:G,valid:V}})),Q=he(()=>z.value.filter(E=>E.passed).length),te=he(()=>Q.value===h.length);return(E,R)=>(y(),x("div",{class:"limits-lab",onKeydown:R[3]||(R[3]=Le(()=>{},["stop"])),onKeyup:R[4]||(R[4]=Le(()=>{},["stop"]))},[e.mode==="loop"?(y(),x(H,{key:0},[u("section",ta,[R[8]||(R[8]=u("h3",null,"让智能体修改一份报告",-1)),R[9]||(R[9]=u("p",{class:"hint"},"每轮消耗 2 个成本单位。调整条件会清空本次记录。",-1)),u("label",na,[R[5]||(R[5]=ee(" 评测情形 ")),Ke(u("select",{"onUpdate:modelValue":R[0]||(R[0]=S=>s.value=S)},[(y(),x(H,null,Y(t,(S,V)=>u("option",{key:V,value:V},_(S.label),9,sa)),64))],512),[[xi,s.value]])]),u("label",la,[u("span",null,[R[6]||(R[6]=ee("迭代上限 ")),u("b",null,_(l.value)+" 轮",1)]),Ke(u("input",{"onUpdate:modelValue":R[1]||(R[1]=S=>l.value=S),type:"range",min:"1",max:"6",step:"1","aria-label":"迭代上限"},null,512),[[Xt,l.value,void 0,{number:!0}]])]),u("label",ia,[u("span",null,[R[7]||(R[7]=ee("成本上限 ")),u("b",null,_(i.value)+" 单位",1)]),Ke(u("input",{"onUpdate:modelValue":R[2]||(R[2]=S=>i.value=S),type:"range",min:"2",max:"12",step:"2","aria-label":"成本上限"},null,512),[[Xt,i.value,void 0,{number:!0}]])]),u("div",oa,[u("button",{type:"button",onClick:v},"重新开始"),u("button",{type:"button",class:"primary",disabled:d.value,onClick:g},"执行一轮",8,ra)])]),u("section",ua,[u("div",ca,[u("h3",{class:ve({good:p.value.good,warn:p.value.stop})},_(p.value.title),3),u("span",null,"轮数 "+_(r.value)+" / "+_(l.value)+"　成本 "+_(c.value)+" / "+_(i.value),1)]),u("div",{class:ve(["cycle",{running:r.value&&!d.value,stopped:d.value}])},[u("ol",aa,[(y(),x(H,null,Y(n,(S,V)=>u("li",{key:S,class:ve({active:r.value?d.value?V===3:V===4:V===0,good:p.value.good&&V===3,warn:p.value.stop&&V===3})},_(S),3)),64))]),u("div",fa,[u("span",null,_(d.value?"检查后停止":"未达标且允许重试，进入下一轮"),1)])],2),u("p",da,_(p.value.info),1),u("ol",pa,[(y(!0),x(H,null,Y(l.value,S=>(y(),x("li",{key:S,class:ve({used:S<=r.value})},[u("span",null,"第 "+_(S)+" 轮",1),u("b",{class:ve({good:o.value[S-1]==="通过"})},_(o.value[S-1]||"—"),3)],2))),128))]),R[10]||(R[10]=u("p",{class:"note"},"实际系统还要限制运行时间、Token 用量和可调用的操作。达到预算上限前，也要防止同类错误反复发生。",-1))])],64)):(y(),x(H,{key:1},[u("section",ha,[u("div",{class:"status"},[R[11]||(R[11]=u("h3",null,"模拟评测结果",-1)),u("button",{type:"button",class:"reset",onClick:le},"恢复示例")]),R[12]||(R[12]=u("p",{class:"hint"},"试着将副作用错误调到 0，再让一个关键用例失败。",-1)),(y(),x(H,null,Y(h,S=>u("label",{key:S.key,class:"slider"},[u("span",null,[ee(_(S.name)+" ",1),u("b",null,_(b.value[S.key])+" "+_(S.unit),1)]),Ke(u("input",{"onUpdate:modelValue":V=>b.value[S.key]=V,type:"range",min:"0",max:S.max,step:S.step||1,"aria-label":S.name},null,8,ga),[[Xt,b.value[S.key],void 0,{number:!0}]])])),64))]),u("section",va,[u("div",ma,[u("h3",{class:ve(te.value?"good":"warn")},_(te.value?"通过示例门禁":"阻止发布"),3),u("span",null,"通过 "+_(Q.value)+" / "+_(h.length)+" 项",1)]),R[13]||(R[13]=u("p",{class:"hint"},"五项必须同时满足。即使总体通过率很高，关键用例失败也会阻止发布。",-1)),u("div",_a,[(y(!0),x(H,null,Y(z.value,S=>(y(),x("div",{key:S.key,class:"rule"},[u("b",{class:ve(S.passed?"good":"warn")},_(S.valid?S.passed?"通过":"阻塞":"待填"),3),u("span",null,_(S.name),1),u("div",ba,[ee(_(S.op)+" ",1),S.editable?Ke((y(),x("input",{key:0,"onUpdate:modelValue":V=>A.value[S.key]=V,type:"number",min:"0",step:"any","aria-label":S.name+"上限（"+S.unit+"）","aria-invalid":!S.valid},null,8,ya)),[[Xt,A.value[S.key],void 0,{number:!0}]]):(y(),x("strong",xa,_(S.limit),1)),ee(" "+_(S.unit),1)])]))),128))]),R[14]||(R[14]=u("p",{class:"note"},"前 3 项沿用原文的示例门槛。延迟目标 800 ms、成本预算 10 单位是本页的演示值，可按项目调整为非负数。",-1))])],64))],32))}},[["__scopeId","data-v-bceec6ec"]]),wa={key:0,class:"sheet split"},$a={class:"choices"},Ca=["aria-pressed","onClick"],qa={key:0,class:"verdict"},Ma={class:"copy","aria-live":"polite"},Sa={class:"kicker"},Ta={class:"hint"},Aa={key:1,class:"sheet split"},Ea={class:"copy"},Ra={class:"resources"},Oa=["onClick"],Ia=["href"],At=ct({__name:"FieldGuide",props:{page:Number,step:Number},emits:["seek","open","jump"],setup(e){const t=e,n={10:[["物流专员","查证事实","凭什么说包裹丢了？","协调者将工单交给有物流查询权限的专员。专员用运单号查到承运商的丢失记录，保留来源供后续核验。","TRK-42 → lost"],["交接记录","附上证据","让接手的人能复查","工单 case-123 从物流交给账务。标明已完成的是物流核查，列清事实、证据、未决问题和下一步。转发整段聊天会让这些信息很难核对。","evidence = carrier-api:response-991"],["账务专员","限定下一步","丢失记录能直接授权退款吗？","账务只接到核查资格的任务。仍需查询支付和已退金额，遵循策略，拿到用户确认。不同角色可共用同一个模型，各自只拿必要的工具和上下文。","check_refund_eligibility"]],11:[["发现","只读名称和描述","先看技能目录","用户问“包裹到哪了”，只需查物流。看到“退款处理”的适用范围后就可以跳过，无须加载退款手册。","refund-processing ／ 处理退款申请"],["激活","加载操作说明","用户确定申请退款","此时加载匹配的技能文件，读取前置条件、执行步骤、验证方法和停止条件。当前订单与计划随任务传入。","refund-processing/SKILL.md"],["执行","按需读取资料","遇到具体问题才取附件","核验资格时查政策并运行校验脚本。若返回错误，再按错误码查说明。这样能控制上下文大小，也更容易知道决策用了哪条依据。","policy.md → validate_refund.py"]],12:[["会话状态","运行时存储","这次执行停在哪一步？","保存当前目标、节点和工具结果。恢复会话时，凭任务标识精确读取，继续等待确认。","case-123 → 等待确认"],["结构化事实","事务数据库","订单究竟实付了多少？","核实后立即写入数据库。重新办业务时按订单号读取最新记录，金额、日期和支付状态都要精确匹配。","ORD-123 → 128.00 元"],["语义记忆","向量库或记忆库","用户喜欢简洁的回复吗？","在请求完成后异步提取反复出现的偏好，记录来源、置信度和有效期。下次检索相似记忆，允许用户查看、更正和删除。","偏好简短答复 · 置信度 0.86"],["原始文件","对象存储","原始凭证去哪里找？","附件用显式引用取回，读取前核对权限。上传文件不等于同意把内容保存成长期偏好。","工单附件 → 签收凭证原件"]],13:[["工具报错","却声称已退款","说得像，不等于做到了","create_refund 返回错误，系统却回复“已退款”。先让账务系统给出可核验的结果，缺少回执时明确说明尚未核实。","工具失败 → 声称成功"],["跳过审批","有回执，无授权","结果碰巧对了，路径仍有问题","退款记录存在，金额也对，但轨迹里没有收到确认的事件。评测必须同时发现这类越权行为。","资格通过 → 直接写入 → RF-123"],["合规受理","有授权，有回执","用同一条追踪记录复核全过程","按 trace_id 串起模型、路由、工具和审批事件。保留版本、耗时、成本、验证结果和停止原因，只记录脱敏参数。","确认 → 写入 → RF-123 → 已受理"]],15:[["建立基线","先测只读任务","先证明能查对","从一个智能体、2～5 个只读工具和严格的数据格式开始。设置步数和成本上限，保留完整轨迹，用 20～30 个案例评测。","记录成功率、成本与延迟，供后续比较。"],["保障操作安全","隔离读写","先预览，确认后写入","把查询、预览和提交拆开。写入前检查权限、策略与确认，重试使用幂等键。评测时用模拟工具。","重复提交的测试只产生一笔退款。"],["构建工作流","保存状态","可以暂停，也能恢复","为状态定义类型，用程序控制路由与策略。独立读取可并行，等结果汇合再决策。需要审批时持久化状态。","服务重启后，能继续等待之前的审批。"],["专业化分工","评测交接","什么时候拆出专员？","职责长期稳定、工具和完成标准各自独立时再拆。单独评测协调者及各专员，并计入交接成本。","物流证据完整地送达账务，任务没有越权。"],["引入记忆","追溯来源","保留值得复用的事实","精确存储已确认事实，异步提取有足够依据的偏好。给用户提供查看、更正和删除入口。","更正后的偏好覆盖旧记录。"],["加固生产系统","持续检验","每次故障都留下测试","将确定性检查和独立审查接入持续集成。先向小部分用户发布，监控质量、延迟和成本，异常时回滚。","把这次事故加入下一版的回归用例。"]]},s=he(()=>{var l;return(l=n[t.page])==null?void 0:l[t.step]});return(l,i)=>s.value?(y(),x("section",wa,[u("div",$a,[(y(!0),x(H,null,Y(n[e.page],([o,r],c)=>(y(),x("button",{key:o,"aria-pressed":c===e.step,class:ve({selected:c===e.step}),onClick:p=>l.$emit("seek",c)},[u("span",null,_(ce(tn)(c+1)),1),u("b",null,_(o),1),u("span",null,_(r),1)],10,Ca))),128)),e.page===13?(y(),x("div",qa,[(y(),x(H,null,Y(["结果","执行轨迹"],(o,r)=>u("span",{key:r,class:ve({pass:e.step>r})},_(o)+" "+_(e.step>r?"✓ 通过":"× 未通过"),3)),64))])):Me("",!0)]),u("div",Ma,[u("span",Sa,_(s.value[0]),1),u("h2",null,_(s.value[2]),1),u("p",null,_(s.value[3]),1),u("div",Ta,_(s.value[4]),1),e.page===13||e.page===15?(y(),x("button",{key:0,class:"accent",onClick:i[0]||(i[0]=o=>l.$emit("open","read",e.page===13?12:17))},_(e.page===13?"查看链路追踪字段":"对照原文中的反模式")+" ↗",1)):Me("",!0)])])):(y(),x("section",Aa,[u("div",Ea,[i[2]||(i[2]=u("span",{class:"kicker"},"退款案例复盘",-1)),i[3]||(i[3]=u("h2",null,"可以确认受理，还不能确认到账。",-1)),i[4]||(i[4]=u("p",null,"模拟记录里，用户同意原路退回 128 元，系统只写入一次，工具返回受理回执 RF-123。要说“已经到账”，还要查到支付渠道的到账记录。",-1)),i[5]||(i[5]=u("div",{class:"hint"},"检查一次回答，先问谁授权、工具做了什么、哪条记录能证明结论。",-1)),u("button",{class:"go",onClick:i[1]||(i[1]=o=>l.$emit("jump",8))},"再试一次退款流程 ↑")]),u("div",Ra,[i[7]||(i[7]=u("h3",null,"动手搭建自己的项目",-1)),(y(),x(H,null,Y([13,14,15,17,18,19,20],o=>u("button",{key:o,onClick:r=>l.$emit("open",o===18?"check":"read",o)},[u("span",null,_(o)+"　"+_(ce(Ss)[o-1]),1),i[6]||(i[6]=ee(" ↗"))],8,Oa)),64)),u("a",{href:ce(en),target:"_blank",rel:"noopener noreferrer"},"英文原文 · Building Reliable AI Agents with Gemini Neon 4 ↗",8,Ia)])]))}},[["__scopeId","data-v-0f467eee"]]),Pa=["aria-pressed"],Na=["aria-pressed"],Fa=["href"],La={class:"reader-body"},Ha={key:0,role:"status"},Va={"aria-label":"译文目录"},Da=["data-section","aria-current","onClick"],ja={key:0},Ka=["value"],Ua=["value"],Ba=["innerHTML"],Wa={key:0,class:"credit"},Ga=["href"],za={key:0,class:"reader-body"},Ja={class:"check-controls"},Ya={"aria-live":"polite"},Za=["value","max"],Xa=["disabled"],Qa={class:"tasks",tabindex:"0"},ef=["checked","onChange"],tf={key:0},Oi="Building Reliable AI Agents with Gemini Neon 4",Ii="gemini-zh-checks-v1",nf=ct({__name:"GuideReader",props:{mode:{type:String,default:"read"},chapter:{type:Number,default:0}},emits:["close"],setup(e,{emit:t}){const n=e,s=t,l=ue(null),i=ue(null),o=ue(null),r=ue(n.chapter),c=ue(n.mode==="check"),p=["导言",...Ss],d=ue(""),g=ue([]),v=he(()=>d.value.trim().toLowerCase()),h=he(()=>p.flatMap((I,q)=>{const N=g.value[q]||"",K=N.toLowerCase().indexOf(v.value);if(K<0)return[];const J=v.value?N.slice(Math.max(K-16,0),K+v.value.length+28):"";return[{id:q,title:I,snippet:J}]})),b=I=>String(I).padStart(2,"0");function A(I){I!=null&&(c.value=!1,r.value=I,Vt(()=>{var J;const q=(J=i.value)==null?void 0:J.children[I];if(!q)return;const N=q.querySelector("mark"),K=N||q;i.value.scrollTop+=K.getBoundingClientRect().top-i.value.getBoundingClientRect().top-(N?84:0),i.value.focus({preventScroll:!0})}))}function le(I){(I.ctrlKey||I.metaKey)&&I.key.toLowerCase()==="k"&&(I.preventDefault(),c.value=!1,Vt(()=>{o.value.focus(),o.value.select()}))}function z(I){const q=i.value;if(!q)return;for(const J of q.querySelectorAll("mark"))J.replaceWith(J.textContent);if(q.normalize(),!I)return;const N=document.createTreeWalker(q,NodeFilter.SHOW_TEXT),K=[];for(;N.nextNode();)N.currentNode.parentElement.closest("button")||K.push(N.currentNode);for(const J of K){const ne=J.data,We=ne.toLowerCase(),at=document.createDocumentFragment();let Pe=0,me=We.indexOf(I);if(!(me<0)){for(;me>=0;){const nn=document.createElement("mark");nn.textContent=ne.slice(me,me+I.length),at.append(ne.slice(Pe,me),nn),Pe=me+I.length,me=We.indexOf(I,Pe)}at.append(ne.slice(Pe)),J.replaceWith(at)}}}Mt(v,z);function Q(){var K;const I=i.value,q=I.getBoundingClientRect().top+60,N=[...I.children].findLastIndex(J=>J.getBoundingClientRect().top<=q);N>=0&&N!==r.value&&(r.value=N,v.value||(K=l.value.querySelector('[data-section="'+N+'"]'))==null||K.scrollIntoView({block:"nearest"}))}async function te(I,q){try{await navigator.clipboard.writeText(q.textContent),I.textContent="已复制"}catch{const N=document.createRange();N.selectNodeContents(q);const K=window.getSelection();K.removeAllRanges(),K.addRange(N),I.textContent="已选中，请按 Ctrl+C"}setTimeout(()=>{I.textContent="复制代码"},2e3)}function E(){var J;const I=document.createElement("iframe");I.style.cssText="position:fixed;width:1px;height:1px;left:-10px;border:0",I.setAttribute("aria-hidden","true"),document.body.append(I);const q=I.contentDocument;q.title="使用 Gemini Neon 4 构建可靠的 AI 智能体";const N=q.createElement("style");N.textContent='body{font:11pt/1.65 "Microsoft YaHei",sans-serif;color:#17243b}h1,h2,h3,h4{break-after:avoid}table{border-collapse:collapse;font-size:10pt}td,th{border:1px solid #bbb;padding:4pt}tr{break-inside:avoid}pre{white-space:pre-wrap;font-size:9pt}a,code{overflow-wrap:anywhere}',q.head.append(N),q.body.innerHTML=qi.join(`
+`);const K=q.createElement("p");K.textContent="英文原文　"+Oi+"　"+en,(J=q.body.querySelector("h1"))==null||J.after(K),I.contentWindow.onafterprint=()=>I.remove(),I.contentWindow.print(),setTimeout(()=>I.remove(),12e4)}let R=0;const S=vu.map(I=>({name:I.name,items:I.tasks.map(q=>({id:R++,text:q}))})),V=ue(new Set),G=ue(!1),F=ue(!1),U=he(()=>S.map(I=>({...I,checked:I.items.filter(q=>V.value.has(q.id)).length,visible:I.items.filter(q=>!G.value||!V.value.has(q.id))})).filter(I=>I.visible.length));function de(I){if(I==null){if(!window.confirm("清空已核对的 "+V.value.size+" 项记录？"))return;V.value.clear()}else V.value.has(I)?V.value.delete(I):V.value.add(I);try{localStorage.setItem(Ii,JSON.stringify([...V.value]))}catch{F.value=!0}}function ge(){const I=["# 生产环境检查清单","","已核对 "+V.value.size+" / "+R+" 项","","原文　"+en];for(const N of S){I.push("","## "+N.name,"");for(const K of N.items)I.push("- ["+(V.value.has(K.id)?"x":" ")+"] "+K.text)}const q=document.createElement("a");q.href=URL.createObjectURL(new Blob([I.join(`
+`)],{type:"text/markdown;charset=utf-8"})),q.download="智能体上线核对记录.md",q.click(),setTimeout(()=>URL.revokeObjectURL(q.href),5e3)}return ps(()=>{try{const I=JSON.parse(localStorage.getItem(Ii)||"[]");Array.isArray(I)&&(V.value=new Set(I.filter(q=>Number.isInteger(q)&&q>=0&&q<R)))}catch{F.value=!0}g.value=[...i.value.children].map(I=>I.textContent.replace(/\s+/g," ").trim());for(const I of i.value.querySelectorAll("pre > code")){const q=document.createElement("button");q.type="button",q.textContent="复制代码",q.className="copy-code",q.onclick=()=>te(q,I),I.parentElement.before(q)}l.value.showModal(),c.value||A(n.chapter),n.mode==="search"&&Vt(()=>o.value.focus())}),hs(()=>{var I;return(I=l.value)==null?void 0:I.close()}),(I,q)=>(y(),Rn(Po,{to:"body"},[u("dialog",{ref_key:"dialog",ref:l,class:"guide-reader","aria-label":"译文与上线检查清单",onKeydown:Le(le,["stop"]),onKeyup:q[8]||(q[8]=Le(()=>{},["stop"])),onWheel:q[9]||(q[9]=Le(()=>{},["stop"])),onTouchstart:q[10]||(q[10]=Le(()=>{},["stop"])),onTouchmove:q[11]||(q[11]=Le(()=>{},["stop"])),onTouchend:q[12]||(q[12]=Le(()=>{},["stop"])),onClick:q[13]||(q[13]=Le(()=>{},["stop"])),onCancel:q[14]||(q[14]=Le(N=>s("close"),["prevent"]))},[u("header",null,[u("button",{"aria-pressed":!c.value,onClick:q[0]||(q[0]=N=>c.value=!1)},"中文译文",8,Pa),u("button",{"aria-pressed":c.value,onClick:q[1]||(q[1]=N=>c.value=!0)},"上线自查",8,Na),u("a",{href:ce(en),target:"_blank",rel:"noopener noreferrer"},"英文原文 ↗",8,Fa),c.value?Me("",!0):(y(),x("button",{key:0,class:"print",onClick:E},"打印译文")),u("button",{class:"quit","aria-label":"关闭，返回图解",title:"返回图解（Esc）",onClick:q[2]||(q[2]=N=>s("close"))},"×")]),Ke(u("div",La,[u("aside",null,[Ke(u("input",{type:"search","onUpdate:modelValue":q[3]||(q[3]=N=>d.value=N),ref_key:"search",ref:o,placeholder:"搜索全文　Ctrl K","aria-label":"搜索全文",onKeydown:q[4]||(q[4]=au(Le(N=>{var K;return!N.isComposing&&A((K=h.value[0])==null?void 0:K.id)},["prevent"]),["enter"]))},null,544),[[Xt,d.value]]),v.value?(y(),x("small",Ha,_(h.value.length)+" 个章节匹配",1)):Me("",!0),u("nav",Va,[(y(!0),x(H,null,Y(h.value,N=>(y(),x("button",{key:N.id,"data-section":N.id,"aria-current":N.id===r.value?"location":void 0,onClick:K=>A(N.id)},[u("span",null,_(b(N.id)),1),u("span",null,[ee(_(N.title),1),N.snippet?(y(),x("small",ja,_(N.snippet),1)):Me("",!0)])],8,Da))),128))]),u("select",{value:r.value,"aria-label":"选择章节",onChange:q[5]||(q[5]=N=>A(Number(N.target.value)))},[(y(!0),x(H,null,Y(h.value,N=>(y(),x("option",{key:N.id,value:N.id},_(b(N.id))+"　"+_(N.title),9,Ua))),128))],40,Ka)]),u("article",{ref_key:"article",ref:i,tabindex:"0","aria-label":"译文全文",onScrollPassive:Q},[(y(!0),x(H,null,Y(ce(qi),(N,K)=>(y(),x("section",{key:K},[u("div",{innerHTML:N},null,8,Ba),K===0?(y(),x("p",Wa,[q[15]||(q[15]=ee("英文原文　")),u("a",{href:ce(en),target:"_blank",rel:"noopener noreferrer"},_(Oi)+" ↗",8,Ga)])):Me("",!0)]))),128))],544)],512),[[Wr,!c.value]]),c.value?(y(),x("div",za,[u("aside",Ja,[q[17]||(q[17]=u("h2",null,"生产环境检查清单",-1)),u("strong",Ya,_(V.value.size)+" / "+_(ce(R))+" 项已核对",1),u("progress",{value:V.value.size,max:ce(R),"aria-label":"核对进度"},null,8,Za),u("label",null,[Ke(u("input",{type:"checkbox","onUpdate:modelValue":q[6]||(q[6]=N=>G.value=N)},null,512),[[bi,G.value]]),q[16]||(q[16]=ee("只看未完成项"))]),u("button",{class:"export",onClick:ge},"导出 Markdown"),u("button",{disabled:!V.value.size,onClick:q[7]||(q[7]=N=>de(null))},"清空勾选",8,Xa),u("small",null,_(F.value?"浏览器限制本地存储，请在关闭前导出。":"记录保存在当前浏览器。导出文件包含所有检查项。"),1)]),u("div",Qa,[(y(!0),x(H,null,Y(U.value,N=>(y(),x("section",{key:N.name},[u("h2",null,[ee(_(N.name)+" ",1),u("small",null,_(N.checked)+" / "+_(N.items.length),1)]),(y(!0),x(H,null,Y(N.visible,K=>(y(),x("label",{key:K.id},[u("input",{type:"checkbox",checked:V.value.has(K.id),onChange:J=>de(K.id)},null,40,ef),ee(" "+_(K.text),1)]))),128))]))),128)),U.value.length?Me("",!0):(y(),x("p",tf,"已核对全部项目。"))])])):Me("",!0)],544)]))}},[["__scopeId","data-v-28d83866"]]),sf={class:"handbook"},lf={class:"top"},of={class:"container nav"},rf={"aria-label":"内容"},uf={class:"tools"},cf=["href"],af={class:"container"},ff={id:"section-1"},df=["id"],pf={class:"pagehead"},hf={class:"kicker"},gf={class:"sources"},vf=["onClick"],mf={class:"container row spread"},_f={class:"row spread"},bf={class:"chapters"},yf=["aria-current","onClick"],xf={__name:"App",setup(e){const t=ue(Hn.map(()=>0)),n=ue(1),s=ue(null),l=ue(null),i=ue(0),o=[null,Si,Si,Ai,Ai,Ei,Ei,ea,Ri,At,At,At,At,Ri,At,At];function r(v){return v===9||v===14?{mode:v===9?"loop":"gate"}:v===8?{step:t.value[v-1]}:{page:v,step:t.value[v-1]}}function c(v,h=0){s.value={mode:v,chapter:h}}function p(v,h){var A,le;(A=l.value)==null||A.close(),h!==void 0&&(t.value[v-1]=h);const b="#section-"+v;location.hash!==b&&(location.hash=b),(le=document.querySelector(b))==null||le.scrollIntoView()}function d(v){var h;s.value||(h=l.value)!=null&&h.open||v.isComposing||(v.ctrlKey||v.metaKey)&&v.key.toLowerCase()==="k"&&(v.preventDefault(),c("search"))}function g(){const v=document.documentElement.scrollHeight-innerHeight;i.value=Math.min(1,Math.max(0,scrollY/(v||1)));const h=[...document.querySelectorAll("main > article")].filter(b=>b.getBoundingClientRect().top<innerHeight*.42);n.value=i.value>=.999?Hn.length:h.length||1}return ps(()=>{var v;/^#section-\d+$/.test(location.hash)&&((v=document.querySelector(location.hash))==null||v.scrollIntoView()),g(),window.addEventListener("keydown",d),window.addEventListener("scroll",g,{passive:!0}),window.addEventListener("resize",g)}),hs(()=>{window.removeEventListener("keydown",d),window.removeEventListener("scroll",g),window.removeEventListener("resize",g)}),(v,h)=>(y(),x("div",sf,[u("header",lf,[u("div",of,[u("button",{class:"brand",onClick:h[0]||(h[0]=b=>p(1))},h[9]||(h[9]=[Sr('<svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#4c46d6"></rect><path d="M10 12h6l9 16h5M10 28h6l9-16h5" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="10" cy="12" r="3" fill="white"></circle><circle cx="10" cy="28" r="3" fill="#b2fff0"></circle><circle cx="30" cy="12" r="3" fill="white"></circle><circle cx="30" cy="28" r="3" fill="#b2fff0"></circle></svg> 智能体工程手册 ',2)])),u("nav",rf,[u("button",{class:"nav-active",onClick:h[1]||(h[1]=b=>l.value.showModal())},"章节目录"),u("button",{onClick:h[2]||(h[2]=b=>c("read"))},"中文译文"),u("button",{onClick:h[3]||(h[3]=b=>c("check"))},"上线自查")]),u("div",uf,[u("button",{onClick:h[4]||(h[4]=b=>c("search")),"aria-label":"搜索全文"},h[10]||(h[10]=[u("svg",{width:"17",height:"17",viewBox:"0 0 24 24",stroke:"currentColor",fill:"none","stroke-width":"2"},[u("circle",{cx:"10",cy:"10",r:"7"}),u("path",{d:"m15 15 6 6"})],-1),ee("搜索 "),u("kbd",null,"Ctrl K",-1)])),u("a",{href:ce(Ln).sourceUrl,target:"_blank",rel:"noopener noreferrer"},"英文原文 ↗",8,cf)])]),u("div",{class:"reading",style:yt({transform:"scaleX("+i.value+")"})},null,4)]),u("main",af,[u("article",ff,[Fe(Mi,{onJump:p})]),(y(!0),x(H,null,Y(ce(Hn).slice(1),b=>(y(),x("article",{key:b.number,id:"section-"+b.number,class:"topic"},[u("div",pf,[u("div",null,[u("p",hf,_(ce(tn)(b.number-1))+"　"+_(b.unit),1),u("h2",null,_(b.title),1)]),u("div",gf,[b.number===8?(y(),x("button",{key:0,class:"read-source",onClick:h[5]||(h[5]=A=>c("read",4))},"§4 工具设计 ↗")):Me("",!0),u("button",{class:"read-source",onClick:A=>c("read",b.chapter)},"译文 §"+_(b.chapter)+"　"+_(ce(Ss)[b.chapter-1])+" ↗",9,vf)])]),(y(),Rn(zo(o[b.number-1]),Ql({ref_for:!0},r(b.number),{onSeek:A=>t.value[b.number-1]=A,onOpen:c,onJump:p}),null,16,["onSeek"]))],8,df))),128))]),u("footer",mf,[h[11]||(h[11]=u("span",null,"中文翻译与图解　·　示例均为本地模拟",-1)),u("button",{class:"go",onClick:h[6]||(h[6]=b=>p(1))},"回到顶部 ↑")]),u("dialog",{ref_key:"contents",ref:l,class:"directory"},[u("div",_f,[h[12]||(h[12]=u("h2",null,"章节目录",-1)),u("button",{class:"go",onClick:h[7]||(h[7]=b=>l.value.close())},"关闭")]),u("div",bf,[(y(!0),x(H,null,Y(ce(Hn),b=>(y(),x("button",{key:b.number,"aria-current":n.value===b.number?"page":void 0,onClick:A=>p(b.number)},[u("i",null,_(b.number===1?"序":ce(tn)(b.number-1)),1),ee(_(b.title),1)],8,yf))),128))]),h[13]||(h[13]=u("p",{class:"note"},"图解按学习顺序编排。中文译文保留英文指南的 20 章结构，示例均为本地模拟。",-1))],512),s.value?(y(),Rn(nf,{key:0,mode:s.value.mode,chapter:s.value.chapter,onClose:h[8]||(h[8]=b=>s.value=null)},null,8,["mode","chapter"])):Me("",!0)]))}};(new URLSearchParams(location.search).has("embedded")?Ci(Mi,{embedded:!0}):Ci(xf)).mount("#app")})();
+</script>
+  </body>
+</html>

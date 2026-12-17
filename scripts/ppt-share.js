@@ -1,7 +1,7 @@
 const { execFile } = require('node:child_process');
 const { cp, mkdtemp, readdir, readFile, rm } = require('node:fs/promises');
 const { createRequire } = require('node:module');
-const { join, posix } = require('node:path');
+const { dirname, join, posix } = require('node:path');
 const { promisify } = require('node:util');
 const { createBuildCache } = require('../ppt-share/build-cache.cjs');
 
@@ -46,8 +46,9 @@ async function buildSlides() {
     .sort();
   const presentations = [];
   const routes = [];
-  const slidevRequire = createRequire(join(projectDir, 'package.json'));
-  const cli = slidevRequire.resolve('@slidev/cli/bin/slidev.mjs');
+  const projectRequire = createRequire(join(projectDir, 'package.json'));
+  const slidev = projectRequire.resolve('@slidev/cli/bin/slidev.mjs');
+  const vite = join(dirname(projectRequire.resolve('vite/package.json')), 'bin', 'vite.js');
   const cachedBuild = await createBuildCache(projectDir);
 
   for (const slug of folders) {
@@ -56,6 +57,7 @@ async function buildSlides() {
     }
 
     const directory = join(slidesDir, slug);
+    const isPage = (await readdir(directory)).includes('page.json');
     const prefix = posix.join(route, slug);
     const url = posix.join(hexo.config.root, prefix) + '/';
     const { routes: files, hit } = await cachedBuild(slug, url, async () => {
@@ -65,11 +67,11 @@ async function buildSlides() {
         const stagedSlides = join(staging, 'slides', slug);
         await cp(directory, stagedSlides, { recursive: true });
         const destination = join(stagedSlides, '.output');
-        hexo.log.info(`Building PPT: ${slug}`);
-        await run(process.execPath, [
-          cli, 'build', join(stagedSlides, 'slides.md'),
-          '--base', url, '--out', destination
-        ], { cwd: projectDir, windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
+        hexo.log.info(`Building ${isPage ? 'Vue page' : 'Slidev'}: ${slug}`);
+        const args = isPage
+          ? [vite, 'build', stagedSlides, '--base', url, '--outDir', destination]
+          : [slidev, 'build', join(stagedSlides, 'slides.md'), '--base', url, '--out', destination];
+        await run(process.execPath, args, { cwd: projectDir, windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
         return await staticRoutes(destination, prefix);
       } finally {
         await rm(staging, { recursive: true, force: true });
@@ -78,9 +80,14 @@ async function buildSlides() {
     if (hit) hexo.log.info(`PPT cache hit: ${slug}`);
     routes.push(...files);
 
-    const source = await readFile(join(directory, 'slides.md'), 'utf8');
-    const frontMatter = source.match(/^\uFEFF?---[ \t]*\r?\n((?:[^\r\n]*\r?\n)*?)---[ \t]*(?:\r?\n|$)/);
-    const options = frontMatter && hexo.render.renderSync({ text: frontMatter[1], engine: 'yaml' });
+    let options;
+    if (isPage) {
+      options = JSON.parse(await readFile(join(directory, 'page.json'), 'utf8'));
+    } else {
+      const source = await readFile(join(directory, 'slides.md'), 'utf8');
+      const frontMatter = source.match(/^\uFEFF?---[ \t]*\r?\n((?:[^\r\n]*\r?\n)*?)---[ \t]*(?:\r?\n|$)/);
+      options = frontMatter && hexo.render.renderSync({ text: frontMatter[1], engine: 'yaml' });
+    }
     const date = options?.date instanceof Date ? options.date.toISOString().slice(0, 10) : options?.date;
     presentations.push({
       title: typeof options?.title === 'string' ? options.title : slug,

@@ -38,21 +38,21 @@ if ('IntersectionObserver' in window && 'customElements' in window) {
       if (this.frame) return;
       const frame = document.createElement('iframe');
       frame.tabIndex = -1;
-      frame.title = 'PPT 第一页预览';
+      frame.title = '分享内容预览';
       frame.src = this.dataset.src;
       frame.addEventListener('load', () => {
         const doc = frame.contentDocument;
         if (frame !== this.frame || !doc) return;
-        // Slidev mounts its Vue layouts asynchronously, after the HTML has loaded.
+        // Wait for a Slidev page or a standalone Vue cover to mount.
         const reveal = () => {
-          if (doc.querySelector('[data-slidev-no="1"] > *')) {
+          if (doc.querySelector('[data-slidev-no="1"] > *, [data-preview-ready]')) {
             frame.classList.add('ready');
             this.slideObserver.disconnect();
             this.slideObserver = null;
           }
         };
         this.slideObserver = new MutationObserver(reveal);
-        this.slideObserver.observe(doc.body, { childList: true, subtree: true });
+        this.slideObserver.observe(doc, { childList: true, subtree: true });
         reveal();
       }, { once: true });
       this.frame = frame;
