@@ -1,0 +1,10 @@
+# 这个独立的 Slidev 样例需要保留讲解页和原始截图。
+!/public/
+/public/*
+!/public/training.html
+!/public/frames/
+/public/frames/*
+!/public/frames/forward.jpg
+!/public/frames/loss.jpg
+!/public/frames/backward.jpg
+!/public/frames/update.jpg

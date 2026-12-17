@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次训练中的前向与反向传播</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+body{margin:0;background:#090e14;color:#f6f8fa;display:grid;min-height:100vh;place-items:center}
+main{width:min(100vw,177.77778vh);aspect-ratio:16/9;container-type:inline-size;position:relative;background:#0d141c;isolation:isolate}
+article{position:absolute;inset:0;padding:3.05cqw 4cqw 2.2cqw;display:flex;flex-direction:column;--tone:#f9dd46}
+header,footer,.number,.topic,.example,.stage{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{font-size:1.31cqw;letter-spacing:.07em;font-weight:600;color:#c9d5dd}
+header b{font-size:1.3cqw;color:var(--tone);font-weight:700;margin-right:1.25cqw}
+.number{font-variant-numeric:tabular-nums;gap:.5cqw}
+#num{color:var(--tone)}
+h1,h2,p,figure{margin:0}
+h1{font-size:3.52cqw;line-height:1.24;font-weight:650;letter-spacing:.01em;margin:1.45cqw 0 2.15cqw}
+.stage{gap:3cqw}
+figure{position:relative;width:60cqw;flex:none;background:#000;overflow:hidden;border-radius:.6cqw;aspect-ratio:856/388}
+figure img,svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+figure img{object-fit:contain}
+#mark{stroke:var(--tone);stroke-width:2.6;stroke-dasharray:6 4;fill:transparent}
+#pointer{stroke:var(--tone);stroke-width:2.6;fill:none}
+#arrow{fill:var(--tone)}
+#pin{font:600 21px "Microsoft YaHei",sans-serif;fill:var(--tone)}
+aside{flex:1;min-width:0;align-self:stretch;display:flex;justify-content:center;gap:1.14cqw}
+aside,.explain{flex-direction:column}
+.time{font:500 1.44cqw Consolas,monospace;color:var(--tone);letter-spacing:.015em}
+.time span{font:600 1.48cqw "Microsoft YaHei",sans-serif;padding-left:1cqw}
+aside h2{font-size:2.38cqw;line-height:1.32}
+aside p{font-size:1.78cqw;line-height:1.63;color:#d5dfe7;overflow-wrap:anywhere}
+.example{gap:1.7cqw;flex:1;font-size:1.83cqw;font-weight:500;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+#eglabel{font-size:1.35cqw;color:var(--tone);font-weight:600;display:inline-block;border-left:.3cqw solid;padding-left:1cqw;flex:none}
+footer{border-top:1px solid #33404d;padding-top:1.35cqw;gap:1.7cqw;font-size:1.25cqw;color:#adbdcc}
+footer a{color:inherit;text-decoration:none;border-bottom:1px solid #667581}
+nav{display:flex;gap:1.55cqw;align-items:center}
+button{font:inherit;color:inherit;background:none;border:0;padding:.36cqw .15cqw;cursor:pointer}
+button[aria-current="step"]{color:var(--tone);font-weight:700}
+button:hover,a:hover{color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#key{font-size:1.27cqw;letter-spacing:.04em}
+article.active #mark{animation:show .38s ease-out both}
+article.active aside{animation:show .23s ease-out both}
+@keyframes show{from{opacity:.22}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){article.active *{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<article id="lesson">
+<header><div class="topic"><b>AI INFRA　01</b>大模型怎样学会回答问题？</div><div class="number"><span id="num"></span> / 05</div></header>
+<h1 id="title"></h1>
+<div class="stage">
+<figure>
+  <img id="original" width="856" height="388" alt="">
+  <svg viewBox="0 0 856 388" aria-hidden="true">
+    <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 6 6"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+    <rect id="mark" rx="10"/>
+    <path id="pointer" marker-end="url(#arrow)"/>
+    <text id="pin" text-anchor="middle"></text>
+  </svg>
+</figure>
+<aside aria-live="polite">
+  <div class="time"><span id="time"></span><span id="phase"></span></div>
+  <h2 id="headline"></h2>
+  <p id="body"></p>
+</aside>
+</div>
+<div class="example"><span id="eglabel"></span><span id="example"></span></div>
+<footer>
+  <div>原画面　<a href="https://kirigaya.cn/blog/article?seq=384#category-9" target="_blank" rel="noopener noreferrer">锦恢《为什么我们需要 AI Infra》</a></div>
+  <nav aria-label="训练过程"></nav>
+  <span id="key">←　上一步　　下一步　→</span>
+</footer>
+</article>
+</main>
+<script>
+const steps=[
+  {
+    phase:'前向传播',time:'05.7 s',image:'forward',tone:'#f6dc44',title:'为什么能从左往右算出预测？',
+    headline:'每一层都拿到了输入',
+    body:'先给模型一段前缀。每一层用上一层的输出和当前权重计算新值。训练时，框架还会记录运算关系，保留求导需要的中间值。',
+    rect:[312,155,106,187],path:'M 172 114 L 262 114 L 328 151',label:[126,91,'已算出的值'],
+    tag:'教学示例',eg:'读到“中国的首都是北京”，模型预测下一个 token 是逗号的概率为 80%。'
+  },
+  {
+    phase:'计算损失',time:'12.1 s',image:'loss',tone:'#ff907b',title:'怎样把预测和正确答案变成一个数？',
+    headline:'目标概率越高，损失越小',
+    body:'原文在“北京”后面写了逗号。用模型给逗号的概率计算这一处的交叉熵，再与另一个位置的损失取平均。',
+    rect:[668,214,124,70],path:'M 736 124 L 736 206',label:[735,107,'预测、目标与损失'],
+    tag:'两个位置',eg:'逗号的损失为 0.223，“最大的”的损失为 0.511，平均损失为 0.367。'
+  },
+  {
+    phase:'反向传播',time:'16.8 s',image:'backward',tone:'#ff907b',title:'为什么能沿着同一张图往回算？',
+    headline:'沿原路传回变化率',
+    body:'先看这层输出动一点，损失会变多少。再乘上这一层自身的变化率，就知道输入对损失的影响。沿途重复这一步，就是链式法则。',
+    rect:[442,157,101,185],path:'M 742 138 L 584 138 L 536 154',label:[688,111,'回传梯度'],
+    tag:'沿一条路径',eg:'逗号这一路，w 对分数的影响是 3，分数对损失的影响是 −0.2。两者相乘得到 −0.6。'
+  },
+  {
+    phase:'汇总梯度',time:'16.8 s',image:'backward',tone:'#ff907b',title:'两处都用到同一个权重，该听谁的？',
+    headline:'按损失的汇总方式合并',
+    body:'两个位置共享权重 w。一个希望 w 增大，另一个希望它减小。本例的总损失取两处的平均，所以两处的梯度也取平均。',
+    rect:[382,225,97,53],path:'M 555 364 L 508 364 L 441 284',label:[679,371,'同一权重的贡献相加'],
+    tag:'反向传播结束',eg:'两处对 w 的导数分别为 −0.6 和 +0.4，平均为 −0.1。这时 w 仍然是 0。'
+  },
+  {
+    phase:'更新参数',time:'20.7 s',image:'update',tone:'#a9d995',title:'哪一步真正改变了权重？',
+    headline:'优化器写入新值',
+    body:'用最简单的梯度下降，权重减去学习率乘以梯度。本例学习率设为 1，梯度为负，所以 w 增大。再算一遍前向传播，才能看到效果。',
+    rect:[338,88,183,55],path:'M 675 114 L 530 114',label:[714,92,'写入新权重'],
+    tag:'重新预测',eg:'w 从 0 变为 0.1。一处损失上升，另一处降得更多，平均损失从 0.367 降至 0.361。'
+  }
+]
+const byId=id=>document.getElementById(id)
+const embedded=window.self!==window.top
+const nav=document.querySelector('nav')
+const frameRoot='frames/'
+let current=0
+steps.forEach((s,i)=>{
+  const btn=document.createElement('button')
+  btn.type='button'
+  btn.textContent=['前向','损失','反向','汇总','更新'][i]
+  btn.setAttribute('aria-label',s.phase)
+  btn.onclick=()=>go(i)
+  nav.appendChild(btn)
+})
+function show(){
+  const parsed=Number(location.hash.slice(1))
+  current=Number.isInteger(parsed)&&parsed>=0&&parsed<steps.length?parsed:0
+  const s=steps[current]
+  byId('lesson').classList.remove('active')
+  byId('lesson').style.setProperty('--tone',s.tone)
+  byId('num').textContent='0'+(current+1)
+  for(const k of ['title','time','phase','headline','body']) byId(k).textContent=s[k]
+  byId('example').textContent=s.eg
+  byId('eglabel').textContent=s.tag
+  byId('original').src=frameRoot+s.image+'.jpg'
+  byId('original').alt='锦恢训练动画 '+s.time+'，'+s.phase
+  ;['x','y','width','height'].forEach((key,i)=>byId('mark').setAttribute(key,s.rect[i]))
+  byId('pointer').setAttribute('d',s.path)
+  byId('pin').setAttribute('x',s.label[0])
+  byId('pin').setAttribute('y',s.label[1])
+  byId('pin').textContent=s.label[2]
+  Array.from(nav.children).forEach((btn,i)=>btn.setAttribute('aria-current',i===current?'step':'false'))
+  void byId('lesson').offsetHeight
+  byId('lesson').classList.add('active')
+}
+function go(step){
+  const n=Math.max(0,Math.min(steps.length-1,step))
+  if(n!==current)location.hash=String(n)
+}
+window.addEventListener('hashchange',show)
+if(!embedded){
+  window.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return
+    if(e.target.matches('button,a')&&e.key===' ')return
+    const cmd={ArrowRight:current+1,' ':current+1,PageDown:current+1,ArrowLeft:current-1,PageUp:current-1,Home:0,End:steps.length-1}
+    if(Object.hasOwn(cmd,e.key)){e.preventDefault();go(cmd[e.key])}
+  })
+  document.querySelector('main').addEventListener('click',e=>{
+    if(e.target.closest('nav,a'))return
+    const box=e.currentTarget.getBoundingClientRect()
+    go(current+(e.clientX<box.left+box.width/3?-1:1))
+  })
+}
+show()
+</script>
+</body>
+</html>
