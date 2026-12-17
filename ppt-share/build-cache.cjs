@@ -49,7 +49,7 @@ async function createBuildCache(projectDir) {
     .sort(([a], [b]) => a.localeCompare(b));
   shared.update(JSON.stringify([process.version, process.platform, process.arch, environment]));
   shared.update(await readFile(join(__dirname, '..', 'scripts', 'ppt-share.js')));
-  const galleryFiles = new Set(['slides', 'gallery', 'index.ejs', 'preview.js']);
+  const galleryFiles = new Set(['slides', 'gallery', 'index.ejs', 'preview.js', 'order.json']);
   await hashTree(shared, projectDir, name => galleryFiles.has(name) || name.startsWith('.build-'));
   const sharedDigest = shared.digest();
   // Vercel's static builder persists node_modules/** between deployments.

@@ -34,7 +34,31 @@ function coverUrl(background, url, files, prefix) {
   return '';
 }
 
+async function readPinnedOrder() {
+  const file = join(projectDir, 'order.json');
+  const source = await readFile(file, 'utf8').catch(error => {
+    if (error.code === 'ENOENT') return '{"pinned":[]}';
+    throw error;
+  });
+  let config;
+  try {
+    config = JSON.parse(source.replace(/^\uFEFF/, ''));
+  } catch (error) {
+    throw new Error('Invalid ppt-share/order.json: ' + error.message);
+  }
+  if (!Array.isArray(config?.pinned) || !config.pinned.every(slug => typeof slug === 'string')) {
+    throw new Error('ppt-share/order.json: "pinned" must be an array of slide folder names');
+  }
+  // The first occurrence wins. Stale names never create a card.
+  const order = new Map();
+  for (const slug of config.pinned) {
+    if (!order.has(slug)) order.set(slug, order.size);
+  }
+  return order;
+}
+
 async function buildSlides() {
+  const pinned = await readPinnedOrder();
   const slidesDir = join(projectDir, 'slides');
   const entries = await readdir(slidesDir, { withFileTypes: true }).catch(error => {
     if (error.code === 'ENOENT') return [];
@@ -90,6 +114,7 @@ async function buildSlides() {
     }
     const date = options?.date instanceof Date ? options.date.toISOString().slice(0, 10) : options?.date;
     presentations.push({
+      slug,
       title: typeof options?.title === 'string' ? options.title : slug,
       url, cover: coverUrl(options?.background, url, files, prefix),
       description: typeof options?.description === 'string' ? options.description : '',
@@ -97,7 +122,11 @@ async function buildSlides() {
     });
   }
 
-  presentations.sort((a, b) => b.date.localeCompare(a.date));
+  presentations.sort((a, b) => {
+    const rankA = pinned.get(a.slug) ?? pinned.size;
+    const rankB = pinned.get(b.slug) ?? pinned.size;
+    return rankA - rankB || b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug);
+  });
   routes.push({ path: `${route}/preview.js`, data: await readFile(join(projectDir, 'preview.js')) });
   routes.push({
     path: `${route}/index.html`,
