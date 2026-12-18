@@ -39,11 +39,11 @@ const points = [
   <section v-else class="intro">
     <div class="opening">
       <p class="kicker">图解</p>
-      <h1>使用 <span>Gemini Neon 4</span><br />构建可靠的 AI 智能体</h1>
-      <p class="lead">&nbsp;</p>
+      <h1>基于 <span>Gemini Neon 4</span><br />构建可靠的 AI 智能体</h1>
+      <p class="lead">智能体架构指南</p>
       <div class="start">
         <button class="go next" @click="$emit('jump', 2)">
-          从Agent系统构成开始 ↓</button
+          从Agent系统的组成开始 ↓</button
         ><button class="go" @click="$emit('jump', 8)">直接看案例</button>
       </div>
       <div class="credit">
