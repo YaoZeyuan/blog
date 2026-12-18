@@ -25,14 +25,14 @@ const active = computed(()=> (props.page===2 ? parts : questions)[props.step])
     </div>
     <div class="split detail" aria-live="polite">
       <div class="copy">
-        <span class="kicker">{{pad(step+1)}}　{{active[0]}} / {{active[1]}}</span>
+        <span class="kicker">{{active[0]}} / {{active[1]}}</span>
         <h2>{{active[2]}}</h2>
         <p>{{active[3]}}</p>
       </div>
-      <div class="copy consequence">
-        <b>退款案例</b>
-        <code>{{active[4]}}</code>
-        <span class="note"><b>失效风险　</b>{{active[5]}}</span>
+      <div class="copy concept">
+        <b>核心问题</b>
+        <h3>{{active[4]}}</h3>
+        <p>{{active[5]}}</p>
       </div>
     </div>
   </section>
@@ -59,8 +59,9 @@ const active = computed(()=> (props.page===2 ? parts : questions)[props.step])
 .equation small{display:block;font-size:14px;font-weight:400;opacity:.85;margin-top:4px}
 .equation button[aria-pressed=true]{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 4px 12px #4c46d626}
 .detail{flex:1;grid-template-columns:1.25fr 1fr;align-items:center}
-.consequence{margin:0 9% 0 0;padding:25px;border-left:3px solid #94d5c6;background:#f3fbf9}
-.consequence code{color:var(--mint);font-size:20px;font-weight:600}
+.concept{margin:0 9% 0 0;padding:25px;border-left:3px solid #94d5c6;background:#f3fbf9}
+.concept h3{color:var(--mint);font-size:20px;font-weight:600;line-height:1.5}
+.concept p{font-size:16px;color:var(--sub);line-height:1.75}
 @media(max-width:1000px){
  .equation{font-size:17px}.equation small{font-size:12px}
 }
@@ -70,7 +71,7 @@ const active = computed(()=> (props.page===2 ? parts : questions)[props.step])
  .equation i:first-of-type,.equation i:nth-of-type(4){grid-column:1/-1;text-align:center;line-height:15px}
  .equation button{padding:10px 1px}
  .detail,.scenarios{grid-template-columns:1fr}
- .consequence{margin:0 20px 20px;padding:16px}
+ .concept{margin:0 20px 20px;padding:16px}
 }
 
 </style>
