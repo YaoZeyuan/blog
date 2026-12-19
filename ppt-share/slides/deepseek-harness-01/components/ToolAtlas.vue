@@ -83,8 +83,8 @@ const results = computed(() => {
   <div class="atlas">
     <div v-if="mode === 'tools'" class="tools-mode">
       <div class="atlas-bar">
-        <span><b>{{ tools.length }}</b> 条工具包记录 · 原稿工具目录节选</span>
-        <span class="muted">点击一行展开完整原文</span>
+        <span>工具目录节选 · <b>{{ tools.length }}</b> 条记录</span>
+        <span class="muted">点击一行查看工具详情</span>
         <nav class="pages" aria-label="工具表分页">
           <button v-for="index in pageCount" :key="index" :class="{ active: page === index - 1 }" @click="emit('seek', index - 1)">{{ index }}</button>
         </nav>
@@ -103,7 +103,7 @@ const results = computed(() => {
           </tbody>
         </table>
       </div>
-      <div class="table-foot"><span>{{ page * pageSize + 1 }}–{{ Math.min((page + 1) * pageSize, tools.length) }} / {{ tools.length }}</span><span>依据原稿第 322 段 · tool catalog</span></div>
+      <div class="table-foot"><span>{{ page * pageSize + 1 }}–{{ Math.min((page + 1) * pageSize, tools.length) }} / {{ tools.length }}</span><a :href="lines[320]" target="_blank" rel="noreferrer">DeepSeek Harness 工具目录 ↗</a></div>
     </div>
 
     <div v-else-if="mode === 'search'" class="search-mode">
@@ -111,7 +111,7 @@ const results = computed(() => {
         <div class="method-nav" aria-label="检索示意方法">
           <button v-for="(method, index) in methods" :key="method" :class="{ active: searchMode === index }" @click="emit('seek', index)">{{ method }}</button>
         </div>
-        <p class="search-note">演示语料为原稿的 {{ tools.length }} 条工具包记录，算法为教学示意。</p>
+        <p class="search-note">用 {{ tools.length }} 条工具包记录演示三种检索方法。</p>
         <label for="atlas-query">输入查询</label>
         <div class="query-field"><span>⌕</span><input id="atlas-query" v-model="query" type="text" maxlength="100" placeholder="输入工具名、描述或表达式" spellcheck="false" autocomplete="off"></div>
         <p v-if="queryError" class="query-error">{{ queryError }}</p>
@@ -121,7 +121,7 @@ const results = computed(() => {
           <p v-if="searchMode === 0">在包名、工具名、依赖与部署说明等表格内容中做不区分大小写的文本包含匹配；空格分隔多项条件，全部命中才返回。</p>
           <p v-else-if="searchMode === 1">用正则表达式任意组合多个模式，例如 <code>im_read|read_mcp</code>。</p>
           <p v-else>词频与逆文档频率结合文档长度评分，得分高的记录优先。此处以拉丁字母单词和汉字为简化切词单位。</p>
-          <p class="dim">命中后，可点击右侧结果展开工具表原文。</p>
+          <p class="dim">点击右侧结果查看工具详情。</p>
         </div>
       </div>
       <div class="search-results">
@@ -148,7 +148,7 @@ const results = computed(() => {
 
     <div v-if="selectedTool" class="detail-scrim" @click.self="selectedTool = null">
       <section class="detail" role="dialog" aria-label="工具详情" @keydown.esc="selectedTool = null">
-        <div class="detail-head"><div><strong>{{ selectedTool[0] }}</strong><p>工具目录 · 原稿完整记录</p></div><button type="button" @click="selectedTool = null" aria-label="关闭工具详情">×</button></div>
+        <div class="detail-head"><div><strong>{{ selectedTool[0] }}</strong><p>工具详情</p></div><button type="button" @click="selectedTool = null" aria-label="关闭工具详情">×</button></div>
         <dl><template v-for="(cell, index) in selectedTool" :key="index"><dt>{{ toolHeaders[index] }}</dt><dd>{{ cell }}</dd></template></dl>
       </section>
     </div>

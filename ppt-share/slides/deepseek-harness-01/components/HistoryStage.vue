@@ -144,7 +144,7 @@ function replayLineActive(index: number): boolean {
     </div>
 
     <div v-else-if="mode === 'sources'" class="sources-mode">
-      <div class="code-panel"><header class="section-label">{{ step > 0 ? '压缩摘要' : '工具执行结果' }} · 原稿 JSON</header><pre class="source-code">{{ sourceJson }}</pre></div>
+      <div class="code-panel"><header class="section-label">{{ step > 0 ? '压缩摘要' : '工具执行结果' }} · 事件 JSON</header><pre class="source-code">{{ sourceJson }}</pre></div>
       <div class="source-diagram">
         <header class="section-label">sourceEventSeqs <span>来源事件</span></header>
         <div class="source-head">当前事件</div>

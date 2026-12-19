@@ -286,7 +286,7 @@ function seekStage(node: DiagramNode) {
             <span class="detail-kicker">提交给模型</span>
             <strong>LLM</strong>
           </div>
-          <span class="result-caption">原稿仅列出执行结果事件，没有展示结果正文。</span>
+          <span class="result-caption">这里只展示工具返回结果的流程，省略搜索结果正文。</span>
         </div>
       </div>
     </template>

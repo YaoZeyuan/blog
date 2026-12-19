@@ -11,8 +11,13 @@
     "@slidev/theme-seriph": "latest",
     "@vitejs/plugin-vue": "5.2.3",
     "markdown-it": "14.1.0",
+    "slidev-addon-blog-navigation": "link:./addons/blog-navigation",
     "vite": "6.2.3",
-    "slidev-component-progress": "^1.1.0",
     "vue": "^3.5.13"
+  },
+  "slidev": {
+    "addons": [
+      "slidev-addon-blog-navigation"
+    ]
   }
 }

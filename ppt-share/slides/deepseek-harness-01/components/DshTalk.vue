@@ -19,7 +19,7 @@ const n=computed(()=>Math.max(0,Math.min(Number(props.step)||0,pageInfo.value.ma
 const playing=ref(false), overlay=ref(''), zoom=ref(1), sheet=ref(), pic=ref(0)
 const base=import.meta.env.BASE_URL
 function src(i){return globalThis.__dshFigures?.[i] || base+'figures/'+i+'.png'}
-const manuscript=computed(()=>Object.entries(lines).filter(([k])=>+k>=pageInfo.value.start && +k<=pageInfo.value.end).map(([k,t])=>[k,t.split(/(https?:\/\/[^\s]+)/g)]))
+const pictureTitle=computed(()=>pageInfo.value.labels?.[pageInfo.value.images?.indexOf(pic.value)] || pageInfo.value.title)
 const chapters=computed(()=>pages.map((p,i)=>({...p,i})).filter((p,i)=>i===0||p.sec!==pages[i-1].sec||i===1))
 const events=['ingest','results','compact'], tools=['tools','plugins','search'], loop=['loop','child','chat']
 const flow=['cycle','linear','projection','inject','replace','op','sources','rebuild','toolflow','expand']
@@ -72,7 +72,7 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
     <button class="begin" @click.stop="jump(2)">开始分享　→</button>
   </div>
   <template v-else>
-   <header class="d-mast"><button @click.stop="show('toc')">DeepSeek Harness 解析1️⃣</button><span>{{pageInfo.sec}}</span></header>
+   <header class="d-mast"><button @click.stop="show('toc')">DeepSeek Harness 解析1️⃣</button><span v-if="pageInfo.sec !== pageInfo.title">{{pageInfo.sec}}</span></header>
    <h1 class="d-title" :style="{fontSize:pageInfo.title.length>30?'36px':pageInfo.title.length>24?'42px':'47px'}">{{pageInfo.title}}</h1>
    <div class="d-stage" @input="pause" @click="pause">
     <LoopLab v-if="loop.includes(v)" :mode="v" :step="n" :lines="lines" @seek="seek"/>
@@ -93,8 +93,7 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
      </template>
      <button v-else @click="show('toc')">目录</button>
      <span style="flex:1"></span>
-     <button v-if="pageInfo.images?.length" @click="show(pageInfo.images[0])">原图</button>
-     <button @click="show('notes')">原稿</button>
+     <a v-if="pageInfo.credit" :href="lines[pageInfo.credit.line]" target="_blank" rel="noreferrer">{{pageInfo.credit.name}} ↗</a>
      <button @click="jump(page-1)" aria-label="上一页">←</button>
      <button @click="show('toc')" aria-label="目录">{{String(page).padStart(2,'0')}} / {{pages.length}}</button>
      <button @click="jump(page+1)" v-if="page<pages.length" aria-label="下一页">→</button>
@@ -103,23 +102,19 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
   </template>
   <aside class="d-overlay" v-if="overlay" ref="sheet" tabindex="-1" @click.stop @wheel.stop @pointerdown.stop>
     <div class="d-actions">
-      <strong>{{overlay==='img'?'原图':overlay==='notes'?'原稿':'目录'}}</strong>
+      <strong>{{overlay==='img' ? pictureTitle : '目录'}}</strong>
       <template v-if="overlay==='img'">
-       <button v-for="(it,i) in pageInfo.images" :key="it" :class="{gold:it===pic}" @click="show(it)">图 {{i+1}}</button>
-       <button @click="zoom=Math.max(1,zoom-.5)">−</button><button @click="zoom=1">{{zoom*100}}%</button>
-       <button @click="zoom=Math.min(zoom+.5,7)">＋</button>
+       <button aria-label="缩小" @click="zoom=Math.max(1,zoom-.5)">−</button><button aria-label="还原大小" @click="zoom=1">{{zoom*100}}%</button>
+       <button aria-label="放大" @click="zoom=Math.min(zoom+.5,7)">＋</button>
       </template>
       <button class="d-close" @click="overlay=''">关闭　×</button>
     </div>
     <section v-if="overlay==='img'" class="d-picture" :key="pic">
-      <img :src="src(pic)" :style="{width:(zoom*100)+'%',height:(zoom*100)+'%'}" @click="zoom=zoom>1?1:2.5"/>
+      <img :src="src(pic)" :alt="pictureTitle" :style="{width:(zoom*100)+'%',height:(zoom*100)+'%'}" @click="zoom=zoom>1?1:2.5"/>
     </section>
     <section v-if="overlay==='toc'" class="d-all">
       <nav><button v-for="s in chapters.slice(1)" @click="jump(s.i+1)" :key="s.i">{{s.sec}}</button></nav>
       <div class="d-list"><button v-for="(s,i) in pages" :key="i" @click="jump(i+1)" :class="{gold:i===page-1}"><span>{{String(i+1).padStart(2,'0')}}</span> {{s.title}}</button></div>
-    </section>
-    <section class="d-notes" v-if="overlay==='notes'">
-     <p v-for="[id,segments] in manuscript" :key="id"><template v-for="(seg,k) in segments" :key="k"><a v-if="k%2" :href="seg" target="_blank" rel="noreferrer">{{seg}}</a><template v-else>{{seg}}</template></template></p>
     </section>
   </aside>
 </article>

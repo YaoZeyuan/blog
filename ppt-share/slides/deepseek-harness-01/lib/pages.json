@@ -598,6 +598,7 @@
   {
     "start": 352,
     "title": "Codex",
+    "credit": { "name": "hqhq1025 · how-codex-works", "line": 354 },
     "view": "gallery",
     "max": 0,
     "sec": "插件体系",
@@ -609,6 +610,7 @@
   {
     "start": 355,
     "title": "Claude Code",
+    "credit": { "name": "VILA Lab · Dive into Claude Code", "line": 356 },
     "view": "gallery",
     "max": 0,
     "sec": "插件体系",
@@ -693,13 +695,9 @@
   {
     "start": 385,
     "title": "参考资料",
-    "view": "links",
+    "view": "references",
     "max": 0,
     "sec": "参考资料",
-    "images": [
-      32,
-      33
-    ],
     "links": [
       [
         "DeepSeek Harness 术语表",
@@ -707,11 +705,13 @@
       ],
       [
         "猫猫观察员的AI思考",
-        "https://jiaxuanstudio.com/zero-to-one/agent"
+        "https://jiaxuanstudio.com/zero-to-one/agent",
+        32
       ],
       [
         "锦恢的 AI Agent 小白教程",
-        "https://mp.weixin.qq.com/s/fiszF09DVLdahd6IxJNzcQ"
+        "https://mp.weixin.qq.com/s/fiszF09DVLdahd6IxJNzcQ",
+        33
       ]
     ],
     "end": 393

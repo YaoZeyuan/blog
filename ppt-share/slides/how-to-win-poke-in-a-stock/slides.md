@@ -7,8 +7,6 @@ title: 扑克牌新手如何在斗地主全国锦标赛中夺冠
 description: 我对投资理财的一点理解
 date: '2025-03-27'
 routerMode: hash
-addons:
-  - slidev-component-progress
 # apply unocss classes to the current slide
 titleTemplate: 扑克牌新手如何在斗地主全国锦标赛中夺冠
 class: text-center

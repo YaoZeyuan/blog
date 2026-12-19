@@ -23,9 +23,9 @@ importers:
       markdown-it:
         specifier: 14.1.0
         version: 14.1.0
-      slidev-component-progress:
-        specifier: ^1.1.0
-        version: 1.1.0(@slidev/client@51.4.0(@nuxt/kit@3.16.1)(@vue/compiler-sfc@3.5.13)(markdown-it-async@2.2.0)(postcss@8.5.3)(vite@6.2.3(@types/node@18.19.84)(jiti@2.4.2)(yaml@2.7.0)))(vue@3.5.13(typescript@5.8.2))
+      slidev-addon-blog-navigation:
+        specifier: link:./addons/blog-navigation
+        version: link:addons/blog-navigation
       vite:
         specifier: 6.2.3
         version: 6.2.3(@types/node@18.19.84)(jiti@2.4.2)(yaml@2.7.0)
@@ -2317,13 +2317,6 @@ packages:
   slash@5.1.0:
     resolution: {integrity: sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg==}
     engines: {node: '>=14.16'}
-
-  slidev-component-progress@1.1.0:
-    resolution: {integrity: sha512-E7PmSvZh5RzjrumzzLE2xx/ooxQl5dO40dgPw1V/b9m+Y6P61Sv2om07ffP3G9oVmYV7cKMe1nH0yD2NrCBL+A==}
-    engines: {node: '>=14.0.0', slidev: '>=0.48.0'}
-    peerDependencies:
-      '@slidev/client': ^0.48.0
-      vue: ^3.2.34
 
   source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
@@ -5530,11 +5523,6 @@ snapshots:
 
   slash@5.1.0:
     optional: true
-
-  slidev-component-progress@1.1.0(@slidev/client@51.4.0(@nuxt/kit@3.16.1)(@vue/compiler-sfc@3.5.13)(markdown-it-async@2.2.0)(postcss@8.5.3)(vite@6.2.3(@types/node@18.19.84)(jiti@2.4.2)(yaml@2.7.0)))(vue@3.5.13(typescript@5.8.2)):
-    dependencies:
-      '@slidev/client': 51.4.0(@nuxt/kit@3.16.1)(@vue/compiler-sfc@3.5.13)(markdown-it-async@2.2.0)(postcss@8.5.3)(vite@6.2.3(@types/node@18.19.84)(jiti@2.4.2)(yaml@2.7.0))
-      vue: 3.5.13(typescript@5.8.2)
 
   source-map-js@1.2.1: {}
 

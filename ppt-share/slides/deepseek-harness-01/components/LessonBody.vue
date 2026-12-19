@@ -37,7 +37,7 @@ function show(i){emit('show',i)}
   <div v-else-if="v==='depth'" class="stack depth">
     <p class="gold lead">{{L[62]}}</p>
     <p :key="n" class="copy">{{split[n]}}</p>
-    <button v-if="n<2" class="art" @click="show(3)"><img :src="src(3)" alt="原稿配图"/></button>
+    <button v-if="n<2" class="art" @click="show(3)"><img :src="src(3)" :alt="info.title"/></button>
     <p v-else class="muted">{{split[3]}}</p>
   </div>
   <div v-else-if="v==='gallery'" class="gallery" :class="{single:!info.labels}">
@@ -78,7 +78,7 @@ function show(i){emit('show',i)}
    <div class="stack"><p class="sky">{{L[157]}}</p><p class="lead">{{L[158]}}</p><p v-if="n<2" class="muted">{{L[159]}}</p>
      <p v-for="id in [160,161]" v-show="n>0" :key="id">{{L[id]}}</p>
    </div>
-   <div class="stack" v-if="n===2"><p>{{L[162]}}</p><button class="art" style="height:275px" @click="show(11)"><img :src="src(11)" alt="原稿配图"/></button></div>
+   <div class="stack" v-if="n===2"><p>{{L[162]}}</p><button class="art" style="height:275px" @click="show(11)"><img :src="src(11)" alt="上下文长度与模型表现"/></button></div>
    <p v-else class="big gold">1M</p>
   </div>
   <div v-else-if="v==='benchmark'" class="stack bench">
@@ -121,12 +121,17 @@ function show(i){emit('show',i)}
     <button class="rule" v-for="([q,id],i) in [[290,291],[293,294],[296,297]]" :key="q" @click="emit('seek',i)" :class="{sel:n===i}"><span style="width:520px">{{L[q]}}</span><span>{{L[id]}}</span></button>
     <pre class="code-tiny" :key="n">{{L[[292,295,298][n]]}}</pre>
   </div>
-  <div v-else-if="v==='links'" class="links" :class="{withArt:info.images}">
+  <div v-else-if="v==='references'" class="references">
+   <a v-for="[title,href,cover] in info.links" :key="href" :href="href" :class="{illustrated:cover}" target="_blank" rel="noreferrer">
+    <img v-if="cover" :src="src(cover)" alt=""/>
+    <span>{{title}}<i aria-hidden="true">↗</i></span>
+   </a>
+  </div>
+  <div v-else-if="v==='links'" class="links">
    <div class="stack">
     <strong v-if="info.hero" class="gold lead">{{L[324]}}　{{L[325]}}</strong>
     <a v-for="(a,i) in info.links" :key="a[1]" :href="a[1]" target="_blank" rel="noreferrer"><span>{{a[0]}}</span><i>↗</i></a>
    </div>
-   <div class="mini" v-if="info.images"><button v-for="id in info.images" class="art" @click="show(id)" :key="id"><img :src="src(id)" alt="原稿配图"/></button></div>
   </div>
   <div v-else-if="v==='modules'" class="stack modules">
     <button v-for="i in 3" class="rule" :class="{sel:n===i-1}" :key="i" @click="emit('seek',i-1)">
@@ -158,7 +163,7 @@ function show(i){emit('show',i)}
 .stack {display:flex;flex-direction:column;justify-content:center;gap:22px;height:100%}
 .lesson .stack>p,.lesson .feature-copy,.lesson pre,.lesson .reply {animation:reading .32s ease-out both}
 @keyframes reading{from{opacity:.1;transform:translateY(9px)}to{opacity:1;transform:none}}
-.pair,.feature,.gallery,.duo,.compare,.withArt {display:grid;grid-template-columns:1fr 1fr;gap:52px;height:100%;align-items:center}
+.pair,.feature,.gallery,.duo,.compare {display:grid;grid-template-columns:1fr 1fr;gap:52px;height:100%;align-items:center}
 .pair {grid-template-columns:360px 1fr;gap:60px}
 .lesson .rule {border-top:1px solid var(--line);display:flex;align-items:center;gap:34px;width:100%;text-align:left;min-height:78px;padding:12px 0;color:var(--muted);font-size:30px;line-height:1.4}
 .lesson .rule b {font:25px Consolas,monospace;color:var(--sky)}
@@ -209,7 +214,13 @@ function show(i){emit('show',i)}
 .lesson .links i {font-style:normal;color:var(--sky)}
 .lesson .links a:hover {color:var(--gold)}
 .lesson .links-small {display:flex;gap:30px;font-size:22px}
-.lesson .mini .art {height:219px;margin-bottom:12px}
+.lesson .references {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
+.lesson .references a {grid-column:1/-1;font-size:27px;color:var(--ink);border-bottom:1px solid var(--line);padding:2px 0 15px}
+.lesson .references a.illustrated {grid-column:auto;border:0;padding:0}
+.lesson .references img {width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background-color:#f5f7fb;border-radius:6px;margin-bottom:14px}
+.lesson .references span {display:flex;align-items:center;gap:12px}
+.lesson .references i {font-style:normal;color:var(--sky)}
+.lesson .references a:hover,.lesson .references a:focus-visible {color:var(--gold)}
 .lesson .modules button {display:grid;grid-template-columns:repeat(3,1fr);min-height:111px;font-size:33px}
 .lesson .compare {align-items:start;gap:32px}
 .lesson .compare>div {cursor:pointer}

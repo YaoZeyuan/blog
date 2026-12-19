@@ -46,8 +46,7 @@
 .dsh .d-actions .d-close {margin-left:auto}
 .dsh .d-picture {height:634px;overflow:auto;width:1250px;margin:0 auto;overscroll-behavior:contain}
 .dsh .d-picture img {object-fit:contain;max-width:none;max-height:none;cursor:zoom-in;display:block}
-.dsh .d-notes,.dsh .d-all {padding:8px 52px 50px;height:632px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#52677b transparent}
-.dsh .d-notes p {font-size:24px;line-height:1.74;margin:0 0 18px;overflow-wrap:anywhere;white-space:pre-wrap}
+.dsh .d-all {padding:8px 52px 50px;height:632px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#52677b transparent}
 .dsh .d-all nav {display:flex;gap:26px;color:var(--sky);font-size:20px;margin-bottom:26px}
 .dsh .d-list {display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
 .dsh .d-list button {text-align:left;border-top:1px solid var(--line);padding:10px 0;font-size:20px;display:flex;gap:20px}

@@ -8,6 +8,7 @@ favicon: 'data:,'
 routerMode: hash
 transition: none
 download: false
+presenter: dev
 drawings:
   persist: false
 fonts:
