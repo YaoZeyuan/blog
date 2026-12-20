@@ -1,6 +1,6 @@
 ```yaml
 layout: talk
-title: DeepSeek Harness　注册在ctx.tools下
+title: DeepSeek Harness 工具列表：注册在ctx.tools下
 section: 工具服务
 view: tools
 clicks: 3

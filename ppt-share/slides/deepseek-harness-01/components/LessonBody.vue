@@ -190,6 +190,7 @@ const current = computed(() => props.info.steps?.[n.value])
     <div v-else-if="view === 'links'" class="links">
       <div class="stack">
         <strong v-if="info.hero" class="gold lead"><SlideText :text="info.hero" /></strong>
+        <p v-for="(text, i) in info.paragraphs" :key="i" class="copy"><SlideText :text="text" /></p>
         <a v-for="link in info.links" :key="link.label" :href="link.url" target="_blank" rel="noreferrer">
           <span><SlideText :text="link.label" label-only /></span><i>↗</i>
         </a>
@@ -284,10 +285,10 @@ const current = computed(() => props.info.steps?.[n.value])
 .lesson .line {font-size:34px;line-height:1.48;min-height:104px}
 .lesson .links {height:100%}
 .lesson .links .stack {gap:0}
-.lesson .links strong {margin-bottom:12px}
-.lesson .links a {display:flex;justify-content:space-between;text-align:left;gap:22px;align-items:center;color:var(--ink);padding:13px 0;font-size:25px;line-height:1.4;border-bottom:1px solid var(--line)}
+.lesson .links .stack > :is(strong, p) {margin-bottom:12px}
+.lesson .links .stack > a {display:flex;justify-content:space-between;text-align:left;gap:22px;align-items:center;color:var(--ink);padding:13px 0;font-size:25px;line-height:1.4;border-bottom:1px solid var(--line)}
 .lesson .links i {font-style:normal;color:var(--sky)}
-.lesson .links a:hover {color:var(--gold)}
+.lesson .links .stack > a:hover {color:var(--gold)}
 .lesson .links-small {display:flex;gap:30px;font-size:22px}
 .lesson .references {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
 .lesson .references a {grid-column:1/-1;font-size:27px;color:var(--ink);border-bottom:1px solid var(--line);padding:2px 0 15px}

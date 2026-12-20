@@ -1,6 +1,6 @@
 ```yaml
 layout: talk
-title: 调用SubAgent在主进程视角下也是工具
+title: 进阶：调用SubAgent在主进程视角下也是工具
 section: 工具服务
 view: child
 clicks: 4

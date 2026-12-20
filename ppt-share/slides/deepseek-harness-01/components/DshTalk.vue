@@ -101,7 +101,6 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
       <button class="chev" @click="seek(n+1)" :disabled="n===pageInfo.clicks" aria-label="下一步">›</button>
       <span>{{n+1}} / {{pageInfo.clicks+1}}</span>
      </template>
-     <button v-else @click="show('toc')">目录</button>
      <span style="flex:1"></span>
      <a v-if="pageInfo.credit" :href="pageInfo.credit.url" target="_blank" rel="noreferrer"><SlideText :text="pageInfo.credit.name" label-only /> ↗</a>
      <button @click="jump(page-1)" aria-label="上一页">←</button>
