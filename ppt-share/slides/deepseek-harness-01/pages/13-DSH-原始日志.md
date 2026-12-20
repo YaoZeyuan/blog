@@ -1,6 +1,6 @@
 ```yaml
 layout: talk
-title: "#19　assistant/message"
+title: "DSH-原始日志"
 section: L1 Agent Loop
 view: raw
 clicks: 3
