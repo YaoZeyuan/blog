@@ -8,7 +8,7 @@ date: 2026-12-20 21:00:00
 mermaid: true
 ---
 
-![第 01 页 · 从敲下回车到Agent响应，中间发生了什么](./deepseek-harness流程解析/screenshots/slide-01.png)
+![第 01 页 · 从敲下回车到Agent响应，中间发生了什么](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmw43baj31hc0u0ws3.jpg)
 
 大家好，今天和大家分享一个Agent开发中的经典问题：「打开DeepSeek Harness，当我们从发送消息到收到回复，这中间发生了什么」
 
@@ -18,7 +18,7 @@ mermaid: true
 
 ## 五层视角
 
-![第 02 页 · 五层视角](./deepseek-harness流程解析/screenshots/slide-02.png)
+![第 02 页 · 五层视角](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmw9x27j31hc0u048n.jpg)
 
 对这个问题我们有五层观察视角
 
@@ -32,13 +32,13 @@ L3 是实现细节，L2中的每一个环节，都可以细化为L3中的具体�
 
 L4 则是底层原理，是支配L0~L3的根本规律
 
-![第 03 页 · L3 实现细节示例：RAG](./deepseek-harness流程解析/screenshots/slide-03.png)
+![第 03 页 · L3 实现细节示例：RAG](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmwfhvgj31hc0u0gua.jpg)
 
 举个例子，RAG 属于 L2 工具调用的一部分。它大致可以分为离线建库和在线检索两部分。对于最简单的关键字匹配+在线检索，这对应的是哪家互联网公司的业务？答案是百度。
 
 而离线建库中文档切分，如何判断切分文档时要从哪里分隔，但这一部分也不断有论文出现。 例如孟加拉国研究人员发表在 NeurIPS 2026 的[论文](https://arxiv.org/abs/2612.17483)：[通过统计检验确定切分位置](https://mp.weixin.qq.com/s/NH3Mf1XbmJyqAP6NtWXMLQ)。具体内容可以忽略，大家了解这部分可做的事情非常多就好
 
-![第 04 页 · L4 底层原理](./deepseek-harness流程解析/screenshots/slide-04.png)
+![第 04 页 · L4 底层原理](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmwnazaj31hc0u04c3.jpg)
 
 而更深层的 L4 底层原理，可以做的事更多
 
@@ -50,13 +50,13 @@ L4 则是底层原理，是支配L0~L3的根本规律
 
 ## L0 表面现象
 
-![第 05 页 · L0：从表面现象开始](./deepseek-harness流程解析/screenshots/slide-05.png)
+![第 05 页 · L0：从表面现象开始](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmwwpdtj31hc0u0dkn.jpg)
 
 好，那我们先从第一层视角开始吧。
 
 在最直观的感受里，一次输入就是`用户提问----LLM处理----返回响应` 的过程
 
-![第 06 页 · 发出消息-模型处理-收到回复](./deepseek-harness流程解析/screenshots/slide-06.png)
+![第 06 页 · 发出消息-模型处理-收到回复](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmx930jj31hc0u07kn.jpg)
 
 示例
 
@@ -66,7 +66,7 @@ DeepSeek Harness: 已完成，用时 6分56秒
 
 回复：有，而且已经形成一个不小的“二手文献群”了。我一边让一个子代理去扫公开文章，一边直接读了本地代码检出（0.2.3-alpha.3，commit 841f76d，2026-11-28），两边对照着给你一份结论。
 
-![第 07 页 · 但这会带来一个问题](./deepseek-harness流程解析/screenshots/slide-07.png)
+![第 07 页 · 但这会带来一个问题](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmxfr9bj31hc0u0k7y.jpg)
 
 但这会带来一个问题
 
@@ -78,7 +78,7 @@ DeepSeek Harness: 已完成，用时 6分56秒
 
 ## L1 Agent Loop
 
-![第 08 页 · LLM返回时有两种选择](./deepseek-harness流程解析/screenshots/slide-08.png)
+![第 08 页 · LLM返回时有两种选择](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmxlnifj31hc0u0qb5.jpg)
 
 L1：Agent Loop
 
@@ -89,15 +89,15 @@ L1：Agent Loop
 - 返回文本：和往常一样，表示结束
 - 返回tool call：调用工具
 
-![第 09 页 · 这就形成了经典的Agent Loop](./deepseek-harness流程解析/screenshots/slide-09.png)
+![第 09 页 · 这就形成了经典的Agent Loop](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmxsltsj31hc0u0wlo.jpg)
 
 这就形成了经典的Agent Loop
 
-![第 10 页 · 当然stop reason还有其他场景](./deepseek-harness流程解析/screenshots/slide-10.png)
+![第 10 页 · 当然stop reason还有其他场景](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmxzm5wj31hc0u0qh0.jpg)
 
 当然stop reason还有其他场景，OpenAI当前规范、OpenAI兼容规范、Claude规范三种均不相同，但含义类似。在这里作为guide不做细究
 
-![第 11 页 · 实际流程变为](./deepseek-harness流程解析/screenshots/slide-11.png)
+![第 11 页 · 实际流程变为](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmyabo7j31hc0u0tiz.jpg)
 
 这样请求流程就变为
 
@@ -111,13 +111,13 @@ L1：Agent Loop
 
 重复循环，直到stop_reason为end，返回文本，流程结束
 
-![第 12 页 · 模型第一次返回的内容就是3个工具调用](./deepseek-harness流程解析/screenshots/slide-12.png)
+![第 12 页 · 模型第一次返回的内容就是3个工具调用](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmyiafzj31hc0u0qlh.jpg)
 
 例如在我们向DeepSeek Harness提问时，模型第一次返回的内容就是3个工具调用：查阅dsh-doc、进行网页搜索、调用powershell工具获取文件内容
 
-![第 13 页 · DSH-原始日志](./deepseek-harness流程解析/screenshots/slide-13.png)
+![第 13 页 · DSH-原始日志](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmyp1igj31hc0u0wue.jpg)
 
-![第 14 页 · 所以，Agent开发就这么简单吗](./deepseek-harness流程解析/screenshots/slide-14.png)
+![第 14 页 · 所以，Agent开发就这么简单吗](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmyugyqj31hc0u0n4l.jpg)
 
 Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harness实际上都在用这个流程进行
 
@@ -131,11 +131,11 @@ Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harne
 
 ## L2 工程机制
 
-![第 15 页 · L2 工程机制：Agent Loop 实现中会遇到的问题](./deepseek-harness流程解析/screenshots/slide-15.png)
+![第 15 页 · L2 工程机制：Agent Loop 实现中会遇到的问题](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmz2ohyj31hc0u0wq6.jpg)
 
 对于 Agent Loop ，我们在实现起来会遇到各种各样的问题：
 
-![第 16 页 · L2 工程机制：Agent Loop 实现中会遇到的问题](./deepseek-harness流程解析/screenshots/slide-16.png)
+![第 16 页 · L2 工程机制：Agent Loop 实现中会遇到的问题](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmzb9ntj31hc0u0n7d.jpg)
 
 | 遇到的问题                                         | 对应技术概念                                                          |
 | :------------------------------------------------- | :-------------------------------------------------------------------- |
@@ -151,7 +151,7 @@ Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harne
 |                                                    |                                                                       |
 | 如何管控以上所有操作                               | Cordis 插件体系                                                       |
 
-![第 17 页 · 由此，就引出了DeepSeek Harness中的关键概念](./deepseek-harness流程解析/screenshots/slide-17.png)
+![第 17 页 · 由此，就引出了DeepSeek Harness中的关键概念](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmzihplj31hc0u0n45.jpg)
 
 为了解决这些问题，就引出了DeepSeek Harness中的基本概念
 
@@ -163,7 +163,7 @@ Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harne
 
 ### 日志系统
 
-![第 18 页 · 前置限制：模型的无状态与有限记忆](./deepseek-harness流程解析/screenshots/slide-18.png)
+![第 18 页 · 前置限制：模型的无状态与有限记忆](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmzpcevj31hc0u07ie.jpg)
 
 首先明确一下我们面临的问题: 大模型本身的限制。
 
@@ -174,7 +174,7 @@ Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harne
 - 模型的记忆空间，最多能存储1M内容
 - 而且这1M空间也不能完整利用。模型存在明显的[上下文腐化](https://levix.substack.com/i/174495585/当前实际可实现的技术边界)现象：随长度增加，模型能力会有明显下降。经验上以40%为阈值
 
-![第 19 页 · 前置限制: 模型本身能力](./deepseek-harness流程解析/screenshots/slide-19.png)
+![第 19 页 · 前置限制: 模型本身能力](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmzzzhkj31hc0u0gxr.jpg)
 
 而模型本身能力，也存在限制。
 
@@ -182,11 +182,11 @@ Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harne
 
 整体来说，模型能力随迭代、参数量提升越来越强
 
-![第 20 页 · Harness的核心目标](./deepseek-harness流程解析/screenshots/slide-20.png)
+![第 20 页 · Harness的核心目标](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn06womj31hc0u079u.jpg)
 
 所以，对Harness来说，最重要的事是：在模型有限的上下文空间里，向其展示足够决策的信息，以让模型生成行动
 
-![第 21 页 · 日志系统目标（互相矛盾）](./deepseek-harness流程解析/screenshots/slide-21.png)
+![第 21 页 · 日志系统目标（互相矛盾）](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn0bz0vj31hc0u0qe8.jpg)
 
 这就形成了互相矛盾的日志系统目标
 
@@ -195,7 +195,7 @@ Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harne
 
 也就是说，我们希望有这么一套方案：即能改变 Agent 下一次看到什么，又能保留 Agent 上一次看到了什么
 
-![第 22 页 · DSH的实现](./deepseek-harness流程解析/screenshots/slide-22.png)
+![第 22 页 · DSH的实现](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn0kt8ij31hc0u0tjb.jpg)
 
 DSH的答案是将日志分为了事件日志和Surface两部分
 
@@ -208,17 +208,17 @@ DSH的答案是将日志分为了事件日志和Surface两部分
 - Surface 是从历史档案中选取内容、确定阅读顺序的目录
 - Messages 则是根据Surface，从Event Log中取出原文，整理后得到的，实际交付给LLM的正文
 
-![第 23 页 · Event Log、Surface、Messages](./deepseek-harness流程解析/screenshots/slide-23.png)
+![第 23 页 · Event Log、Surface、Messages](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn0qiw8j31hc0u0gx6.jpg)
 
 实际流程如上
 
 #### 第一轮对话
 
-![第 24 页 · 第一轮对话: 原始日志](./deepseek-harness流程解析/screenshots/slide-24.png)
+![第 24 页 · 第一轮对话: 原始日志](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn0x1eej31hc0u0wzw.jpg)
 
 以DeepSeek Harness中的第一轮对话为例
 
-![第 25 页 · 固定注入、用户提问、系统自动注入](./deepseek-harness流程解析/screenshots/slide-25.png)
+![第 25 页 · 固定注入、用户提问、系统自动注入](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn16k22j31hc0u0dr4.jpg)
 
 首先，固定注入
 
@@ -238,7 +238,7 @@ You are an AI agent powered by DeepSeek Harness. You are a coding agent powered 
 
 接着是系统自动注入的运行环境信息、skill列表、时间信息
 
-![第 26 页 · 第一轮返回一段思考文本和3个工具调用](./deepseek-harness流程解析/screenshots/slide-26.png)
+![第 26 页 · 第一轮返回一段思考文本和3个工具调用](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1ce5ij31hc0u0nb7.jpg)
 
 然后启动LLM，第一轮返回一段思考文本和3个工具调用，分别是
 
@@ -254,11 +254,11 @@ You are an AI agent powered by DeepSeek Harness. You are a coding agent powered 
 { command:"Get-ChildItem -Force D:\win_www\find-job\deepseek-harness | Select-Object Mode,Name; echo "---"; Get-ChildItem D:\win_www\find-job\deepseek-harness\packages -ErrorAction SilentlyContinue | Select-Object Name", description:"List local DSH repo top level" }
 ```
 
-![第 27 页 · 接下来是21个步骤，35次工具调用……](./deepseek-harness流程解析/screenshots/slide-27.png)
+![第 27 页 · 接下来是21个步骤，35次工具调用……](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1km9uj31hc0u0dpp.jpg)
 
 接下来是21个步骤，35次工具调用。这里略过不提
 
-![第 28 页 · 第一轮对话: Surface生成](./deepseek-harness流程解析/screenshots/slide-28.png)
+![第 28 页 · 第一轮对话: Surface生成](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1rh7wj31hc0u0ao4.jpg)
 
 最后是 Surface生成
 
@@ -278,7 +278,7 @@ You are an AI agent powered by DeepSeek Harness. You are a coding agent powered 
 
 产出的surface状态为：[7, 8, 9, 10, 11]
 
-![第 29 页 · 决定调用skill、web_search、pwsh三个工具后](./deepseek-harness流程解析/screenshots/slide-29.png)
+![第 29 页 · 决定调用skill、web_search、pwsh三个工具后](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1xd41j31hc0u0tof.jpg)
 
 决定调用skill、web_search、pwsh三个工具后
 
@@ -341,7 +341,7 @@ flowchart LR
     style L fill:#eeeeee,color:#666
 ```
 
-![第 30 页 · 如果不发生压缩/事实重建的话](./deepseek-harness流程解析/screenshots/slide-30.png)
+![第 30 页 · 如果不发生压缩/事实重建的话](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn25rrqj31hc0u07ek.jpg)
 
 如果不发生压缩/事实重建的话，那么当前surface只要通过filter过滤就能完成
 
@@ -359,7 +359,7 @@ const surface = events.filter(event => {
 
 #### 会话压缩与 Surface 重建
 
-![第 31 页 · 压缩前的 Surface 和压缩后的 Surface](./deepseek-harness流程解析/screenshots/slide-31.png)
+![第 31 页 · 压缩前的 Surface 和压缩后的 Surface](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn2pjzqj31hc0u0gvl.jpg)
 
 但考虑到压缩后，就会出现这样的神奇场景
 
@@ -399,7 +399,7 @@ flowchart TB
 
 ```
 
-![第 32 页 · 关键概念: surfaceOp/sourceEventSeqs](./deepseek-harness流程解析/screenshots/slide-32.png)
+![第 32 页 · 关键概念: surfaceOp/sourceEventSeqs](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn2wd1cj31hc0u0dra.jpg)
 
 为了解决问题，DSH设计了surfaceOp概念
 
@@ -425,11 +425,11 @@ if (plan?.kind === 'append') {
 }
 ```
 
-![第 33 页 · 实际执行: push 和 splice](./deepseek-harness流程解析/screenshots/slide-33.png)
+![第 33 页 · 实际执行: push 和 splice](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn32h76j31hc0u0n7y.jpg)
 
 其实小程序转换框架[Taro](https://docs.taro.zone/docs/platform-plugin/reconciler)，也是基于这个原理，借助 React Reconciler 做中转，通过监听用户代码中的虚拟dom变更事件，将操作翻译成小程序中的push和splice，从而在各小程序平台上运行
 
-![第 34 页 · sourceEventSeqs](./deepseek-harness流程解析/screenshots/slide-34.png)
+![第 34 页 · sourceEventSeqs](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3bfnwj31hc0u0qc2.jpg)
 
 sourceEventSeqs相对比较简单，用来记录当前事件的数据来源
 
@@ -447,7 +447,7 @@ sourceEventSeqs相对比较简单，用来记录当前事件的数据来源
 
 表示这条摘要来自(用于遮蔽)序号为2、3、4、5的日志
 
-![第 35 页 · 一次DSH中，实际的对话压缩过程](./deepseek-harness流程解析/screenshots/slide-35.png)
+![第 35 页 · 一次DSH中，实际的对话压缩过程](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3id7vj31hc0u04bz.jpg)
 
 再用来看一个会话压缩过程
 
@@ -494,7 +494,7 @@ flowchart TD
     style H fill:#cce5ff,color:#333
 ```
 
-![第 36 页 · DSH重启后，可以根据原始日志，重建出surface](./deepseek-harness流程解析/screenshots/slide-36.png)
+![第 36 页 · DSH重启后，可以根据原始日志，重建出surface](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn3o7r1j31hc0u0tm3.jpg)
 
 而DSH重启后，可以根据原始日志，重建出surface。只要事件日志相同，就可以建出相同的 Surface 顺序
 
@@ -542,7 +542,7 @@ flowchart TD
     H --> I["组装下一次模型请求"]
 ```
 
-![第 37 页 · 对话压缩的实际执行过程](./deepseek-harness流程解析/screenshots/slide-37.png)
+![第 37 页 · 对话压缩的实际执行过程](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3ydxqj31hc0u0dud.jpg)
 
 实际的代码压缩部分就[这一段](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-basic/src/summarizer.ts#L35)
 
@@ -601,7 +601,7 @@ const summary = await llm.generate({
 - 如果对话中已经包含 <compacted-summary> 块，那是一个「先前检查点」。不要逐字向前复制它：保留仍然成立的事实，丢弃已过时的内容，并把更新的信息合并进同一结构下的单一汇总摘要。
 ```
 
-![第 38 页 · 日志系统总结](./deepseek-harness流程解析/screenshots/slide-38.png)
+![第 38 页 · 日志系统总结](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn455wsj31hc0u0n8d.jpg)
 
 总结一下，DeepSeek Harness的日志主要有三部分
 
@@ -609,7 +609,7 @@ const summary = await llm.generate({
 - 概念：Surface，决定特定时点向模型展示的消息历史
 - 应用：请求重建，根据原始日志与Surface记录，让我们能够站在过去的时间点，复现当时的模型输入
 
-![第 39 页 · 日志系统参考文档](./deepseek-harness流程解析/screenshots/slide-39.png)
+![第 39 页 · 日志系统参考文档](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn4ca7sj31hc0u0woc.jpg)
 
 最后贴下DeepSeek Harness日志相关的参考文档
 
@@ -621,7 +621,7 @@ const summary = await llm.generate({
 
 ### 工具服务
 
-![第 40 页 · 工具: 连接现实世界](./deepseek-harness流程解析/screenshots/slide-40.png)
+![第 40 页 · 工具: 连接现实世界](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn4m1jjj31hc0u0qc2.jpg)
 
 #### 工具: 连接现实世界
 
@@ -633,7 +633,7 @@ const summary = await llm.generate({
 - 大模型怎样调用工具
 - 都有哪些工具
 
-![第 41 页 · 第一个问题：什么是工具](./deepseek-harness流程解析/screenshots/slide-41.png)
+![第 41 页 · 第一个问题：什么是工具](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn4tco4j31hc0u0tkc.jpg)
 
 首先第一个问题：什么是工具
 
@@ -643,19 +643,19 @@ const summary = await llm.generate({
 - 执行skill / MCP 也是工具
 - 用代码执行工作显然也是工具
 
-![第 42 页 · 进阶：调用SubAgent在主进程视角下也是工具](./deepseek-harness流程解析/screenshots/slide-42.png)
+![第 42 页 · 进阶：调用SubAgent在主进程视角下也是工具](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn53xw3j31hc0u0151.jpg)
 
 进一步的，SubAgent调用在主进程视角下也是[工具](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/tool-subagent/src/index.ts#L223)
 
 只不过SubAgent在调用方视角下是tool call，但在自身视角下是一个独立Agent Session会话，也会单独记录日志。只是要将执行结果作为tool_result 返回给调用方而已
 
-![第 43 页 · 所以，一切皆tool call](./deepseek-harness流程解析/screenshots/slide-43.png)
+![第 43 页 · 所以，一切皆tool call](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn5b6m0j31hc0u0n5e.jpg)
 
 所以，一切皆tool call，不同tool call之间只有响应时长和负责功能的区别，在模型视角下，并没有其他区分
 
 甚至扩展一下：人类决策也可以视为一种tool call
 
-![第 44 页 · 第二个问题：大模型怎样调用工具](./deepseek-harness流程解析/screenshots/slide-44.png)
+![第 44 页 · 第二个问题：大模型怎样调用工具](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn5hqz2j31hc0u013j.jpg)
 
 那么第二个问题：大模型怎样调用工具
 
@@ -665,7 +665,7 @@ const summary = await llm.generate({
 2. 根据模型返回的tool_use 字段，确认待调用工具并执行
 3. 将工具执行结果作为tool_result注入上下文，提交给LLM
 
-![第 45 页 · 第三个问题：都有哪些工具可调用](./deepseek-harness流程解析/screenshots/slide-45.png)
+![第 45 页 · 第三个问题：都有哪些工具可调用](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn5npvsj31hc0u0ti6.jpg)
 
 第三个问题：都有哪些工具可调用
 
@@ -674,13 +674,13 @@ const summary = await llm.generate({
 - [codex](https://developers.openai.com/zh-Hans/api/docs/guides/tools#available-tools)
 - [claude code](https://platform.claude.com/docs/zh-CN/agents-and-tools/tool-use/define-tools)
 
-![第 46 页 · DeepSeek Harness 工具列表：注册在ctx.tools下](./deepseek-harness流程解析/screenshots/slide-46.png)
+![第 46 页 · DeepSeek Harness 工具列表：注册在ctx.tools下](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn5vg1hj31hc0u0n8s.jpg)
 
 而 DeepSeek Harness 的工具都注册在[ctx.tools](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/tool-catalog.zh.md)下
 
 这里也是仅列举部分
 
-![第 47 页 · 扩展问题：工具太多怎么办](./deepseek-harness流程解析/screenshots/slide-47.png)
+![第 47 页 · 扩展问题：工具太多怎么办](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn67qp3j31hc0u0aji.jpg)
 
 进一步就有了扩展问题：工具太多怎么办
 
@@ -693,17 +693,17 @@ const summary = await llm.generate({
 - [DeepSeek harness的实现](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.zh.md#%E6%8C%89%E9%9C%80%E5%8A%A0%E8%BD%BD%E5%B7%A5%E5%85%B7)
 - [deepseek 的模型api支持](https://api-docs.deepseek.com/zh-cn/guides/tool_calls/?utm_source=chatgpt.com#deferred-tool-loading)
 
-![第 48 页 · 工具搜索工具的原理](./deepseek-harness流程解析/screenshots/slide-48.png)
+![第 48 页 · 工具搜索工具的原理](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn6fkd6j31hc0u0qgl.jpg)
 
 实现原理是对工具描述进行检索，找到匹配工具。常用算法比如正则匹配，或者bm25，可以根据业务场景选择。
 
 ### 插件体系
 
-![第 49 页 · 插件体系](./deepseek-harness流程解析/screenshots/slide-49.png)
+![第 49 页 · 插件体系](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn6sf58j31hc0u0grs.jpg)
 
 最后一个问题，我们能看到项目经历了各种阶段，而每一个阶段，都要塞进 Agent Loop 吗？
 
-![第 50 页 · Agent Loop: 从完美模型到屎山代码](./deepseek-harness流程解析/screenshots/slide-50.png)
+![第 50 页 · Agent Loop: 从完美模型到屎山代码](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn70iyfj31hc0u0k3f.jpg)
 
 回看一下我们最初的Agent Loop的样子：只有四步，而现在长这样
 
@@ -725,23 +725,23 @@ flowchart TB
     end
 ```
 
-![第 51 页 · Codex: Agent Loop模型](./deepseek-harness流程解析/screenshots/slide-51.png)
+![第 51 页 · Codex: Agent Loop模型](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn76b1jj31hc0u0q9y.jpg)
 
 可以看到，新版流程明显复杂多了，而这也符合我们对Agent 开发的原始印象
 
 例如Codex的架构长这样
 
-![第 52 页 · Claude Code: Agent Loop模型](./deepseek-harness流程解析/screenshots/slide-52.png)
+![第 52 页 · Claude Code: Agent Loop模型](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn7f47dj31hc0u0wu5.jpg)
 
 Claude Code的架构长这样
 
-![第 53 页 · 事实也的确如此，毕竟一个Agent系统至少包含以下模块](./deepseek-harness流程解析/screenshots/slide-53.png)
+![第 53 页 · 事实也的确如此，毕竟一个Agent系统至少包含以下模块](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn7mrb1j31hc0u0n5w.jpg)
 
 事实也的确如此，毕竟一个Agent系统至少包含以下模块
 
 系统提示词注入 - 技能加载 - 上下文压缩 - 工具注册 - 权限审批 - 沙箱隔离 - 日志持久化 - Token 统计 - 子 Agent 管理
 
-![第 54 页 · 所以我们的实现代码](./deepseek-harness流程解析/screenshots/slide-54.png)
+![第 54 页 · 所以我们的实现代码](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn80m8hj31hc0u0dt1.jpg)
 
 所以我们的实现代码
 
@@ -786,17 +786,17 @@ while (true) {
 }
 ```
 
-![第 55 页 · 那么问题来了](./deepseek-harness流程解析/screenshots/slide-55.png)
+![第 55 页 · 那么问题来了](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn89g3vj31hc0u0gv6.jpg)
 
 那么问题来了。如果我们也需要实现如此多的工程能力，该如何组织这些代码？如何保证增加一个新功能时，不需要频繁修改已有的核心流程？
 
 DeepSeek Harness 给出的答案是 Cordis —— 一切皆插件
 
-![第 56 页 · Cordis 基本信息](./deepseek-harness流程解析/screenshots/slide-56.png)
+![第 56 页 · Cordis 基本信息](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn8or42j31hc0u0ah9.jpg)
 
 Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目。本意是用于维护QQ机器人繁多的插件，26年被引入DeepSeek Harness框架中，成为模型基座
 
-![第 57 页 · 在这个基座下，DeepSeek所有功能都可以通过插件实现](./deepseek-harness流程解析/screenshots/slide-57.png)
+![第 57 页 · 在这个基座下，DeepSeek所有功能都可以通过插件实现](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn8zqz9j31hc0u0k6z.jpg)
 
 在这个基座下，DeepSeek所有功能都可以通过插件实现
 
@@ -813,7 +813,7 @@ Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目�
 | 可以调用 DeepSeek 模型   | llm-deepseek              |
 | 驱动上述所有交互流程     | agent-loop                |
 
-![第 58 页 · Cordis 插件体系](./deepseek-harness流程解析/screenshots/slide-58.png)
+![第 58 页 · Cordis 插件体系](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn9eozjj31hc0u0dqp.jpg)
 
 业务方只需要编写功能，在目标槽位上注册回调，就能直接进行功能开发，一般不需要考虑和其他组件的耦合
 
@@ -821,13 +821,13 @@ Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目�
 
 ## L3 / L4 下次再聊
 
-![第 59 页 · L3/L4: 下次再聊](./deepseek-harness流程解析/screenshots/slide-59.png)
+![第 59 页 · L3/L4: 下次再聊](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn9nlhij31hc0u07ek.jpg)
 
 ok，写到这里内容已经足够多了， 所以剩下来的L3 / L4 暂先略过，我们下次再聊
 
 ## 参考资料
 
-![第 60 页 · 参考资料: 博客推荐](./deepseek-harness流程解析/screenshots/slide-60.png)
+![第 60 页 · 参考资料: 博客推荐](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn9vk8zj31hc0u0wyx.jpg)
 
 最后列一下 参考资料
 
@@ -835,7 +835,7 @@ ok，写到这里内容已经足够多了， 所以剩下来的L3 / L4 暂先略
 - [猫猫观察员的AI思考](https://jiaxuanstudio.com/zero-to-one/agent)
 - [锦恢的 AI Agent 小白教程](https://mp.weixin.qq.com/s/fiszF09DVLdahd6IxJNzcQ)
 
-![第 61 页 · 参考资料: Agent知识框架](./deepseek-harness流程解析/screenshots/slide-61.png)
+![第 61 页 · 参考资料: Agent知识框架](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fna2hodj31hc0u0gz0.jpg)
 
 - [你不知道的 Agent：原理、架构与工程实践](https://tw93.fun/2026-03-21/agent.html)
 - [Building Reliable AI Agents with Gemini Neon 4](https://docs.google.com/document/d/1hf0lKt1NqZoJ8pdXcOgArjJULEgaFw5a/edit)
@@ -843,7 +843,7 @@ ok，写到这里内容已经足够多了， 所以剩下来的L3 / L4 暂先略
 - [Agent测评文章汇总](https://jiaxuanstudio.com/zero-to-one/agent/16-1)
 - [阿里巴巴-Open Code Review：百万真实任务验证的确定性工程与 Agent 协同](https://aihaoji.com/dashboard/notebook-subscriptions/share_de39a2b9-a41b-caf7-c3cc-d86637fac429/note/d06a7417-0c32-eaef-4c35-bac9ca21f288?share_return_url=%2Fshare%2Fnotebook%2Fshare_de39a2b9-a41b-caf7-c3cc-d86637fac429%3Flogin_from%3Dshare)
 
-![第 62 页 · 参考资料: AI Infra](./deepseek-harness流程解析/screenshots/slide-62.png)
+![第 62 页 · 参考资料: AI Infra](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fnad4z6j31hc0u00z7.jpg)
 
 - [经典论文：DPO 直接偏好优化，Your Language Model is Secretly a Reward Model](https://arxiv.org/pdf/2305.18290v2)
 - [RAG工程详解](https://inferloop.dev/llm-infra/rag-infra/)
