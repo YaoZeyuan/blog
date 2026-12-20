@@ -5,7 +5,6 @@ date: 2026-12-20 21:00:00
 # 先屏蔽，待写完后再放出来
 # hidden: true
 # published: false
-mermaid: true
 ---
 
 ![第 01 页 · 从敲下回车到Agent响应，中间发生了什么](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmw43baj31hc0u0ws3.jpg)
@@ -302,49 +301,7 @@ You are an AI agent powered by DeepSeek Harness. You are a coding agent powered 
 surface变为 [7, 8, 9, 10, 11, 19, 21, 26, 30]
 
 
-```mermaid
-flowchart LR
-    subgraph LOG["Event Log（节选）"]
-        direction TB
-        A["7 系统提示词"]
-        B["8 用户问题"]
-        C["9～11 环境上下文"]
-        D["12 请求配置"]
-        E["19 模型回复"]
-        F["20 工具调用"]
-        G["21 工具结果"]
-        H["22 工具调用"]
-        I["26 工具结果"]
-        J["27 工具调用"]
-        K["30 工具结果"]
-        L["31 Step 结束"]
-    end
-
-    subgraph SUR["Surface"]
-        direction TB
-        S1["7"]
-        S2["8"]
-        S3["9、10、11"]
-        S4["19"]
-        S5["21"]
-        S6["26"]
-        S7["30"]
-    end
-
-    A --> S1
-    B --> S2
-    C --> S3
-    E --> S4
-    G --> S5
-    I --> S6
-    K --> S7
-
-    style D fill:#eeeeee,color:#666
-    style F fill:#eeeeee,color:#666
-    style H fill:#eeeeee,color:#666
-    style J fill:#eeeeee,color:#666
-    style L fill:#eeeeee,color:#666
-```
+![事件日志与 Surface 的对应关系](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7gjxsxk6j30sm1cgqdp.jpg)
 
 ![第 30 页 · 如果不发生压缩/事实重建的话](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn25rrqj31hc0u07ek.jpg)
 
@@ -372,37 +329,7 @@ const surface = events.filter(event => {
 
 那么8号事件作为1~5的总结，需要出现在6/7号之前 非常合理，但按顺序执行的filter就没法用了
 
-```mermaid
-flowchart TB
-    subgraph BEFORE["压缩前的 Surface"]
-        direction LR
-        A1["1 系统提示词"] --> A2["2 用户 A"]
-        A2 --> A3["3 回答 A"]
-        A3 --> A4["4 用户 B"]
-        A4 --> A5["5 回答 B"]
-        A5 --> A6["6 用户 C"]
-        A6 --> A7["7 回答 C"]
-    end
-
-    subgraph AFTER["压缩后的 Surface"]
-        direction LR
-        B1["1 系统提示词"] --> B8["8 历史摘要"]
-        B8 --> B6["6 用户 C"]
-        B6 --> B7["7 回答 C"]
-    end
-
-    A2 -.-> B8
-    A3 -.-> B8
-    A4 -.-> B8
-    A5 -.-> B8
-
-    style A2 fill:#ffdddd,color:#333
-    style A3 fill:#ffdddd,color:#333
-    style A4 fill:#ffdddd,color:#333
-    style A5 fill:#ffdddd,color:#333
-    style B8 fill:#c8f5cf,color:#333
-
-```
+![历史摘要替换前后的 Surface](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7gjxzcgrj31ec0le7au.jpg)
 
 ![第 32 页 · 关键概念: surfaceOp/sourceEventSeqs](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn2wd1cj31hc0u0dra.jpg)
 
@@ -476,28 +403,7 @@ sourceEventSeqs相对比较简单，用来记录当前事件的数据来源
 
 过程图
 
-```mermaid
-flowchart TD
-    A["压缩前 Surface<br/>126 个节点"]
-
-    A --> B["7<br/>系统提示词"]
-    A --> C["8 ～ 590<br/>124 个历史消息节点"]
-    A --> D["594<br/>最后一次模型回复"]
-
-    C --> E["调用模型生成摘要"]
-    E --> F["601 compaction/summary<br/>保存压缩记录"]
-    F --> G["602 user/message<br/>执行 replace"]
-
-    B --> H["压缩后 Surface<br/>[7, 602, 594]"]
-    G --> H
-    D --> H
-
-    H --> I["下一次模型请求"]
-
-    style C fill:#ffdddd,color:#333
-    style G fill:#c8f5cf,color:#333
-    style H fill:#cce5ff,color:#333
-```
+![会话压缩与摘要写入流程](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7gjy8l0xj3106182al5.jpg)
 
 ![第 36 页 · DSH重启后，可以根据原始日志，重建出surface](https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn3o7r1j31hc0u0tm3.jpg)
 
@@ -528,24 +434,7 @@ for (const event of eventLog) {
 }
 ```
 
-```mermaid
-flowchart TD
-    A["Agent Loop<br/>正常对话"] -->|append| D
-    B["Compaction<br/>上下文压缩"] -->|replace| D
-    C["Tool Result Pruner<br/>工具结果裁剪"] -->|replace| D
-
-    D["Session Event Log<br/>持久化事件及操作"]
-
-    D --> E["SurfaceManager"]
-
-    E --> F["Session Surface<br/>当前有效的消息顺序"]
-
-    F --> G["deriveMessages()"]
-
-    G --> H["Message[]"]
-
-    H --> I["组装下一次模型请求"]
-```
+![从事件日志重建 Surface](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7gjyg6ouj30yg14u7fc.jpg)
 
 ![第 37 页 · 对话压缩的实际执行过程](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3ydxqj31hc0u0dud.jpg)
 
@@ -712,23 +601,7 @@ const summary = await llm.generate({
 
 回看一下我们最初的Agent Loop的样子：只有四步，而现在长这样
 
-```mermaid
-flowchart TB
-    subgraph C["Cordis 插件运行时"]
-        direction TB
-        A["Agent Loop"]
-
-        A --> B["会话与日志"]
-        A --> D["上下文管理"]
-        A --> E["工具调用"]
-        A --> F["模型调用"]
-
-        B --> B1["JSONL / SQLite"]
-        D --> D1["时间注入 / 上下文压缩"]
-        E --> E1["网页搜索 / 文件读写 / Shell"]
-        F --> F1["DeepSeek / 其他模型适配器"]
-    end
-```
+![Cordis 插件运行时与 Agent Loop](https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7gjynhcdj31ms0nuk0n.jpg)
 
 ![第 51 页 · Codex: Agent Loop模型](https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn76b1jj31hc0u0q9y.jpg)
 
