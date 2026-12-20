@@ -7,7 +7,7 @@ hidden: true
 published: false
 ---
 
-![第 01 页 · 从敲下回车到Agent响应，中间发生了什么](./screenshots/slide-01.png)
+![第 01 页 · 从敲下回车到Agent响应，中间发生了什么](https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7al9hz0ij31yl118wzc.jpg)
 
 大家好，今天和大家分享Agent开发中的经典问题：「当我们打开DeepSeek Harness，从发送消息到收到回复，这中间发生了什么」
 
@@ -17,7 +17,7 @@ published: false
 
 ## 五层视角
 
-![第 02 页 · 五层视角](./screenshots/slide-02.png)
+![第 02 页 · 五层视角](./deepseek-harness流程解析/screenshots/slide-02.png)
 
 我们有五层观察视角
 
@@ -35,7 +35,7 @@ DeepSeek Harness/Codex/Claude Code走的实际都是经典的Agent 循环：感�
 
 到这一层就是我们熟悉的Agent 开发环节。日志系统、记忆环节、tool call调用都会出现，也是我们这篇文章重点描述的部分
 
-![第 03 页 · L3 实现细节示例：RAG](./screenshots/slide-03.png)
+![第 03 页 · L3 实现细节示例：RAG](./deepseek-harness流程解析/screenshots/slide-03.png)
 
 **L3 实现细节**
 
@@ -47,7 +47,7 @@ L2中的每一环节，都可以细化为L3中的具体工程逻辑。例如tool
 
 [微信公众号文章](https://mp.weixin.qq.com/s/NH3Mf1XbmJyqAP6NtWXMLQ)
 
-![第 04 页 · L4 底层原理](./screenshots/slide-04.png)
+![第 04 页 · L4 底层原理](./deepseek-harness流程解析/screenshots/slide-04.png)
 
 **L4 底层原理**
 
@@ -57,7 +57,7 @@ L3已经到了最新论文，我们还能再深入吗？ 当然可以，我的�
 
 ## L0 表面现象
 
-![第 05 页 · L0：从表面现象开始](./screenshots/slide-05.png)
+![第 05 页 · L0：从表面现象开始](./deepseek-harness流程解析/screenshots/slide-05.png)
 
 L0：从表面现象开始
 
@@ -67,7 +67,7 @@ L0：从表面现象开始
 
 用户提问----LLM处理----返回响应文本 的过程
 
-![第 06 页 · 发出消息-模型处理-收到回复](./screenshots/slide-06.png)
+![第 06 页 · 发出消息-模型处理-收到回复](./deepseek-harness流程解析/screenshots/slide-06.png)
 
 示例
 
@@ -77,7 +77,7 @@ L0：从表面现象开始
 
 > 回复：有，而且已经形成一个不小的“二手文献群”了。我一边让一个子代理去扫公开文章，一边直接读了本地代码检出（0.2.3-alpha.3，commit 841f76d，2026-11-28），两边对照着给你一份结论。
 
-![第 07 页 · 但这会带来一个问题](./screenshots/slide-07.png)
+![第 07 页 · 但这会带来一个问题](./deepseek-harness流程解析/screenshots/slide-07.png)
 
 **但这会带来一个问题**
 
@@ -87,7 +87,7 @@ L0：从表面现象开始
 
 ## L1 Agent Loop
 
-![第 08 页 · LLM返回时有两种选择](./screenshots/slide-08.png)
+![第 08 页 · LLM返回时有两种选择](./deepseek-harness流程解析/screenshots/slide-08.png)
 
 L1：Agent Loop
 
@@ -105,7 +105,7 @@ LLM返回时有两种选择
 
 调用工具
 
-![第 09 页 · 这就形成了经典的Agent Loop](./screenshots/slide-09.png)
+![第 09 页 · 这就形成了经典的Agent Loop](./deepseek-harness流程解析/screenshots/slide-09.png)
 
 这就形成了经典的Agent Loop
 
@@ -117,7 +117,7 @@ LLM返回时有两种选择
 
 <!-- 🚧 配图要换成中文的 -->
 
-![第 10 页 · 当然stop reason还有其他场景](./screenshots/slide-10.png)
+![第 10 页 · 当然stop reason还有其他场景](./deepseek-harness流程解析/screenshots/slide-10.png)
 
 <!-- 【小字补充】 -->
 
@@ -129,7 +129,7 @@ LLM返回时有两种选择
 
 [代码定义](https://platform.claude.com/docs/zh-CN/api/messages/create#message.stop_reason)
 
-![第 11 页 · 实际流程变为](./screenshots/slide-11.png)
+![第 11 页 · 实际流程变为](./deepseek-harness流程解析/screenshots/slide-11.png)
 
 实际流程变为
 
@@ -147,13 +147,13 @@ stop_reason为tool_call，返回具体调用的工具
 - 执行工具，将原始请求+工具调用结果一起发送给模型。
 - 重复循环，直到stop_reason为end
 
-![第 12 页 · 模型第一次返回的内容就是3个工具调用](./screenshots/slide-12.png)
+![第 12 页 · 模型第一次返回的内容就是3个工具调用](./deepseek-harness流程解析/screenshots/slide-12.png)
 
 例如
 
 对于我们的提问，模型第一次返回的内容就是3个工具调用：查阅dsh-doc、进行网页搜索、调用powershell工具获取文件内容
 
-![第 13 页 · #19　assistant/message](./screenshots/slide-13.png)
+![第 13 页 · #19　assistant/message](./deepseek-harness流程解析/screenshots/slide-13.png)
 
 原始json返回值
 
@@ -166,7 +166,7 @@ stop_reason为tool_call，返回具体调用的工具
 
 </details>
 
-![第 14 页 · 所以，Agent开发就这么简单吗](./screenshots/slide-14.png)
+![第 14 页 · 所以，Agent开发就这么简单吗](./deepseek-harness流程解析/screenshots/slide-14.png)
 
 Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harness实际上都在用这个流程进行
 
@@ -180,7 +180,7 @@ Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harne
 
 ## L2 工程机制
 
-![第 15 页 · L2 工程机制：Agent Loop 实现中会遇到的问题](./screenshots/slide-15.png)
+![第 15 页 · L2 工程机制：Agent Loop 实现中会遇到的问题](./deepseek-harness流程解析/screenshots/slide-15.png)
 
 L2 工程机制：Agent Loop 循环中的具体模块
 
@@ -211,7 +211,7 @@ L2 工程机制：Agent Loop 循环中的具体模块
 - 权限管理
 - Agent 权限
 
-![第 16 页 · L2 工程机制：Agent Loop 实现中会遇到的问题](./screenshots/slide-16.png)
+![第 16 页 · L2 工程机制：Agent Loop 实现中会遇到的问题](./deepseek-harness流程解析/screenshots/slide-16.png)
 
 **如何保证大模型输出内容的正确**
 
@@ -238,7 +238,7 @@ AI Infra
 
 cordis 插件体系
 
-![第 17 页 · 由此，就引出了DeepSeek Harness中的关键概念](./screenshots/slide-17.png)
+![第 17 页 · 由此，就引出了DeepSeek Harness中的关键概念](./deepseek-harness流程解析/screenshots/slide-17.png)
 
 那么，就引出了DeepSeek Harness中的基本概念
 
@@ -250,7 +250,7 @@ cordis 插件体系
 
 ### 日志系统
 
-![第 18 页 · 前置限制：模型的无状态与有限记忆](./screenshots/slide-18.png)
+![第 18 页 · 前置限制：模型的无状态与有限记忆](./deepseek-harness流程解析/screenshots/slide-18.png)
 
 **日志: 事件溯源系统**
 
@@ -272,7 +272,7 @@ cordis 插件体系
 
 [另一个同类分享](https://levix.substack.com/i/174495585/当前实际可实现的技术边界)
 
-![第 19 页 · 前置限制: 模型本身能力](./screenshots/slide-19.png)
+![第 19 页 · 前置限制: 模型本身能力](./deepseek-harness流程解析/screenshots/slide-19.png)
 
 但在模型能力内，能力确实优秀
 
@@ -288,13 +288,13 @@ bad case 数： 69 / 52 / 30
 
 使用1000个uid的真实数据作为输入，校验输出内容是否符合规范要求
 
-![第 20 页 · Harness的核心目标](./screenshots/slide-20.png)
+![第 20 页 · Harness的核心目标](./deepseek-harness流程解析/screenshots/slide-20.png)
 
 所以，对Harness来说，最重要的事是：在模型有限的上下文空间里，向其展示足够决策的信息，以让模型生成行动
 
 也就是，何为事实
 
-![第 21 页 · 日志系统目标（互相矛盾）](./screenshots/slide-21.png)
+![第 21 页 · 日志系统目标（互相矛盾）](./deepseek-harness流程解析/screenshots/slide-21.png)
 
 日志系统目标（互相矛盾）
 
@@ -305,7 +305,7 @@ bad case 数： 69 / 52 / 30
 
 **即能改变 Agent 下一次看到什么，又能保留 Agent 上一次看到了什么**
 
-![第 22 页 · DSH的实现](./screenshots/slide-22.png)
+![第 22 页 · DSH的实现](./deepseek-harness流程解析/screenshots/slide-22.png)
 
 **具体实现**
 
@@ -320,7 +320,7 @@ bad case 数： 69 / 52 / 30
 - Surface => 从历史档案中选取内容、确定阅读顺序的目录
 - Messages => 相当于根据目录取出原文，整理后得到的，实际交付给LLM的正文
 
-![第 23 页 · Event Log、Surface、Messages](./screenshots/slide-23.png)
+![第 23 页 · Event Log、Surface、Messages](./deepseek-harness流程解析/screenshots/slide-23.png)
 
 图解
 
@@ -340,7 +340,7 @@ flowchart TD A["Session Event Log
 
 #### 第一轮对话
 
-![第 24 页 · 第一轮对话: 原始日志](./screenshots/slide-24.png)
+![第 24 页 · 第一轮对话: 原始日志](./deepseek-harness流程解析/screenshots/slide-24.png)
 
 举例说明：以开始的对话为例
 
@@ -348,7 +348,7 @@ flowchart TD A["Session Event Log
 
 **第一轮对话: 原始日志**
 
-![第 25 页 · 固定注入、用户提问、系统自动注入](./screenshots/slide-25.png)
+![第 25 页 · 固定注入、用户提问、系统自动注入](./deepseek-harness流程解析/screenshots/slide-25.png)
 
 **首先，固定注入**
 
@@ -372,7 +372,7 @@ flowchart TD A["Session Event Log
 
 **接下来是系统自动注入的三项提示**
 
-![第 26 页 · 第一轮返回一段思考文本和3个工具调用](./screenshots/slide-26.png)
+![第 26 页 · 第一轮返回一段思考文本和3个工具调用](./deepseek-harness流程解析/screenshots/slide-26.png)
 
 然后启动LLM，第一轮返回一段思考文本和3个工具调用，分别是
 
@@ -392,13 +392,13 @@ flowchart TD A["Session Event Log
 
 查阅本地源码目录
 
-![第 27 页 · 接下来是21个步骤，35次工具调用……](./screenshots/slide-27.png)
+![第 27 页 · 接下来是21个步骤，35次工具调用……](./deepseek-harness流程解析/screenshots/slide-27.png)
 
 接下来是21个步骤，35次工具调用……
 
 <!-- 子主题7 -->
 
-![第 28 页 · 第一轮对话: Surface生成](./screenshots/slide-28.png)
+![第 28 页 · 第一轮对话: Surface生成](./deepseek-harness流程解析/screenshots/slide-28.png)
 
 **第一轮对话: Surface生成**
 
@@ -420,7 +420,7 @@ flowchart TD A["Session Event Log
 
 surface状态：[7, 8, 9, 10, 11]
 
-![第 29 页 · 决定调用skill、web_search、pwsh三个工具后](./screenshots/slide-29.png)
+![第 29 页 · 决定调用skill、web_search、pwsh三个工具后](./deepseek-harness流程解析/screenshots/slide-29.png)
 
 **决定调用skill、web_search、pwsh三个工具后**
 
@@ -449,7 +449,7 @@ flowchart LR subgraph LOG["Event Log（节选）"] direction TB A["7 系统提�
 
 </details>
 
-![第 30 页 · 如果不发生压缩/事实重建的话](./screenshots/slide-30.png)
+![第 30 页 · 如果不发生压缩/事实重建的话](./deepseek-harness流程解析/screenshots/slide-30.png)
 
 如果不发生压缩/事实重建的话，那么当前surface只要通过filter过滤就能完成
 
@@ -464,7 +464,7 @@ const surface = events.filter(event => {
 
 #### 会话压缩与 Surface 重建
 
-![第 31 页 · 压缩前的 Surface 和压缩后的 Surface](./screenshots/slide-31.png)
+![第 31 页 · 压缩前的 Surface 和压缩后的 Surface](./deepseek-harness流程解析/screenshots/slide-31.png)
 
 但考虑到压缩后，就会出现这样的神奇场景
 
@@ -481,7 +481,7 @@ flowchart TB subgraph BEFORE["压缩前的 Surface"] direction LR A1["1 系统�
 
 </details>
 
-![第 32 页 · 关键概念: surfaceOp](./screenshots/slide-32.png)
+![第 32 页 · 关键概念: surfaceOp](./deepseek-harness流程解析/screenshots/slide-32.png)
 
 所以DSH设计了两个字段
 
@@ -512,7 +512,7 @@ if (plan?.kind === 'append') {
 
 [surface.ts · L247](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/session-store/src/surface.ts#L247)
 
-![第 33 页 · 实际执行: push 和 splice](./screenshots/slide-33.png)
+![第 33 页 · 实际执行: push 和 splice](./deepseek-harness流程解析/screenshots/slide-33.png)
 
 注：知名的小程序转换框架Taro，也是基于这个原理，用 React Reconciler 做中转监听虚拟dom变更，将操作翻译成push和splice从而在各小程序平台上运行
 
@@ -524,7 +524,7 @@ if (plan?.kind === 'append') {
 
 [微信公众号版本](https://mp.weixin.qq.com/s/P-djmkyB7urFjjUQQyvf0A)
 
-![第 34 页 · sourceEventSeqs](./screenshots/slide-34.png)
+![第 34 页 · sourceEventSeqs](./deepseek-harness流程解析/screenshots/slide-34.png)
 
 **sourceEventSeqs**
 
@@ -567,7 +567,7 @@ if (plan?.kind === 'append') {
 
 表示这条摘要引用了哪些历史事件
 
-![第 35 页 · 一次DSH中，实际的对话压缩过程](./screenshots/slide-35.png)
+![第 35 页 · 一次DSH中，实际的对话压缩过程](./deepseek-harness流程解析/screenshots/slide-35.png)
 
 效果
 
@@ -609,7 +609,7 @@ flowchart TD A["压缩前 Surface
 
 </details>
 
-![第 36 页 · DSH重启后，可以根据原始日志，重建出surface](./screenshots/slide-36.png)
+![第 36 页 · DSH重启后，可以根据原始日志，重建出surface](./deepseek-harness流程解析/screenshots/slide-36.png)
 
 DSH重启后，可以根据原始日志，重建出surface 只要事件日志相同，就可以建出相同的 Surface 顺序
 
@@ -644,7 +644,7 @@ flowchart TD A["Agent Loop
 
 </details>
 
-![第 37 页 · 日志系统参考文档](./screenshots/slide-37.png)
+![第 37 页 · 日志系统参考文档](./deepseek-harness流程解析/screenshots/slide-37.png)
 
 参考文档
 
@@ -656,7 +656,7 @@ flowchart TD A["Agent Loop
 
 [社区(也是ai生成，但能看一点)](https://github.com/Ai01/deepseek-harness-architecture/blob/main/03-session-log.md)
 
-![第 38 页 · 对话压缩的实际执行过程](./screenshots/slide-38.png)
+![第 38 页 · 对话压缩的实际执行过程](./deepseek-harness流程解析/screenshots/slide-38.png)
 
 **压缩代码**
 
@@ -703,13 +703,13 @@ const summary = await llm.generate({
 
 </details>
 
-![第 39 页 · 日志系统总结](./screenshots/slide-39.png)
+![第 39 页 · 日志系统总结](./deepseek-harness流程解析/screenshots/slide-39.png)
 
 事件日志保存变化的过程。 Surface 决定特定时间点的消息历史。 请求重建让我们能够站在过去的时间点，重新观察当时的模型输入。
 
 ### 工具服务
 
-![第 40 页 · 工具: 连接现实世界](./screenshots/slide-40.png)
+![第 40 页 · 工具: 连接现实世界](./deepseek-harness流程解析/screenshots/slide-40.png)
 
 **工具: 连接现实世界**
 
@@ -721,7 +721,7 @@ const summary = await llm.generate({
 - 大模型怎样调用工具
 - 都有哪些工具
 
-![第 41 页 · 第一个问题：什么是工具](./screenshots/slide-41.png)
+![第 41 页 · 第一个问题：什么是工具](./deepseek-harness流程解析/screenshots/slide-41.png)
 
 **首先第一个问题：什么是工具**
 
@@ -749,7 +749,7 @@ PTC / Programmatic Tool Calling
 
 `run_code`
 
-![第 42 页 · 进阶：调用SubAgent在主进程视角下也是工具](./screenshots/slide-42.png)
+![第 42 页 · 进阶：调用SubAgent在主进程视角下也是工具](./deepseek-harness流程解析/screenshots/slide-42.png)
 
 **调用SubAgent在主进程视角下也是工具**
 
@@ -768,13 +768,13 @@ const definition = defineTool({
 
 只不过SubAgent在调用方视角下是tool call，但在自身视角下是一个独立Agent Session会话，也会单独记录日志。只是要将执行结果作为tool_result 返回给调用方而已
 
-![第 43 页 · 所以，一切皆tool call](./screenshots/slide-43.png)
+![第 43 页 · 所以，一切皆tool call](./deepseek-harness流程解析/screenshots/slide-43.png)
 
 所以，一切皆tool call，不同tool call之间只有响应时长和负责功能的区别，在模型视角下，并没有其他区分
 
 扩展一下：人类决策也可以视为一种tool call
 
-![第 44 页 · 第二个问题：大模型怎样调用工具](./screenshots/slide-44.png)
+![第 44 页 · 第二个问题：大模型怎样调用工具](./deepseek-harness流程解析/screenshots/slide-44.png)
 
 **那么第二个问题：大模型怎样调用工具**
 
@@ -784,7 +784,7 @@ const definition = defineTool({
 - 根据模型返回的tool_use 字段，确认待调用工具并执行
 - 将工具执行结果作为tool_result注入上下文，提交给LLM
 
-![第 45 页 · 第三个问题：都有哪些工具可调用](./screenshots/slide-45.png)
+![第 45 页 · 第三个问题：都有哪些工具可调用](./deepseek-harness流程解析/screenshots/slide-45.png)
 
 **第三个问题：都有哪些工具可调用**
 
@@ -793,7 +793,7 @@ const definition = defineTool({
 - [codex](https://developers.openai.com/zh-Hans/api/docs/guides/tools#available-tools)
 - [claude code](https://platform.claude.com/docs/zh-CN/agents-and-tools/tool-use/define-tools)
 
-![第 46 页 · DeepSeek Harness 工具列表：注册在ctx.tools下](./screenshots/slide-46.png)
+![第 46 页 · DeepSeek Harness 工具列表：注册在ctx.tools下](./deepseek-harness流程解析/screenshots/slide-46.png)
 
 DeepSeek Harness
 
@@ -825,7 +825,7 @@ DeepSeek Harness
 
 </details>
 
-![第 47 页 · 第四个问题：工具太多怎么办](./screenshots/slide-47.png)
+![第 47 页 · 第四个问题：工具太多怎么办](./deepseek-harness流程解析/screenshots/slide-47.png)
 
 **第四个问题：工具太多怎么办**
 
@@ -840,7 +840,7 @@ DeepSeek Harness
 - [DeepSeek harness的实现](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.zh.md#%E6%8C%89%E9%9C%80%E5%8A%A0%E8%BD%BD%E5%B7%A5%E5%85%B7)
 - [deepseek 的模型api支持](https://api-docs.deepseek.com/zh-cn/guides/tool_calls/?utm_source=chatgpt.com#deferred-tool-loading)
 
-![第 48 页 · 工具搜索工具的原理](./screenshots/slide-48.png)
+![第 48 页 · 工具搜索工具的原理](./deepseek-harness流程解析/screenshots/slide-48.png)
 
 实现原理：在工具注册表中的描述进行检索，找到匹配工具
 
@@ -850,7 +850,7 @@ DeepSeek Harness
 
 ### 插件体系
 
-![第 49 页 · 插件体系](./screenshots/slide-49.png)
+![第 49 页 · 插件体系](./deepseek-harness流程解析/screenshots/slide-49.png)
 
 刚才我们在工具列表里搜 PowerShell。现在把问题倒过来，假如 DSH 还没有这个工具，让你来加，你会从哪儿下手？
 
@@ -858,7 +858,7 @@ DeepSeek Harness
 
 咱们回头再看一眼开头那张图。这次，把刚才讲的日志和工具也放进去，看看这个循环会变成什么样。
 
-![第 50 页 · Agent Loop: 从完美模型到屎山代码](./screenshots/slide-50.png)
+![第 50 页 · Agent Loop: 从完美模型到屎山代码](./deepseek-harness流程解析/screenshots/slide-50.png)
 
 **Cordis 插件: Harness的操作系统**
 
@@ -883,7 +883,7 @@ flowchart TB subgraph C["Cordis 插件运行时"] direction TB A["Agent Loop"] A
 
 </details>
 
-![第 51 页 · Codex: Agent Loop模型](./screenshots/slide-51.png)
+![第 51 页 · Codex: Agent Loop模型](./deepseek-harness流程解析/screenshots/slide-51.png)
 
 可以看到，新版流程明显复杂多了，而这也符合我们对Agent 开发的原始印象
 
@@ -891,19 +891,19 @@ flowchart TB subgraph C["Cordis 插件运行时"] direction TB A["Agent Loop"] A
 
 [hqhq1025 · how-codex-works](https://github.com/hqhq1025/how-codex-works#%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84)
 
-![第 52 页 · Claude Code: Agent Loop模型](./screenshots/slide-52.png)
+![第 52 页 · Claude Code: Agent Loop模型](./deepseek-harness流程解析/screenshots/slide-52.png)
 
 Claude Code的架构长这样
 
 [VILA Lab · Dive into Claude Code](https://github.com/VILA-Lab/Dive-into-Claude-Code/blob/main/assets/layered_architecture.png)
 
-![第 53 页 · 事实也的确如此，毕竟一个Agent系统至少包含以下模块](./screenshots/slide-53.png)
+![第 53 页 · 事实也的确如此，毕竟一个Agent系统至少包含以下模块](./deepseek-harness流程解析/screenshots/slide-53.png)
 
 事实也的确如此，毕竟一个Agent系统至少包含以下模块
 
 系统提示词注入 - 技能加载 - 上下文压缩 - 工具注册 - 权限审批 - 沙箱隔离 - 日志持久化 - Token 统计 - 子 Agent 管理
 
-![第 54 页 · 所以我们的实现代码](./screenshots/slide-54.png)
+![第 54 页 · 所以我们的实现代码](./deepseek-harness流程解析/screenshots/slide-54.png)
 
 所以我们的实现代码
 
@@ -941,19 +941,19 @@ while (true) {
 }
 ```
 
-![第 55 页 · 那么问题来了](./screenshots/slide-55.png)
+![第 55 页 · 那么问题来了](./deepseek-harness流程解析/screenshots/slide-55.png)
 
 那么问题来了。如果我们也需要实现如此多的工程能力，该如何组织这些代码？如何保证增加一个新功能时，不需要频繁修改已有的核心流程？
 
 **DeepSeek Harness 给出的答案是 Cordis —— 一切皆插件**
 
-![第 56 页 · Cordis 基本信息](./screenshots/slide-56.png)
+![第 56 页 · Cordis 基本信息](./deepseek-harness流程解析/screenshots/slide-56.png)
 
 Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目。本意是用于维护QQ机器人繁多的插件，26年被引入DeepSeek Harness框架中，成为模型基座
 
 <!-- 子主题1 -->
 
-![第 57 页 · 在这个基座下，DeepSeek所有功能都可以通过插件实现](./screenshots/slide-57.png)
+![第 57 页 · 在这个基座下，DeepSeek所有功能都可以通过插件实现](./deepseek-harness流程解析/screenshots/slide-57.png)
 
 在这个基座下，DeepSeek所有功能都可以通过插件实现
 
@@ -970,7 +970,7 @@ Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目�
 | 可以调用 DeepSeek 模型 | llm-deepseek |
 | 驱动上述所有交互流程 | agent-loop |
 
-![第 58 页 · Cordis 插件体系](./screenshots/slide-58.png)
+![第 58 页 · Cordis 插件体系](./deepseek-harness流程解析/screenshots/slide-58.png)
 
 业务方只需要编写功能，在目标槽位上注册回调，就能直接进行功能开发，一般不需要考虑和其他组件的耦合
 
@@ -980,7 +980,7 @@ Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目�
 
 ## L3 / L4 下次再聊
 
-![第 59 页 · L3/L4: 下次再聊](./screenshots/slide-59.png)
+![第 59 页 · L3/L4: 下次再聊](./deepseek-harness流程解析/screenshots/slide-59.png)
 
 收尾
 
@@ -999,7 +999,7 @@ Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目�
 
 ## 参考资料
 
-![第 60 页 · 参考资料: 博客推荐](./screenshots/slide-60.png)
+![第 60 页 · 参考资料: 博客推荐](./deepseek-harness流程解析/screenshots/slide-60.png)
 
 参考资料
 
@@ -1007,7 +1007,7 @@ Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目�
 - [猫猫观察员的AI思考](https://jiaxuanstudio.com/zero-to-one/agent)
 - [锦恢的 AI Agent 小白教程](https://mp.weixin.qq.com/s/fiszF09DVLdahd6IxJNzcQ)
 
-![第 61 页 · 参考资料: Agent知识框架](./screenshots/slide-61.png)
+![第 61 页 · 参考资料: Agent知识框架](./deepseek-harness流程解析/screenshots/slide-61.png)
 
 **Agent知识框架**
 
@@ -1027,7 +1027,7 @@ Building Reliable AI Agents with Gemini Neon 4
 - [《Agent评测白皮书》系列02：商家 AI 助手的评测与优化闭环实践](https://tech.meituan.com/2026/11/17/Agent-Evaluation-White-Paper-02.html)
 - [Agent测评文章汇总](https://jiaxuanstudio.com/zero-to-one/agent/16-1)
 
-![第 62 页 · 参考资料: AI Infra](./screenshots/slide-62.png)
+![第 62 页 · 参考资料: AI Infra](./deepseek-harness流程解析/screenshots/slide-62.png)
 
 **代码review**
 
