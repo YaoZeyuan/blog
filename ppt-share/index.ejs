@@ -112,7 +112,7 @@
           </ppt-preview>
           <div class="detail">
             <% if (ppt.date) { %><time datetime="<%= ppt.date %>"><%= ppt.date %></time><% } %>
-            <h2><a class="card-link" href="<%= ppt.url %>"><%= ppt.title %></a></h2>
+            <h2><a class="card-link" href="<%= ppt.url %>" target="_blank" rel="noopener"><%= ppt.title %></a></h2>
             <% if (ppt.description) { %><p class="description"><%= ppt.description %></p><% } %>
             <span class="open" aria-hidden="true">打开 PPT →</span>
           </div>
