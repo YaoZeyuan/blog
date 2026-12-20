@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SlideText } from '../lib/paragraphMarkdown.js'
 import { computed } from 'vue'
 
 type Row = readonly (number | string | null)[]
@@ -178,7 +179,7 @@ const ticks = computed(() => [0, .25, .5, .75, 1].map(fraction => ({
       <div class="distribution-heading">
         <span>实际耗时分布</span>
         <span v-if="selected" class="distribution-legend">
-          <span class="legend-swatch gold-swatch"></span> {{ info.traceHighlight.legend }}
+          <span class="legend-swatch gold-swatch"></span> <SlideText :text="info.traceHighlight.legend" />
           <span class="legend-swatch blue-swatch"></span> 当前步骤
         </span>
       </div>
@@ -226,7 +227,7 @@ const ticks = computed(() => [0, .25, .5, .75, 1].map(fraction => ({
             <span class="milestone-type">{{ event.type }}</span>
           </div>
         </div>
-        <div v-if="isWait(selected)" class="wait-note">{{ info.traceHighlight.note }}</div>
+        <div v-if="isWait(selected)" class="wait-note"><SlideText :text="info.traceHighlight.note" /></div>
       </div>
       <div class="tool-side">
         <div class="tool-heading">

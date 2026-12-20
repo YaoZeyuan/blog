@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SlideText } from '../lib/paragraphMarkdown.js'
 import { computed } from 'vue'
 
 interface InjectionContent {
@@ -115,81 +116,81 @@ function replayLineActive(index: number): boolean {
     <div v-if="mode === 'inject' && injection && selectedEvent" class="injection">
       <div class="inject-main">
         <div class="events-pane">
-          <header class="section-label">{{ injection.logTitle }} <span>{{ injection.logSubtitle }}</span></header>
+          <header class="section-label"><SlideText :text="injection.logTitle" /> <span><SlideText :text="injection.logSubtitle" /></span></header>
           <button v-for="(event, index) in initialEvents" :key="event.seq" class="event-line" :class="{ 'row-selected': index === injectionIndex, 'row-done': index < injectionIndex }" @click="emit('seek', index)">
-            <span class="seq">#{{ event.seq }}</span><span class="event-type">{{ event.type }}</span><span>{{ event.title }}</span><span class="event-check">{{ index <= injectionIndex ? '✓' : '·' }}</span>
+            <span class="seq">#{{ event.seq }}</span><span class="event-type">{{ event.type }}</span><span><SlideText :text="event.title" label-only /></span><span class="event-check">{{ index <= injectionIndex ? '✓' : '·' }}</span>
           </button>
-          <div class="other-request"><span class="seq">#{{ injection.requestHeader.seq }}</span><div><strong>{{ injection.requestHeader.type }}</strong><p>{{ injection.requestHeader.description }}</p></div><span>{{ injection.requestHeader.label }}</span></div>
+          <div class="other-request"><span class="seq">#{{ injection.requestHeader.seq }}</span><div><strong>{{ injection.requestHeader.type }}</strong><p><SlideText :text="injection.requestHeader.description" /></p></div><span><SlideText :text="injection.requestHeader.label" /></span></div>
         </div>
         <div class="inject-preview">
-          <header class="section-label"><span class="event-badge">#{{ selectedEvent.seq }}</span>{{ selectedEvent.title }}</header>
+          <header class="section-label"><span class="event-badge">#{{ selectedEvent.seq }}</span><SlideText :text="selectedEvent.title" /></header>
           <div class="original-text" :class="{ quotation: injectionIndex < 2 }">{{ selectedEvent.text }}</div>
-          <div v-if="injectionIndex >= 2" class="inject-note">{{ selectedEvent.type }} · {{ injection.autoInjectLabel }}</div>
-          <div class="surface-label">{{ injection.requestTitle }}</div>
-          <div class="request-fields"><span class="request-field"><b>{{ injection.historyField.name }}</b> {{ injection.historyField.description }}</span><span class="request-plus">+</span><span class="request-field separate"><b>{{ injection.toolsField.name }}</b> {{ injection.toolsField.description }}</span></div>
-          <p class="small-note">{{ injection.requestNote }}</p>
+          <div v-if="injectionIndex >= 2" class="inject-note">{{ selectedEvent.type }} · <SlideText :text="injection.autoInjectLabel" /></div>
+          <div class="surface-label"><SlideText :text="injection.requestTitle" /></div>
+          <div class="request-fields"><span class="request-field"><b><SlideText :text="injection.historyField.name" /></b> <SlideText :text="injection.historyField.description" /></span><span class="request-plus">+</span><span class="request-field separate"><b><SlideText :text="injection.toolsField.name" /></b> <SlideText :text="injection.toolsField.description" /></span></div>
+          <p class="small-note"><SlideText :text="injection.requestNote" /></p>
         </div>
       </div>
-      <div class="surface-strip"><span class="section-label">{{ injection.surfaceTitle }}</span><TransitionGroup name="history-list" tag="div" class="inline-nodes"><span v-for="event in initialSurface" :key="event.seq" class="small-node" :class="{ current: event.seq === selectedEvent.seq }">{{ event.seq }}</span></TransitionGroup><span class="array-display">[{{ initialSurface.map(event => event.seq).join(', ') }}]</span></div>
+      <div class="surface-strip"><span class="section-label"><SlideText :text="injection.surfaceTitle" /></span><TransitionGroup name="history-list" tag="div" class="inline-nodes"><span v-for="event in initialSurface" :key="event.seq" class="small-node" :class="{ current: event.seq === selectedEvent.seq }">{{ event.seq }}</span></TransitionGroup><span class="array-display">[{{ initialSurface.map(event => event.seq).join(', ') }}]</span></div>
     </div>
 
     <div v-else-if="mode === 'replace' && replacement" class="replace-mode">
       <div class="replace-strip">
-        <header class="section-label">{{ replacement.logTitle }} <span>{{ replacement.logSubtitle }}</span></header>
+        <header class="section-label"><SlideText :text="replacement.logTitle" /> <span><SlideText :text="replacement.logSubtitle" /></span></header>
         <TransitionGroup name="history-list" tag="div" class="node-track">
-          <div v-for="seq in replacementLog" :key="seq" class="sequence-node" :class="{ archived: replacementStep >= 2 && seq >= 2 && seq <= 5, addition: seq === 8, oldrange: replacementStep === 1 && seq >= 2 && seq <= 5 }"><b>{{ seq }}</b><span>{{ replacement.eventLabels[seq - 1] }}</span></div>
+          <div v-for="seq in replacementLog" :key="seq" class="sequence-node" :class="{ archived: replacementStep >= 2 && seq >= 2 && seq <= 5, addition: seq === 8, oldrange: replacementStep === 1 && seq >= 2 && seq <= 5 }"><b>{{ seq }}</b><span><SlideText :text="replacement.eventLabels[seq - 1]" /></span></div>
         </TransitionGroup>
       </div>
-      <div class="replace-divider"><div><span v-if="replacementStep === 1" class="filter-status">{{ replacement.filterStatus }}</span><span v-else-if="replacementStep >= 2" class="replace-status">{{ replacement.replaceStatus }}</span><span v-else class="muted">{{ replacement.appendStatus }}</span></div><p>{{ replacement.notes[replacementStep] }}</p></div>
+      <div class="replace-divider"><div><span v-if="replacementStep === 1" class="filter-status"><SlideText :text="replacement.filterStatus" /></span><span v-else-if="replacementStep >= 2" class="replace-status"><SlideText :text="replacement.replaceStatus" /></span><span v-else class="muted"><SlideText :text="replacement.appendStatus" /></span></div><p><SlideText :text="replacement.notes[replacementStep]" /></p></div>
       <div class="replace-strip">
-        <header class="section-label">{{ replacement.surfaceTitle }} <span>{{ replacement.surfaceSubtitle }}</span></header>
+        <header class="section-label"><SlideText :text="replacement.surfaceTitle" /> <span><SlideText :text="replacement.surfaceSubtitle" /></span></header>
         <TransitionGroup name="history-list" tag="div" class="node-track">
-          <div v-for="seq in replacementSurface" :key="seq" class="sequence-node" :class="{ oldrange: replacementStep === 1 && seq >= 2 && seq <= 5, addition: seq === 8, wrongplace: seq === 8 && replacementStep === 1 }"><b>{{ seq }}</b><span>{{ replacement.eventLabels[seq - 1] }}</span></div>
+          <div v-for="seq in replacementSurface" :key="seq" class="sequence-node" :class="{ oldrange: replacementStep === 1 && seq >= 2 && seq <= 5, addition: seq === 8, wrongplace: seq === 8 && replacementStep === 1 }"><b>{{ seq }}</b><span><SlideText :text="replacement.eventLabels[seq - 1]" /></span></div>
         </TransitionGroup>
       </div>
-      <div class="sequence-footer"><span>Surface = <b>[{{ replacementSurface.join(', ') }}]</b></span><span v-if="replacementStep === 1" class="coral">{{ replacement.wrongPlacement }}</span><span v-if="replacementStep >= 2" class="green">{{ replacement.correctPlacement }}</span></div>
+      <div class="sequence-footer"><span>Surface = <b>[{{ replacementSurface.join(', ') }}]</b></span><span v-if="replacementStep === 1" class="coral"><SlideText :text="replacement.wrongPlacement" /></span><span v-if="replacementStep >= 2" class="green"><SlideText :text="replacement.correctPlacement" /></span></div>
     </div>
 
     <div v-else-if="mode === 'op' && operation" class="op-mode">
       <div class="code-panel">
-        <header class="section-label">{{ operation.codeHeading }}</header>
+        <header class="section-label"><SlideText :text="operation.codeHeading" /></header>
         <div class="code-segment" :class="{ 'code-active': opStep === 1 }"><pre>{{ operation.appendCode }}</pre></div>
         <div class="code-segment" :class="{ 'code-active': opStep === 2 }"><pre>{{ operation.replaceCode }}</pre></div>
       </div>
       <div class="op-example">
-        <header class="section-label">{{ operation.operationTitle }} <span>{{ operation.operationSubtitle }}</span></header>
-        <div class="op-values"><span :class="{ 'value-active': opStep === 1 }">{{ operation.appendLabel }}</span><span :class="{ 'value-active': opStep === 2 }">{{ operation.replaceLabel }}</span></div>
-        <div class="op-caption">{{ operation.beforeLabel }}</div><div class="inline-nodes before-op"><span v-for="seq in opBefore" :key="seq" class="small-node" :class="{ oldrange: opStep === 2 && (seq === 2 || seq === 3) }">{{ seq }}</span></div>
-        <div class="action-statement" :class="{ green: opStep === 2 }"><span class="down">↓</span>{{ operation.steps[opStep].action }}</div>
-        <div class="op-caption">{{ operation.afterLabel }}</div><TransitionGroup name="history-list" tag="div" class="inline-nodes after-op"><span v-for="seq in opNodes" :key="seq" class="small-node" :class="{ current: (opStep === 1 && seq === 4) || (opStep === 2 && seq === 5) }">{{ seq }}</span></TransitionGroup>
-        <p class="small-note">{{ operation.steps[opStep].note }}</p>
+        <header class="section-label"><SlideText :text="operation.operationTitle" /> <span><SlideText :text="operation.operationSubtitle" /></span></header>
+        <div class="op-values"><span :class="{ 'value-active': opStep === 1 }"><SlideText :text="operation.appendLabel" /></span><span :class="{ 'value-active': opStep === 2 }"><SlideText :text="operation.replaceLabel" /></span></div>
+        <div class="op-caption"><SlideText :text="operation.beforeLabel" /></div><div class="inline-nodes before-op"><span v-for="seq in opBefore" :key="seq" class="small-node" :class="{ oldrange: opStep === 2 && (seq === 2 || seq === 3) }">{{ seq }}</span></div>
+        <div class="action-statement" :class="{ green: opStep === 2 }"><span class="down">↓</span><SlideText :text="operation.steps[opStep].action" /></div>
+        <div class="op-caption"><SlideText :text="operation.afterLabel" /></div><TransitionGroup name="history-list" tag="div" class="inline-nodes after-op"><span v-for="seq in opNodes" :key="seq" class="small-node" :class="{ current: (opStep === 1 && seq === 4) || (opStep === 2 && seq === 5) }">{{ seq }}</span></TransitionGroup>
+        <p class="small-note"><SlideText :text="operation.steps[opStep].note" /></p>
       </div>
     </div>
 
     <div v-else-if="mode === 'sources' && sourceExample" class="sources-mode">
-      <div class="code-panel"><header class="section-label">{{ sourceExample.heading }} · 事件 JSON</header><pre class="source-code">{{ sourceJson }}</pre></div>
+      <div class="code-panel"><header class="section-label"><SlideText :text="sourceExample.heading" /> · 事件 JSON</header><pre class="source-code">{{ sourceJson }}</pre></div>
       <div class="source-diagram">
         <header class="section-label">sourceEventSeqs <span>来源事件</span></header>
         <div class="source-head">当前事件</div>
-        <div class="source-result"><b>#{{ sourceExample.event.seq }}</b><div><span>{{ sourceExample.event.type }}</span><strong>{{ sourceExample.currentLabel }}</strong></div></div>
+        <div class="source-result"><b>#{{ sourceExample.event.seq }}</b><div><span>{{ sourceExample.event.type }}</span><strong><SlideText :text="sourceExample.currentLabel" /></strong></div></div>
         <div class="source-arrow"><span>sourceEventSeqs:</span> [{{ sourceExample.event.sourceEventSeqs.join(', ') }}]</div>
         <div class="source-head">引用的原始日志事件</div>
-        <div class="source-nodes"><div v-for="(seq, index) in sourceExample.event.sourceEventSeqs" :key="seq" class="source-node"><b>#{{ seq }}</b><span>{{ sourceExample.sourceLabels[index] }}</span></div></div>
-        <p class="source-explain">{{ sourceExample.explanation }}</p>
+        <div class="source-nodes"><div v-for="(seq, index) in sourceExample.event.sourceEventSeqs" :key="seq" class="source-node"><b>#{{ seq }}</b><span><SlideText :text="sourceExample.sourceLabels[index]" /></span></div></div>
+        <p class="source-explain"><SlideText :text="sourceExample.explanation" /></p>
       </div>
     </div>
 
     <div v-else-if="mode === 'rebuild' && replay" class="rebuild-mode">
-      <div class="code-panel replay-code"><header class="section-label">{{ replay.codeHeading }}</header><pre><span v-for="(line, index) in replay.code" :key="index" :class="{ 'replay-code-current': replayLineActive(index) }">{{ line }}</span></pre></div>
+      <div class="code-panel replay-code"><header class="section-label"><SlideText :text="replay.codeHeading" /></header><pre><span v-for="(line, index) in replay.code" :key="index" :class="{ 'replay-code-current': replayLineActive(index) }">{{ line }}</span></pre></div>
       <div class="replay-diagram">
-        <header class="section-label">{{ replay.logTitle }} <span>已回放 {{ replayCount }} / 8</span></header>
+        <header class="section-label"><SlideText :text="replay.logTitle" /> <span>已回放 {{ replayCount }} / 8</span></header>
         <div class="replay-log"><button v-for="seq in compactedLog" :key="seq" class="replay-node" :class="{ 'replayed': seq <= replayCount, addition: seq === 8 && replayCount === 8 }" :title="`回放至事件 ${seq}`" @click="emit('seek', seq <= 3 ? 1 : seq <= 5 ? 2 : seq <= 7 ? 3 : 4)"><b>{{ seq }}</b><span>{{ seq === 8 ? 'replace' : 'append' }}</span></button></div>
-        <div class="replay-action"><span class="down">↓</span>{{ replay.actions[replayStep] }}</div>
-        <header class="section-label">{{ replay.surfaceTitle }} <span>{{ replayStep === 4 ? replay.completeStatus : replay.inProgressStatus }}</span></header>
+        <div class="replay-action"><span class="down">↓</span><SlideText :text="replay.actions[replayStep]" /></div>
+        <header class="section-label"><SlideText :text="replay.surfaceTitle" /> <span><SlideText :text="replayStep === 4 ? replay.completeStatus : replay.inProgressStatus" /></span></header>
         <div class="replay-memory"><div v-if="!replayNodes.length" class="empty-surface">[ ]</div><TransitionGroup name="history-list" tag="div" class="inline-nodes"><span v-for="seq in replayNodes" :key="seq" class="small-node" :class="{ current: seq === 8 }">{{ seq }}</span></TransitionGroup></div>
         <p class="surface-result">Surface = <b>[{{ replayNodes.join(', ') }}]</b></p>
-        <p v-if="replayStep === 4" class="replay-done">{{ replay.completeNote }}</p>
-        <p v-else class="small-note">{{ replay.note }}</p>
+        <p v-if="replayStep === 4" class="replay-done"><SlideText :text="replay.completeNote" /></p>
+        <p v-else class="small-note"><SlideText :text="replay.note" /></p>
       </div>
     </div>
   </div>

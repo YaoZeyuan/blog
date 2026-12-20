@@ -15,6 +15,21 @@
 
 `label` 显示在左侧，右侧上方的蓝字取自 `highlight`，下方白字取自 `explanation`。多行内容可以沿用 L1 的 `|-` 和缩进。含英文冒号加空格的短句建议用引号包住。
 
+## 行内 Markdown
+
+标题、说明、图注、列表、图中的文字和交互步骤默认支持 **加粗**、*斜体* 和链接。比如 [第 5 页的图注](./pages/05-五年Agent开发经验.md) 和 [第 4 页的分步正文](./pages/04-L4-底层原理.md) 都可以直接写。
+
+```yaml
+label: "[国内](https://example.com/)"
+text: "Agent 工程是一个诞生只有 **3年** 的概念。"
+```
+
+以 `[` 或 `*` 开头的值要给整段加引号，避免 YAML 把它当成数组或别名。长段落可以用 `|-`。普通链接在新标签页打开。按钮和已有链接中的文字可以加粗，点击时沿用原有动作。
+
+代码、原始日志和提示词保留字面内容。图片替代文字和无障碍标签只读出文字。讲者备注仍由 Slidev 处理。
+
+新增展示组件时，在模板中用 `<SlideText :text="item.label" />` 展示文案。父元素是按钮或链接时加上 `label-only`。组件和 `plainText` 都从 [paragraphMarkdown.js](./lib/paragraphMarkdown.js) 导入。
+
 ## 调整页面
 
 - [01-封面.md](./pages/01-封面.md) 的 `heading` 控制封面大标题，`series` 同时用于后续页面的页眉。浏览器标题和博客列表标题取自 [slides.md](./slides.md) 开头的 `title`。

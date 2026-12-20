@@ -1,4 +1,5 @@
 <script setup>
+import { SlideText, plainText } from '../lib/paragraphMarkdown.js'
 import { ref, computed, watch, onBeforeUnmount, onMounted, nextTick } from 'vue'
 import trace from '../lib/trace.json'
 import LoopLab from './LoopLab.vue'
@@ -23,6 +24,7 @@ const playing=ref(false), overlay=ref(''), zoom=ref(1), sheet=ref(), pic=ref(0)
 const base=import.meta.env.BASE_URL
 function src(i){return globalThis.__dshFigures?.[i] || base+'figures/'+i+'.png'}
 const pictureTitle = computed(() => pageInfo.value.figures?.find(figure => figure.image === pic.value)?.label || pageInfo.value.title)
+const titleLength = computed(() => plainText(pageInfo.value.title).length)
 const chapters = computed(() => props.pages.flatMap((item, index) => {
   if (item.view === 'cover') return []
   const previous = props.pages[index - 1]
@@ -69,19 +71,19 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
 <template>
 <article class="dsh" :data-page="page" :data-step="n" @click.capture="blur">
   <div class="d-cover" v-if="v==='cover'">
-    <div class="d-series">{{pageInfo.series}}</div>
-    <h1>{{pageInfo.heading}}</h1>
+    <div class="d-series"><SlideText :text="pageInfo.series" /></div>
+    <h1><SlideText :text="pageInfo.heading" /></h1>
     <svg viewBox="0 0 495 530" width="495" height="530" aria-hidden="true">
       <defs><marker id="returnArrow" viewBox="0 0 10 10" refX="4.8" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#81c9ff"/></marker></defs>
       <path d="M418 70V298Q418 375 341 375H113" fill="none" stroke="#81c9ff" stroke-width="59" stroke-linejoin="round" marker-end="url(#returnArrow)"/>
       <path d="M418 70V298Q418 375 341 375H113" fill="none" stroke="#d7f4ff" stroke-width="4" stroke-dasharray="27 670" class="pulse"/>
       <g fill="#ffe278"><circle cx="418" cy="49" r="11"/><circle cx="418" cy="14" r="5"/></g>
     </svg>
-    <button class="begin" @click.stop="jump(2)">{{pageInfo.startLabel}}</button>
+    <button class="begin" @click.stop="jump(2)"><SlideText :text="pageInfo.startLabel" label-only /></button>
   </div>
   <template v-else>
-   <header class="d-mast"><button @click.stop="show('toc')">{{pages[0].series}}</button><span v-if="pageInfo.section !== pageInfo.title">{{pageInfo.section}}</span></header>
-   <h1 class="d-title" :style="{fontSize:pageInfo.title.length>30?'36px':pageInfo.title.length>24?'42px':'47px'}">{{pageInfo.title}}</h1>
+   <header class="d-mast"><button @click.stop="show('toc')"><SlideText :text="pages[0].series" label-only /></button><span v-if="pageInfo.section !== pageInfo.title"><SlideText :text="pageInfo.section" /></span></header>
+   <h1 class="d-title" :style="{fontSize:titleLength>30?'36px':titleLength>24?'42px':'47px'}"><SlideText :text="pageInfo.title" /></h1>
    <div class="d-stage" @input="pause" @click="pause">
     <LoopLab v-if="loop.includes(v)" :mode="v" :step="n" :info="pageInfo" @seek="seek"/>
     <SurfaceLab v-else-if="events.includes(v)" :mode="v" :step="n" :info="pageInfo" :nodes="trace.nodes" @seek="seek"/>
@@ -101,7 +103,7 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
      </template>
      <button v-else @click="show('toc')">目录</button>
      <span style="flex:1"></span>
-     <a v-if="pageInfo.credit" :href="pageInfo.credit.url" target="_blank" rel="noreferrer">{{pageInfo.credit.name}} ↗</a>
+     <a v-if="pageInfo.credit" :href="pageInfo.credit.url" target="_blank" rel="noreferrer"><SlideText :text="pageInfo.credit.name" label-only /> ↗</a>
      <button @click="jump(page-1)" aria-label="上一页">←</button>
      <button @click="show('toc')" aria-label="目录">{{String(page).padStart(2,'0')}} / {{pages.length}}</button>
      <button @click="jump(page+1)" v-if="page<pages.length" aria-label="下一页">→</button>
@@ -110,7 +112,7 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
   </template>
   <aside class="d-overlay" v-if="overlay" ref="sheet" tabindex="-1" @click.stop @wheel.stop @pointerdown.stop>
     <div class="d-actions">
-      <strong>{{overlay==='img' ? pictureTitle : '目录'}}</strong>
+      <strong><SlideText :text="overlay==='img' ? pictureTitle : '目录'" /></strong>
       <template v-if="overlay==='img'">
        <button aria-label="缩小" @click="zoom=Math.max(1,zoom-.5)">−</button><button aria-label="还原大小" @click="zoom=1">{{zoom*100}}%</button>
        <button aria-label="放大" @click="zoom=Math.min(zoom+.5,7)">＋</button>
@@ -118,11 +120,11 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
       <button class="d-close" @click="overlay=''">关闭　×</button>
     </div>
     <section v-if="overlay==='img'" class="d-picture" :key="pic">
-      <img :src="src(pic)" :alt="pictureTitle" :style="{width:(zoom*100)+'%',height:(zoom*100)+'%'}" @click="zoom=zoom>1?1:2.5"/>
+      <img :src="src(pic)" :alt="plainText(pictureTitle)" :style="{width:(zoom*100)+'%',height:(zoom*100)+'%'}" @click="zoom=zoom>1?1:2.5"/>
     </section>
     <section v-if="overlay==='toc'" class="d-all">
-      <nav><button v-for="s in chapters" @click="jump(s.page)" :key="s.page">{{s.section}}</button></nav>
-      <div class="d-list"><button v-for="(s,i) in pages" :key="i" @click="jump(i+1)" :class="{gold:i===page-1}"><span>{{String(i+1).padStart(2,'0')}}</span> {{s.title}}</button></div>
+      <nav><button v-for="s in chapters" @click="jump(s.page)" :key="s.page"><SlideText :text="s.section" label-only /></button></nav>
+      <div class="d-list"><button v-for="(s,i) in pages" :key="i" @click="jump(i+1)" :class="{gold:i===page-1}"><span>{{String(i+1).padStart(2,'0')}}</span> <SlideText :text="s.title" label-only /></button></div>
     </section>
   </aside>
 </article>

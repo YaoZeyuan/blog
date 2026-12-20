@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SlideText } from '../lib/paragraphMarkdown.js'
 import { computed, useId } from 'vue'
 
 interface ChatContent {
@@ -85,7 +86,7 @@ function arrow(active: boolean) {
         <template v-for="(stage, index) in chat.stages" :key="stage">
           <div class="chat-stage" :class="{ current: chatStep === index, reached: chatStep > index }">
             <span class="stage-dot" />
-            <span>{{ stage }}</span>
+            <span><SlideText :text="stage" /></span>
           </div>
           <span v-if="index < chat.stages.length - 1" class="stage-arrow" :class="{ reached: chatStep > index }">→</span>
         </template>
@@ -93,21 +94,21 @@ function arrow(active: boolean) {
 
       <div class="chat-dialog">
         <div class="chat-message question" :class="{ draft: chatStep === 0 }">
-          <span class="message-meta">{{ chatStep === 0 ? chat.inputMeta : chat.sentMeta }}</span>
-          <div class="message-text">{{ chat.question }}</div>
+          <span class="message-meta"><SlideText :text="chatStep === 0 ? chat.inputMeta : chat.sentMeta" /></span>
+          <div class="message-text"><SlideText :text="chat.question" /></div>
           <span v-if="chatStep === 0" class="enter-key">↵ Enter</span>
         </div>
         <div v-if="chatStep >= 2" class="chat-message answer" :class="{ pending: chatStep === 2 }">
-          <span class="message-meta">{{ chatStep === 3 ? chat.replyMeta : chat.processingMeta }}</span>
+          <span class="message-meta"><SlideText :text="chatStep === 3 ? chat.replyMeta : chat.processingMeta" /></span>
           <div v-if="chatStep === 2" class="waiting">
             <span class="typing-dots" aria-hidden="true"><i /><i /><i /></span>
-            <span>{{ chat.waitingReply }}</span>
+            <span><SlideText :text="chat.waitingReply" /></span>
           </div>
-          <div v-else class="message-text">{{ chat.replyText }}</div>
+          <div v-else class="message-text"><SlideText :text="chat.replyText" /></div>
         </div>
         <div v-else class="chat-placeholder">
           <span class="placeholder-line" />
-          {{ chatStep === 0 ? chat.waitingSend : chat.waitingModel }}
+          <SlideText :text="chatStep === 0 ? chat.waitingSend : chat.waitingModel" />
         </div>
       </div>
     </section>
@@ -130,38 +131,38 @@ function arrow(active: boolean) {
       </svg>
 
       <div class="flow-node loop-input" :class="{ active: loopStep === 0, visited: loopStep > 0 }">
-        <strong>{{ loop.input.title }}</strong>
-        <span>{{ loop.input.subtitle }}</span>
+        <strong><SlideText :text="loop.input.title" /></strong>
+        <span><SlideText :text="loop.input.subtitle" /></span>
       </div>
 
       <div class="flow-node loop-decision" :class="{ active: loopStep === 1 || loopStep === 4, visited: loopStep > 1 }">
-        <strong>{{ loop.decision.lines[0] }}<br>{{ loop.decision.lines[1] }}</strong>
-        <span>{{ loopStep >= 4 ? loop.decision.repeatLabel : loop.decision.firstLabel }}</span>
+        <strong><SlideText :text="loop.decision.lines[0]" /><br><SlideText :text="loop.decision.lines[1]" /></strong>
+        <span><SlideText :text="loopStep >= 4 ? loop.decision.repeatLabel : loop.decision.firstLabel" /></span>
       </div>
 
-      <div class="branch-label direct-branch" :class="{ selected: loopStep === 5 }">{{ loop.directBranch }}</div>
-      <div class="branch-label tool-branch" :class="{ selected: loopStep === 2 }">{{ loop.toolBranch }}</div>
+      <div class="branch-label direct-branch" :class="{ selected: loopStep === 5 }"><SlideText :text="loop.directBranch" /></div>
+      <div class="branch-label tool-branch" :class="{ selected: loopStep === 2 }"><SlideText :text="loop.toolBranch" /></div>
 
       <div class="flow-node loop-answer success" :class="{ active: loopStep === 5 }">
-        <strong>{{ loop.answer.title }}</strong>
+        <strong><SlideText :text="loop.answer.title" /></strong>
         <code>{{ loop.answer.code }}</code>
       </div>
 
       <div class="flow-node loop-tool action" :class="{ active: loopStep === 2, visited: loopStep > 2 }">
-        <strong>{{ loop.tool.title }}</strong>
+        <strong><SlideText :text="loop.tool.title" /></strong>
         <code>{{ loop.tool.code }}</code>
       </div>
 
       <div class="flow-node loop-feedback success" :class="{ active: loopStep === 3, visited: loopStep > 3 }">
-        <strong>{{ loop.feedback.title }}</strong>
-        <span>{{ loop.feedback.subtitle }}</span>
+        <strong><SlideText :text="loop.feedback.title" /></strong>
+        <span><SlideText :text="loop.feedback.subtitle" /></span>
       </div>
 
-      <div class="feedback-label" :class="{ selected: loopStep === 4 }" >{{ loop.feedbackLabel }}</div>
+      <div class="feedback-label" :class="{ selected: loopStep === 4 }" ><SlideText :text="loop.feedbackLabel" /></div>
 
       <div class="diagram-note">
-        <span class="note-text">{{ loop.notes[loopStep] }}</span>
-        <span class="caveat">{{ loop.caveat }}</span>
+        <span class="note-text"><SlideText :text="loop.notes[loopStep]" /></span>
+        <span class="caveat"><SlideText :text="loop.caveat" /></span>
       </div>
     </section>
 
@@ -183,44 +184,44 @@ function arrow(active: boolean) {
         <path class="scope-divider" d="M28 208 H1132" />
       </svg>
 
-      <div class="scope-label parent-label">{{ child.parentScope }}</div>
-      <div class="scope-label child-label">{{ child.childScope }} <span>{{ child.childScopeHint }}</span></div>
+      <div class="scope-label parent-label"><SlideText :text="child.parentScope" /></div>
+      <div class="scope-label child-label"><SlideText :text="child.childScope" /> <span><SlideText :text="child.childScopeHint" /></span></div>
 
       <div class="flow-node parent-agent" :class="{ visited: true, active: childStep === 0 }">
-        <strong>{{ child.parentTitle }}</strong>
+        <strong><SlideText :text="child.parentTitle" /></strong>
       </div>
 
       <div class="flow-node delegate-node action" :class="{ active: childStep === 0, visited: childStep > 0 }">
-        <strong>{{ child.delegate.title }}</strong>
+        <strong><SlideText :text="child.delegate.title" /></strong>
         <span class="code-label">{{ child.delegate.code }}</span>
       </div>
 
       <div class="flow-node returned-node success" :class="{ active: childStep === 4 }">
-        <strong>{{ child.returned.title }}</strong>
-        <span>{{ child.returned.subtitle }}</span>
+        <strong><SlideText :text="child.returned.title" /></strong>
+        <span><SlideText :text="child.returned.subtitle" /></span>
       </div>
 
       <div class="flow-node child-agent" :class="{ active: childStep === 1, visited: childStep > 1 }">
-        <strong>{{ child.child.title }}</strong>
-        <span>{{ child.child.subtitle }}</span>
+        <strong><SlideText :text="child.child.title" /></strong>
+        <span><SlideText :text="child.child.subtitle" /></span>
       </div>
 
       <div class="flow-node child-tool action" :class="{ active: childStep === 2, visited: childStep > 2 }">
-        <strong>{{ child.tool.title }}</strong>
+        <strong><SlideText :text="child.tool.title" /></strong>
         <code>{{ child.tool.code }}</code>
       </div>
 
       <div class="flow-node child-log success" :class="{ active: childStep === 3, visited: childStep > 3 }">
-        <strong>{{ child.log.title }}</strong>
-        <span>{{ child.log.subtitle }}</span>
+        <strong><SlideText :text="child.log.title" /></strong>
+        <span><SlideText :text="child.log.subtitle" /></span>
       </div>
 
-      <div class="link-label spawn-label" :class="{ selected: childStep === 1 }">{{ child.spawnLabel }}</div>
-      <div class="link-label return-label" :class="{ selected: childStep === 4 }">{{ child.returnLabel }}</div>
+      <div class="link-label spawn-label" :class="{ selected: childStep === 1 }"><SlideText :text="child.spawnLabel" /></div>
+      <div class="link-label return-label" :class="{ selected: childStep === 4 }"><SlideText :text="child.returnLabel" /></div>
 
       <div class="diagram-note child-note">
-        <span class="note-text">{{ child.notes[childStep] }}</span>
-        <span class="caveat">{{ child.caveat }}</span>
+        <span class="note-text"><SlideText :text="child.notes[childStep]" /></span>
+        <span class="caveat"><SlideText :text="child.caveat" /></span>
       </div>
     </section>
   </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SlideText, plainText } from '../lib/paragraphMarkdown.js'
 import { computed } from 'vue'
 
 type LogRow = {
@@ -118,12 +119,12 @@ const sequenceText = computed(() => {
           admitted: index < position && !!row.operation,
         }"
         :aria-current="index === position - 1 ? 'step' : undefined"
-        :aria-label="'回看事件 ' + row.seq + ' ' + row.detail"
+        :aria-label="'回看事件 ' + row.seq + ' ' + plainText(row.detail)"
         @click="emit('seek', index + 1)"
       >
         <span class="seq">#{{ row.seq }}</span>
         <span class="event-type">{{ row.type }}</span>
-        <span class="event-detail">{{ row.detail }}</span>
+        <span class="event-detail"><SlideText :text="row.detail" label-only /></span>
         <span class="event-operation" :class="{ yes: !!row.operation && index < position }">
           <template v-if="index < position">{{ row.operation === 'replace' ? 'replace' : row.operation === 'append' ? '✓' : '—' }}</template>
           <template v-else>·</template>
@@ -133,7 +134,7 @@ const sequenceText = computed(() => {
       <div v-if="isCompact && compaction" class="operation-note">
         <div :class="{ ready: summaryRecorded }">
           <span class="note-label">#{{ compaction.summaryRecord.seq }}</span>
-          <span>{{ compaction.summaryRecord.note }}</span>
+          <span><SlideText :text="compaction.summaryRecord.note" /></span>
         </div>
         <div :class="{ ready: replaced }">
           <span class="note-label">#{{ compaction.replacementSeq }}</span>
@@ -187,10 +188,10 @@ const sequenceText = computed(() => {
             >{{ seq }}</span>
           </div>
           <div class="compact-key">
-            <span class="key-item"><i class="key-retained"></i> {{ compaction.retainedLabel }}</span>
-            <span class="key-item" :class="{ 'key-marked': compactionStarted }"><i></i> {{ compaction.historyRange }}（{{ historyCount }} 个历史消息节点）</span>
+            <span class="key-item"><i class="key-retained"></i> <SlideText :text="compaction.retainedLabel" /></span>
+            <span class="key-item" :class="{ 'key-marked': compactionStarted }"><i></i> <SlideText :text="compaction.historyRange" />（{{ historyCount }} 个历史消息节点）</span>
           </div>
-          <p v-if="summaryRecorded && !replaced" class="summary-note">{{ compaction.summaryNote }}</p>
+          <p v-if="summaryRecorded && !replaced" class="summary-note"><SlideText :text="compaction.summaryNote" /></p>
         </div>
         <div v-else key="replacement" class="compact-after">
           <TransitionGroup name="surface-entry" tag="div" class="surface-list">
@@ -201,12 +202,12 @@ const sequenceText = computed(() => {
               :class="{ newest: activeRow?.seq === seq, replacement: seq === compaction.replacementSeq }"
             >
               <span class="seq">#{{ seq }}</span>
-              <span class="node-label">{{ labels.get(seq) }}</span>
+              <span class="node-label"><SlideText :text="labels.get(seq)" /></span>
             </div>
           </TransitionGroup>
           <div class="compression-note">
             <span class="compression-value">{{ historyCount }} → 1</span>
-            <span>{{ compaction.historyRetentionNote }}</span>
+            <span><SlideText :text="compaction.historyRetentionNote" /></span>
           </div>
         </div>
       </Transition>
@@ -218,7 +219,7 @@ const sequenceText = computed(() => {
           :class="{ newest: activeRow?.seq === seq, previous: initialSurface.some(entry => entry.seq === seq) }"
         >
           <span class="seq">#{{ seq }}</span>
-          <span class="node-label">{{ labels.get(seq) }}</span>
+          <span class="node-label"><SlideText :text="labels.get(seq)" /></span>
         </div>
       </TransitionGroup>
       <p v-if="!isCompact && surface.length === 0" class="empty-surface">等待第一条模型可见消息</p>

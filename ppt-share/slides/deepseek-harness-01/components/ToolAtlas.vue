@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SlideText } from '../lib/paragraphMarkdown.js'
 import { computed, ref, watch } from 'vue'
 import { toolCatalog, toolColumns, type ToolRecord } from '../lib/toolCatalog'
 
@@ -116,7 +117,7 @@ const results = computed(() => {
   <div class="atlas">
     <div v-if="mode === 'tools'" class="tools-mode">
       <div class="atlas-bar">
-        <span>{{ info.catalog?.caption }} · <b>{{ tools.length }}</b> 条记录</span>
+        <span><SlideText :text="info.catalog?.caption" /> · <b>{{ tools.length }}</b> 条记录</span>
         <span class="muted">点击一行查看工具详情</span>
         <nav class="pages" aria-label="工具表分页">
           <button v-for="index in pageCount" :key="index" :class="{ active: page === index - 1 }" @click="emit('seek', index - 1)">{{ index }}</button>
@@ -125,33 +126,33 @@ const results = computed(() => {
       <div class="table-wrap">
         <table class="tool-table">
           <colgroup><col style="width: 20%"><col style="width: 18%"><col style="width: 18%"><col style="width: 15%"><col style="width: 10%"><col style="width: 19%"></colgroup>
-          <thead><tr><th v-for="column in toolColumns" :key="column.key">{{ column.label }}</th></tr></thead>
+          <thead><tr><th v-for="column in toolColumns" :key="column.key"><SlideText :text="column.label" /></th></tr></thead>
           <tbody>
             <tr v-for="row in pageRows" :key="row.packageName" @click="selectedTool = row">
               <td v-for="column in toolColumns" :key="column.key" :class="{ toolname: column.key === 'modelTools', packagename: column.key === 'packageName' }">
                 <button v-if="column.key === 'packageName'" type="button" class="package-button" :aria-label="`展开 ${row.packageName}`" @click.stop="selectedTool = row"><span class="cell-text">{{ row[column.key] }}</span></button>
-                <span v-else class="cell-text">{{ row[column.key] }}</span>
+                <span v-else class="cell-text"><SlideText :text="row[column.key]" /></span>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="table-foot"><span>{{ page * pageSize + 1 }}–{{ Math.min((page + 1) * pageSize, tools.length) }} / {{ tools.length }}</span><a :href="info.catalog?.source.href" target="_blank" rel="noreferrer">{{ info.catalog?.source.label }}</a></div>
+      <div class="table-foot"><span>{{ page * pageSize + 1 }}–{{ Math.min((page + 1) * pageSize, tools.length) }} / {{ tools.length }}</span><a :href="info.catalog?.source.href" target="_blank" rel="noreferrer"><SlideText :text="info.catalog?.source.label" label-only /></a></div>
     </div>
 
     <div v-else-if="mode === 'search'" class="search-mode">
       <div class="search-controls">
         <div class="method-nav" aria-label="检索示意方法">
-          <button v-for="(method, index) in methods" :key="method.kind" :class="{ active: searchMode === index }" @click="emit('seek', index)">{{ method.label }}</button>
+          <button v-for="(method, index) in methods" :key="method.kind" :class="{ active: searchMode === index }" @click="emit('seek', index)"><SlideText :text="method.label" label-only /></button>
         </div>
-        <p class="search-note">{{ searchNote }}</p>
+        <p class="search-note"><SlideText :text="searchNote" /></p>
         <label for="atlas-query">输入查询</label>
         <div class="query-field"><span>⌕</span><input id="atlas-query" v-model="query" type="text" maxlength="100" placeholder="输入工具名、描述或表达式" spellcheck="false" autocomplete="off"></div>
         <p v-if="queryError" class="query-error">{{ queryError }}</p>
         <button class="reset-query" @click="resetQuery">恢复示例</button>
         <div v-if="activeMethod" class="search-explain">
-          <strong>{{ activeMethod.label }}</strong>
-          <p>{{ activeMethod.explanation }}<template v-if="activeMethod.inlineExample"><code>{{ activeMethod.inlineExample }}</code>{{ activeMethod.afterExample }}</template></p>
+          <strong><SlideText :text="activeMethod.label" /></strong>
+          <p><SlideText :text="activeMethod.explanation" /><template v-if="activeMethod.inlineExample"><code>{{ activeMethod.inlineExample }}</code><SlideText :text="activeMethod.afterExample" /></template></p>
           <p class="dim">点击右侧结果查看工具详情。</p>
         </div>
       </div>
@@ -171,16 +172,16 @@ const results = computed(() => {
     </div>
 
     <div v-else-if="mode === 'plugins'" class="plugins-mode">
-      <div class="plugin-header"><span>{{ info.pluginTable?.headers.phenomenon }}</span><span>{{ info.pluginTable?.headers.module }}</span></div>
+      <div class="plugin-header"><span><SlideText :text="info.pluginTable?.headers.phenomenon" /></span><span><SlideText :text="info.pluginTable?.headers.module" /></span></div>
       <button v-for="(row, index) in plugins" :key="row.module" type="button" class="plugin-row" :class="{ selected: pluginIndex === index, previous: pluginIndex > index }" @click="emit('seek', index)">
-        <span class="plugin-phenomenon">{{ row.phenomenon }}</span><span class="connector" aria-hidden="true"></span><span class="plugin-name">{{ row.module }}</span>
+        <span class="plugin-phenomenon"><SlideText :text="row.phenomenon" label-only /></span><span class="connector" aria-hidden="true"></span><span class="plugin-name"><SlideText :text="row.module" label-only /></span>
       </button>
     </div>
 
     <div v-if="selectedTool" class="detail-scrim" @click.self="selectedTool = null">
       <section class="detail" role="dialog" aria-label="工具详情" @keydown.esc="selectedTool = null">
         <div class="detail-head"><div><strong>{{ selectedTool.packageName }}</strong><p>工具详情</p></div><button type="button" @click="selectedTool = null" aria-label="关闭工具详情">×</button></div>
-        <dl><template v-for="column in toolColumns" :key="column.key"><dt>{{ column.label }}</dt><dd>{{ selectedTool[column.key] }}</dd></template></dl>
+        <dl><template v-for="column in toolColumns" :key="column.key"><dt><SlideText :text="column.label" /></dt><dd><SlideText :text="selectedTool[column.key]" /></dd></template></dl>
       </section>
     </div>
   </div>

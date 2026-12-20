@@ -1,4 +1,5 @@
 <script setup>
+import { SlideText, plainText } from '../lib/paragraphMarkdown.js'
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -18,56 +19,56 @@ const current = computed(() => props.info.steps?.[n.value])
       <div class="stack levels">
         <button v-for="(item, i) in info.levels" :key="item.level" class="rule" :class="{sel: n === i}"
           :aria-pressed="n === i" @click="emit('seek', i)">
-          <b>{{ item.level }}</b>{{ item.label }}
+          <b><SlideText :text="item.level" label-only /></b><SlideText :text="item.label" label-only />
         </button>
       </div>
       <div :key="n" class="stack level-detail">
-        <p class="sky big">{{ info.levels[n].highlight }}</p>
-        <p class="copy">{{ info.levels[n].explanation }}</p>
+        <p class="sky big"><SlideText :text="info.levels[n].highlight" /></p>
+        <p class="copy"><SlideText :text="info.levels[n].explanation" /></p>
       </div>
     </div>
 
     <div v-else-if="view === 'feature'" class="feature" :class="{wide: info.wide}">
       <div :key="n" class="feature-copy">
-        <p v-for="text in current.paragraphs" :key="text">{{ text }}</p>
+        <p v-for="text in current.paragraphs" :key="text"><SlideText :text="text" /></p>
       </div>
-      <button class="art" @click="emit('show', info.image)"><img :src="src(info.image)" :alt="info.title"/></button>
+      <button class="art" @click="emit('show', info.image)"><img :src="src(info.image)" :alt="plainText(info.title)"/></button>
     </div>
 
     <div v-else-if="view === 'depth'" class="stack depth">
-      <p class="gold lead">{{ info.lead }}</p>
-      <p :key="n" class="copy">{{ current.text }}</p>
+      <p class="gold lead"><SlideText :text="info.lead" /></p>
+      <p :key="n" class="copy"><SlideText :text="current.text" /></p>
       <button v-if="current.image" class="art" @click="emit('show', current.image)">
-        <img :src="src(current.image)" :alt="info.title"/>
+        <img :src="src(current.image)" :alt="plainText(info.title)"/>
       </button>
-      <p v-if="current.summary" class="muted">{{ current.summary }}</p>
+      <p v-if="current.summary" class="muted"><SlideText :text="current.summary" /></p>
     </div>
 
     <div v-else-if="view === 'gallery'" class="gallery" :class="{single: info.figures.length === 1}">
       <div v-for="figure in info.figures" :key="figure.image">
-        <p v-if="figure.label">{{ figure.label }}</p>
+        <p v-if="figure.label"><SlideText :text="figure.label" /></p>
         <button class="art" @click="emit('show', figure.image)">
-          <img :src="src(figure.image)" :alt="figure.label || info.title"/>
+          <img :src="src(figure.image)" :alt="plainText(figure.label || info.title)"/>
         </button>
       </div>
     </div>
 
     <div v-else-if="view === 'choice'" class="stack">
-      <p class="lead">{{ info.lead }}</p>
-      <p class="copy">{{ info.context }}</p>
+      <p class="lead"><SlideText :text="info.lead" /></p>
+      <p class="copy"><SlideText :text="info.context" /></p>
       <div class="duo">
         <button v-for="(choice, i) in info.choices" :key="choice.label" :class="{selected: n === i+1}" @click="emit('seek', i+1)">
-          <b class="big">{{ choice.label }}</b>
-          <p v-if="n >= i+1">{{ choice.explanation }}</p>
+          <b class="big"><SlideText :text="choice.label" label-only /></b>
+          <p v-if="n >= i+1"><SlideText :text="choice.explanation" label-only /></p>
         </button>
       </div>
     </div>
 
     <div v-else-if="view === 'calls'" class="feature">
       <div class="stack">
-        <p class="copy">{{ info.summary }}</p>
+        <p class="copy"><SlideText :text="info.summary" /></p>
         <button v-for="(tool, i) in info.tools" :key="tool" class="rule" :class="{sel: n === i+1}" @click="emit('seek', i+1)">
-          <b>0{{ i+1 }}</b>{{ tool }}
+          <b>0{{ i+1 }}</b><SlideText :text="tool" label-only />
         </button>
       </div>
       <button class="art" @click="emit('show', info.image)"><img :src="src(info.image)" alt="工具调用"/></button>
@@ -76,105 +77,105 @@ const current = computed(() => props.info.steps?.[n.value])
     <div v-else-if="view === 'raw' || view === 'invoke'" :class="view === 'raw' ? 'raw' : 'stack invoke'">
       <nav>
         <button v-for="(tab, i) in info.tabs" :key="tab.label" :class="{sel: n === i}" @click="emit('seek', i)">
-          {{ tab.label }}
+          <SlideText :text="tab.label" label-only />
         </button>
       </nav>
       <pre :key="n" @wheel.stop>{{ info.tabs[n].content }}</pre>
-      <p v-if="info.tabs[n].caption" class="muted">{{ info.tabs[n].caption }}</p>
+      <p v-if="info.tabs[n].caption" class="muted"><SlideText :text="info.tabs[n].caption" /></p>
     </div>
 
     <div v-else-if="view === 'beat'" :key="n" class="stack">
-      <p class="big" :class="{gold: current.accent}">{{ current.heading }}</p>
-      <p v-for="detail in current.details" :key="detail" class="copy muted">{{ detail }}</p>
+      <p class="big" :class="{gold: current.accent}"><SlideText :text="current.heading" /></p>
+      <p v-for="detail in current.details" :key="detail" class="copy muted"><SlideText :text="detail" /></p>
     </div>
 
     <div v-else-if="view === 'issues'" class="stack issues">
       <button v-for="(item, i) in info.questions" :key="item.question" class="rule" :class="{sel: n === i}" @click="emit('seek', i)">
-        <span>{{ item.question }}</span>
-        <span v-show="n === i" class="reply">{{ item.answers.join('　') }}</span>
+        <span><SlideText :text="item.question" label-only /></span>
+        <span v-show="n === i" class="reply"><SlideText :text="item.answers.join('　')" label-only /></span>
       </button>
     </div>
 
     <div v-else-if="view === 'chapter'" class="stack chapter">
-      <p v-if="info.intro" class="copy">{{ info.intro }}</p>
-      <p v-if="info.context" class="muted">{{ info.context }}</p>
+      <p v-if="info.intro" class="copy"><SlideText :text="info.intro" /></p>
+      <p v-if="info.context" class="muted"><SlideText :text="info.context" /></p>
       <button v-for="(item, i) in info.items" :key="item" class="rule" :class="{sel: i === n}" @click="emit('seek', i)">
-        <b>0{{ i+1 }}</b>{{ item }}
+        <b>0{{ i+1 }}</b><SlideText :text="item" label-only />
       </button>
-      <p v-if="info.summary" class="muted">{{ info.summary }}</p>
+      <p v-if="info.summary" class="muted"><SlideText :text="info.summary" /></p>
     </div>
 
     <div v-else-if="view === 'memory'" class="feature">
       <div class="stack">
-        <p class="sky">{{ info.label }}</p>
-        <p class="lead">{{ info.heading }}</p>
-        <p v-if="n < 2" class="muted">{{ info.context }}</p>
-        <p v-for="detail in info.details" v-show="n > 0" :key="detail">{{ detail }}</p>
+        <p class="sky"><SlideText :text="info.label" /></p>
+        <p class="lead"><SlideText :text="info.heading" /></p>
+        <p v-if="n < 2" class="muted"><SlideText :text="info.context" /></p>
+        <p v-for="detail in info.details" v-show="n > 0" :key="detail"><SlideText :text="detail" /></p>
       </div>
       <div v-if="n === 2" class="stack">
-        <p>{{ info.explanation }}</p>
+        <p><SlideText :text="info.explanation" /></p>
         <button class="art" style="height:275px" @click="emit('show', info.image)">
-          <img :src="src(info.image)" :alt="info.alt"/>
+          <img :src="src(info.image)" :alt="plainText(info.alt)"/>
         </button>
       </div>
-      <p v-else class="big gold">{{ info.limit }}</p>
+      <p v-else class="big gold"><SlideText :text="info.limit" /></p>
     </div>
 
     <div v-else-if="view === 'benchmark'" class="stack bench">
-      <p class="copy">{{ info.description }}</p>
+      <p class="copy"><SlideText :text="info.description" /></p>
       <div class="benchrow muted">
-        <span></span><span v-for="column in info.columns" :key="column">{{ column }}</span>
+        <span></span><span v-for="column in info.columns" :key="column"><SlideText :text="column" /></span>
       </div>
       <div v-for="(model, i) in info.models" :key="model.name" class="benchrow" :class="{dim: i > n}">
-        <button @click="emit('seek', i)">{{ model.name }}</button>
+        <button @click="emit('seek', i)"><SlideText :text="model.name" label-only /></button>
         <div v-for="(count, j) in [model.badCases, model.logicErrors]" :key="j">
           <i :style="{width:(i>n ? 0 : count*3.2)+'px',background:j===0 ? 'var(--sky)' : 'var(--gold)'}"></i>{{ count }}
         </div>
       </div>
-      <p v-if="n === info.models.length-1" class="green">{{ info.conclusion }}</p>
+      <p v-if="n === info.models.length-1" class="green"><SlideText :text="info.conclusion" /></p>
     </div>
 
     <div v-else-if="view === 'quote'" class="stack">
-      <p v-for="text in info.paragraphs" :key="text" :class="text.length<60 ? 'big' : 'lead'">{{ text }}</p>
+      <p v-for="text in info.paragraphs" :key="text" :class="plainText(text).length<60 ? 'big' : 'lead'"><SlideText :text="text" /></p>
       <div v-if="info.links" class="links-small">
-        <a v-for="link in info.links" :key="link.label" :href="link.url" target="_blank" rel="noreferrer">{{ link.label }}</a>
+        <a v-for="link in info.links" :key="link.label" :href="link.url" target="_blank" rel="noreferrer"><SlideText :text="link.label" label-only /></a>
       </div>
     </div>
 
     <div v-else-if="view === 'goals'" class="stack">
       <div class="duo">
         <button v-for="(goal, i) in info.goals" :key="goal.label" :class="{selected: n === i}" @click="emit('seek', i)">
-          <b class="big">{{ goal.label }}</b>
-          <p>{{ goal.explanation }}</p>
+          <b class="big"><SlideText :text="goal.label" label-only /></b>
+          <p><SlideText :text="goal.explanation" label-only /></p>
         </button>
       </div>
-      <p v-if="n === info.goals.length" class="gold lead">{{ info.conclusion }}</p>
-      <p v-else>{{ info.context }}</p>
+      <p v-if="n === info.goals.length" class="gold lead"><SlideText :text="info.conclusion" /></p>
+      <p v-else><SlideText :text="info.context" /></p>
     </div>
 
     <div v-else-if="view === 'terms'" class="stack terms">
       <button v-for="(row, i) in info.terms" :key="row.term" class="rule" :class="{sel: n === i}" @click="emit('seek', i)">
-        <span>{{ row.term }}</span><span>{{ row.definition }}</span>
+        <span><SlideText :text="row.term" label-only /></span><span><SlideText :text="row.definition" label-only /></span>
       </button>
-      <p :key="n" class="muted">{{ info.terms[n].detail }}</p>
+      <p :key="n" class="muted"><SlideText :text="info.terms[n].detail" /></p>
     </div>
 
     <div v-else-if="view === 'code'" class="stack">
       <template v-if="n === 0">
-        <p class="lead">{{ info.caption }}</p>
+        <p class="lead"><SlideText :text="info.caption" /></p>
         <pre class="code">{{ info.code }}</pre>
       </template>
       <div v-else class="prompt" @wheel.stop>{{ info.prompt }}</div>
     </div>
 
     <div v-else-if="view === 'recap'" class="stack">
-      <button v-for="(text, i) in info.items" :key="text" class="rule line" :class="{sel: i === n}" @click="emit('seek', i)">{{ text }}</button>
+      <button v-for="(text, i) in info.items" :key="text" class="rule line" :class="{sel: i === n}" @click="emit('seek', i)"><SlideText :text="text" label-only /></button>
     </div>
 
     <div v-else-if="view === 'whatis'" class="stack">
-      <p class="lead">{{ info.lead }}</p>
+      <p class="lead"><SlideText :text="info.lead" /></p>
       <button v-for="(item, i) in info.examples" :key="item.question" class="rule" :class="{sel: n === i}" @click="emit('seek', i)">
-        <span style="width:520px">{{ item.question }}</span><span>{{ item.tool }}</span>
+        <span style="width:520px"><SlideText :text="item.question" label-only /></span><span><SlideText :text="item.tool" label-only /></span>
       </button>
       <pre :key="n" class="code-tiny">{{ info.examples[n].arguments }}</pre>
     </div>
@@ -182,45 +183,45 @@ const current = computed(() => props.info.steps?.[n.value])
     <div v-else-if="view === 'references'" class="references">
       <a v-for="link in info.links" :key="link.label" :href="link.url" :class="{illustrated:link.cover}" target="_blank" rel="noreferrer">
         <img v-if="link.cover" :src="src(link.cover)" alt=""/>
-        <span>{{ link.label }}<i aria-hidden="true">↗</i></span>
+        <span><SlideText :text="link.label" label-only /><i aria-hidden="true">↗</i></span>
       </a>
     </div>
 
     <div v-else-if="view === 'links'" class="links">
       <div class="stack">
-        <strong v-if="info.hero" class="gold lead">{{ info.hero }}</strong>
+        <strong v-if="info.hero" class="gold lead"><SlideText :text="info.hero" /></strong>
         <a v-for="link in info.links" :key="link.label" :href="link.url" target="_blank" rel="noreferrer">
-          <span>{{ link.label }}</span><i>↗</i>
+          <span><SlideText :text="link.label" label-only /></span><i>↗</i>
         </a>
       </div>
     </div>
 
     <div v-else-if="view === 'modules'" class="stack modules">
       <button v-for="(group, i) in info.groups" :key="i" class="rule" :class="{sel: n === i}" @click="emit('seek', i)">
-        <span v-for="item in group" :key="item">{{ item }}</span>
+        <span v-for="item in group" :key="item"><SlideText :text="item" label-only /></span>
       </button>
     </div>
 
     <div v-else-if="view === 'compare'" class="compare">
       <div v-for="(example, i) in info.examples" :key="example.label" :class="{dim: n !== i}" @click="emit('seek', i)">
-        <p :class="{gold: n === i}">{{ example.label }}</p>
+        <p :class="{gold: n === i}"><SlideText :text="example.label" /></p>
         <pre><span v-for="(line, j) in example.code.split('\n')" :key="j" :class="{green: i && n && /await/.test(line) && !line.includes('llm.generate')}">{{ line }}</span></pre>
       </div>
     </div>
 
     <div v-else-if="view === 'answer'" class="stack">
-      <p class="lead">{{ info.question }}</p>
-      <p v-if="n" class="big gold" style="font-size:38px">{{ info.answer }}</p>
+      <p class="lead"><SlideText :text="info.question" /></p>
+      <p v-if="n" class="big gold" style="font-size:38px"><SlideText :text="info.answer" /></p>
     </div>
 
     <div v-else-if="view === 'closing'" class="stack">
       <div class="duo">
         <div v-for="topic in info.topics" :key="topic.heading">
-          <b class="lead sky">{{ topic.heading }}</b>
-          <p v-for="item in topic.items" :key="item">{{ item }}</p>
+          <b class="lead sky"><SlideText :text="topic.heading" /></b>
+          <p v-for="item in topic.items" :key="item"><SlideText :text="item" /></p>
         </div>
       </div>
-      <p class="lead">{{ info.conclusion }}</p>
+      <p class="lead"><SlideText :text="info.conclusion" /></p>
     </div>
   </div>
 </template>

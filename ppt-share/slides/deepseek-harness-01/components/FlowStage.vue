@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SlideText } from '../lib/paragraphMarkdown.js'
 import { computed, useId } from 'vue'
 
 interface DiagramLabel {
@@ -218,14 +219,14 @@ function seekStage(node: DiagramLayout) {
 
     <template v-if="mode === 'cycle' || (mode === 'expand' && current === 0)">
       <div class="cycle-caption">
-        <button v-if="mode === 'expand'" type="button" class="cycle-expand" @click.stop="emit('seek', 1)">{{ diagram.cycleCaption }}</button>
-        <strong v-else>{{ diagram.cycleCaption }}</strong>
-        <span>{{ diagram.cycleDescription }}</span>
+        <button v-if="mode === 'expand'" type="button" class="cycle-expand" @click.stop="emit('seek', 1)"><SlideText :text="diagram.cycleCaption" label-only /></button>
+        <strong v-else><SlideText :text="diagram.cycleCaption" /></strong>
+        <span><SlideText :text="diagram.cycleDescription" /></span>
       </div>
     </template>
 
     <div v-if="mode === 'expand' && current === 1" class="cordis-realm">
-      <span>{{ diagram.realmLabel }}</span>
+      <span><SlideText :text="diagram.realmLabel" /></span>
     </div>
 
     <button
@@ -240,22 +241,22 @@ function seekStage(node: DiagramLayout) {
       :style="{ left: node.x + 'px', top: node.y + 'px', width: node.w + 'px', height: node.h + 'px' }"
       @click.stop="seekStage(node)"
     >
-      <strong>{{ node.title }}</strong>
-      <span v-if="node.subtitle" :class="{ 'sequence-text': node.sequence }">{{ node.subtitle }}</span>
+      <strong><SlideText :text="node.title" label-only /></strong>
+      <span v-if="node.subtitle" :class="{ 'sequence-text': node.sequence }"><SlideText :text="node.subtitle" label-only /></span>
     </button>
 
     <template v-if="mode === 'projection'">
-      <div class="log-source-label" :class="{ accent: current === 2 }">{{ diagram.logSourceLabel }}</div>
-      <div class="diagram-note">{{ projectionNote }}</div>
+      <div class="log-source-label" :class="{ accent: current === 2 }"><SlideText :text="diagram.logSourceLabel" /></div>
+      <div class="diagram-note"><SlideText :text="projectionNote" /></div>
     </template>
 
     <template v-if="mode === 'toolflow' && toolFlow">
       <div class="tool-explanation">
-        <h3>{{ toolNote }}</h3>
+        <h3><SlideText :text="toolNote" /></h3>
 
         <div v-if="current === 0" class="tool-details">
           <div class="tool-identity">
-            <span class="detail-kicker">{{ toolFlow.schemaKicker }}</span>
+            <span class="detail-kicker"><SlideText :text="toolFlow.schemaKicker" /></span>
             <strong>{{ toolFlow.name }}</strong>
           </div>
           <div class="definition-lines">
@@ -266,7 +267,7 @@ function seekStage(node: DiagramLayout) {
 
         <div v-else-if="current === 1" class="tool-details">
           <div class="tool-identity">
-            <span class="detail-kicker">{{ toolFlow.callKicker }}</span>
+            <span class="detail-kicker"><SlideText :text="toolFlow.callKicker" /></span>
             <strong>{{ toolFlow.name }}</strong>
             <span class="record-id">{{ toolFlow.callRecord }}</span>
           </div>
@@ -281,12 +282,12 @@ function seekStage(node: DiagramLayout) {
           <template v-for="(item, index) in toolFlow.resultStages" :key="item.title">
             <span v-if="index > 0" class="result-arrow">→</span>
             <div class="tool-result-item">
-              <span class="detail-kicker">{{ item.kicker }}</span>
-              <strong>{{ item.title }}</strong>
+              <span class="detail-kicker"><SlideText :text="item.kicker" /></span>
+              <strong><SlideText :text="item.title" /></strong>
               <span v-if="item.record" class="record-id">{{ item.record }}</span>
             </div>
           </template>
-          <span class="result-caption">{{ toolFlow.resultCaption }}</span>
+          <span class="result-caption"><SlideText :text="toolFlow.resultCaption" /></span>
         </div>
       </div>
     </template>
