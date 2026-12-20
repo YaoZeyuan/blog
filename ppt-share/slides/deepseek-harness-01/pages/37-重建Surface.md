@@ -35,14 +35,49 @@ replay:
 ```
 
 <!--
-DSH重启后，可以根据原始日志，重建出surface 只要事件日志相同，就可以建出相同的 Surface 顺序
+而DSH重启后，可以根据原始日志，重建出surface。只要事件日志相同，就可以建出相同的 Surface 顺序
 
-// 简化后的重建逻辑 const surface = [] for (const event of eventLog) { const operation = event.surfaceOp if (!operation) { continue } if (operation === 'append') { surface.push(event.seq) } if (operation.op === 'replace') { const start = surface.indexOf(operation.startSeq) const end = surface.indexOf(operation.endSeq) surface.splice(start, end - start + 1, event.seq) } }
 
-flowchart TD A["Agent Loop
-正常对话"] --&gt;|append| D B["Compaction
-上下文压缩"] --&gt;|replace| D C["Tool Result Pruner
-工具结果裁剪"] --&gt;|replace| D D["Session Event Log
-持久化事件及操作"] D --&gt; E["SurfaceManager"] E --&gt; F["Session Surface
-当前有效的消息顺序"] F --&gt; G["deriveMessages()"] G --&gt; H["Message[]"] H --&gt; I["组装下一次模型请求"]
+```ts
+// 简化后的重建逻辑
+const surface = []
+
+for (const event of eventLog) {
+    const operation = event.surfaceOp
+
+    if (!operation) {
+        continue
+    }
+
+    if (operation === 'append') {
+        surface.push(event.seq)
+    }
+
+    if (operation.op === 'replace') {
+        const start = surface.indexOf(operation.startSeq)
+        const end = surface.indexOf(operation.endSeq)
+
+        surface.splice(start, end - start + 1, event.seq)
+    }
+}
+```
+
+```mermaid
+flowchart TD
+    A["Agent Loop<br/>正常对话"] --\>|append| D
+    B["Compaction<br/>上下文压缩"] --\>|replace| D
+    C["Tool Result Pruner<br/>工具结果裁剪"] --\>|replace| D
+
+    D["Session Event Log<br/>持久化事件及操作"]
+
+    D --\> E["SurfaceManager"]
+
+    E --\> F["Session Surface<br/>当前有效的消息顺序"]
+
+    F --\> G["deriveMessages()"]
+
+    G --\> H["Message[]"]
+
+    H --\> I["组装下一次模型请求"]
+```
 -->
