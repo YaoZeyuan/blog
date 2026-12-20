@@ -54,7 +54,9 @@ const points = [
           >{{ info.originalTitle }} ↗</a
         >
       </div>
-      <p class="note">Gemini Neon 4 只是模型名称，换成Deepseek/GLM/Qwen也行</p>
+      <p class="note">
+        注: Gemini Neon 4 只是模型名称，换成Deepseek/GLM/Qwen也行
+      </p>
     </div>
     <div class="orbit">
       <svg viewBox="0 0 500 490" aria-hidden="true">
