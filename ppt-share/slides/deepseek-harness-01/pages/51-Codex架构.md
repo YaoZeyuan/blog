@@ -1,6 +1,6 @@
 ```yaml
 layout: talk
-title: Codex
+title: "Codex: Agent Loop模型"
 section: 插件体系
 view: gallery
 clicks: 0

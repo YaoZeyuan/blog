@@ -1,6 +1,6 @@
 ```yaml
 layout: talk
-title: Claude Code
+title: "Claude Code: Agent Loop模型"
 section: 插件体系
 view: gallery
 clicks: 0

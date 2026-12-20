@@ -207,6 +207,10 @@ src: ./pages/49-工具搜索演示.md
 ---
 
 ---
+src: ./pages/49a-插件体系.md
+---
+
+---
 src: ./pages/50-Cordis与Harness.md
 ---
 

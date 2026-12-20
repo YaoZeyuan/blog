@@ -1,6 +1,6 @@
 ```yaml
 layout: talk
-title: "Cordis 插件: Harness的操作系统"
+title: "Agent Loop: 从完美模型到屎山代码"
 section: 插件体系
 view: expand
 clicks: 1
@@ -22,7 +22,7 @@ diagram:
     - title: DeepSeek / 其他模型适配器
   cycleCaption: Agent Loop
   cycleDescription: DeepSeek Harness · Codex · Claude Code
-  realmLabel: Cordis 插件运行时
+  realmLabel: 理论上的运行效果
 ```
 
 <!--

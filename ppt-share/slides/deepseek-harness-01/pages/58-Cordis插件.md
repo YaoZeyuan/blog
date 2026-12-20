@@ -1,6 +1,6 @@
 ```yaml
 layout: talk
-title: Cordis 插件
+title: Cordis 插件体系
 section: 插件体系
 view: feature
 clicks: 0
