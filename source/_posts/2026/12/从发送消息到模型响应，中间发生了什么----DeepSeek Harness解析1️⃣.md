@@ -12,7 +12,12 @@ mermaid: true
 
 大家好，今天和大家分享一个Agent开发中的经典问题：「打开DeepSeek Harness，当我们从发送消息到收到回复，这中间发生了什么」
 
-[查看交互版 PPT](/ppt-share/deepseek-harness-01/#/1)
+> 💬由于涉及大量动画展示，逐字稿效果一般，**强烈建议在在浏览器中打开链接直接查阅PPT**  
+> 💬由于涉及大量动画展示，逐字稿效果一般，**强烈建议在在浏览器中打开链接直接查阅PPT**  
+> 💬由于涉及大量动画展示，逐字稿效果一般，**强烈建议在在浏览器中打开链接直接查阅PPT**  
+
+https://www.yaozeyuan.online/ppt-share/deepseek-harness-01
+
 
 <!-- more -->
 
