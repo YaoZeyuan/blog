@@ -35,7 +35,7 @@ sourceExamples:
       - 回答 A
       - 用户 B
       - 回答 B
-    explanation: 表示这条摘要引用了哪些历史事件
+    explanation: 表示这条摘要涉及哪些日志事件
 ```
 
 <!--

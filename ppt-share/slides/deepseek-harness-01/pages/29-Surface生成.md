@@ -23,7 +23,7 @@ surfaceRows:
     operation: append
   - seq: 8
     type: user/message
-    detail: 你的原始问题
+    detail: 我们发出的原始提问
     operation: append
   - seq: 9
     type: user/message
@@ -58,7 +58,7 @@ initialSurface: []
 |    5 | 收件箱消费事件  | 消费用户输入         |      ❌       |
 |    6 | step/start      | 步骤开始             |      ❌       |
 |    7 | system/message  | 系统提示词           |      ✅       |
-|    8 | user/message    | 你的原始问题         |      ✅       |
+|    8 | user/message    | 我们发出的原始提问         |      ✅       |
 |    9 | user/message    | 运行环境信息         |      ✅       |
 |   10 | user/message    | Skill 列表           |      ✅       |
 |   11 | user/message    | 时间信息             |      ✅       |
