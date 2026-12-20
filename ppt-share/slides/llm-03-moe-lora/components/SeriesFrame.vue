@@ -35,7 +35,7 @@ const tone=v=>({'*':'gold','+':'green','~':'sky','!':'coral'})[String(value(v))[
 <template>
   <article class="lecture" :data-page="page" :data-step="s" @click.capture="release">
     <div v-if="page===1" class="series-cover">
-      <h1><span>大模型从训练到上线　<b class="gold">第三讲</b></span>MoE 选了谁，LoRA 又改了谁？</h1>
+      <h1><span>{{ meta.title.split('\u3000')[0] }}　<b class="gold">第三讲</b></span>MoE 选了谁，LoRA 又改了谁？</h1>
       <div class="route-map">专家路由　 /　 局部微调　 /　 矩阵的秩　 /　 参数成本</div>
     </div>
     <template v-else>

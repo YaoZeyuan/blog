@@ -39,7 +39,7 @@ const tone=v=>({'*':'gold','+':'green','~':'sky','!':'coral'})[String(value(v))[
 <template>
   <article class="lecture" :data-page="page" :data-step="s" @click.capture="release">
     <div v-if="page===1" class="series-cover">
-      <h1><span>大模型从训练到上线　<b class="gold">第五讲</b></span>第 4 轮损失最低，<br>为什么让第 2 轮上线试跑？</h1>
+      <h1><span>{{ meta.title.split('\u3000')[0] }}　<b class="gold">第五讲</b></span>第 4 轮损失最低，<br>为什么让第 2 轮上线试跑？</h1>
       <div class="route-map">评分规则　 /　 版本评审　 /　 请求计时　 /　 分段排查　 /　 停顿线索</div>
     </div>
     <template v-else>

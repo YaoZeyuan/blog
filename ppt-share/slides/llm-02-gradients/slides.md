@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 大模型从训练到上线　第二讲　一个 Loss，怎么改动这么多参数？
+title: '[Draft] 大模型从训练到上线　第二讲　一个 Loss，怎么改动这么多参数？'
 description: 上一讲的模型两次都答上海。今天先换成三个乘法，看看训练日志里单独一行 loss = 2 能告诉我们多少。
 date: '2026-12-18'
 aspectRatio: 16/9

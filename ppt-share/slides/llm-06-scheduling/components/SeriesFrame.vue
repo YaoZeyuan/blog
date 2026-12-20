@@ -38,7 +38,7 @@ const tone=v=>({'*':'gold','+':'green','~':'sky','!':'coral'})[String(value(v))[
 <template>
   <article class="lecture" :data-page="page" :data-step="s" @click.capture="release">
     <div v-if="page===1" class="series-cover">
-      <h1><span>大模型从训练到上线　<b class="gold">第六讲</b></span>一次 70 ms 的停顿，<br>值得把两张 GPU 分工吗？</h1>
+      <h1><span>{{ meta.title.split('\u3000')[0] }}　<b class="gold">第六讲</b></span>一次 70 ms 的停顿，<br>值得把两张 GPU 分工吗？</h1>
       <div class="route-map">停顿回放　 /　 推理状态　 /　 连续批处理　 /　 分块调度　 /　 两卡分工　 /　 上线决策</div>
     </div>
     <template v-else>

@@ -1,6 +1,6 @@
 ---
 theme: default
-title: 大模型从训练到上线　第三讲　MoE 选了谁，LoRA 又改了谁？
+title: '[Draft] 大模型从训练到上线　第三讲　MoE 选了谁，LoRA 又改了谁？'
 description: 把第二讲的乘法链换成带分支的网络。今天分别找出哪些运算执行了、梯度传到哪里、哪些参数能改。
 date: '2026-12-18'
 aspectRatio: 16/9

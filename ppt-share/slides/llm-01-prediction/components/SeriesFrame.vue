@@ -36,7 +36,7 @@ const tone=v=>({'*':'gold','+':'green','~':'sky','!':'coral'})[String(value(v))[
 <template>
   <article class="lecture" :data-page="page" :data-step="s" @click.capture="release">
     <div v-if="page===1" class="series-cover">
-      <h1><span>大模型从训练到上线　<b class="gold">第一讲</b></span>一个 8B 模型怎样接出“北京”？</h1>
+      <h1><span>{{ meta.title.split('\u3000')[0] }}　<b class="gold">第一讲</b></span>一个 8B 模型怎样接出“北京”？</h1>
       <div class="route-map">续写　 /　 训练全景　 /　 矩阵与输出　 /　 模型内部　 /　 训练与预测</div>
     </div>
     <template v-else>
