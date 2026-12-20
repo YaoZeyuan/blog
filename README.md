@@ -4,11 +4,12 @@
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm --dir ppt-share install --frozen-lockfile
-pnpm preview
+pnpm dev
 ```
 
-本地博客地址为 `http://localhost:4001/`，PPT 目录为 `/ppt-share/`。
+在博客根目录运行 `pnpm dev`，访问 `http://localhost:4001/`。开发模式跳过 PPT 构建。若 `public/ppt-share/` 中有上次构建的文件，仍可能看到旧版。
+
+首次预览 PPT 或构建完整站点前，运行 `pnpm --dir ppt-share install --frozen-lockfile`。需要在本地查看完整的 `/ppt-share/` 目录时，先停止 `pnpm dev`，再运行 `pnpm preview`，两者都使用 4001 端口。
 
 ### 添加 Slidev PPT
 
@@ -25,7 +26,7 @@ pnpm --dir ppt-share dev slides/how-to-win-poke-in-a-stock/slides.md
 pnpm build
 ```
 
-第一条命令用于实时预览某份 PPT。第二条命令将博客、PPT 和目录页生成到 `public/`。如果博客预览已启动，修改 PPT 后重启 `pnpm preview` 即可查看更新。
+第一条命令用于实时预览某份 PPT。第二条命令将博客、PPT 和目录页生成到 `public/`。修改 PPT 后，重启 `pnpm preview` 可查看更新后的完整目录。
 
 ### 调整分享顺序
 

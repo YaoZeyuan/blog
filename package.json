@@ -6,7 +6,7 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "preview": "hexo server -p 4001",
-    "dev": "pnpm run start",
+    "dev": "pnpm run preview --skip-ppt",
     "deploy": "pnpm run build && hexo deploy",
     "start": "pnpm run preview"
   },

@@ -3,7 +3,6 @@ const { cp, mkdtemp, readdir, readFile, rm } = require('node:fs/promises');
 const { createRequire } = require('node:module');
 const { dirname, join, posix } = require('node:path');
 const { promisify } = require('node:util');
-const { createBuildCache } = require('../ppt-share/build-cache.cjs');
 
 const run = promisify(execFile);
 const route = 'ppt-share';
@@ -58,6 +57,7 @@ async function readPinnedOrder() {
 }
 
 async function buildSlides() {
+  const { createBuildCache } = require('../ppt-share/build-cache.cjs');
   const pinned = await readPinnedOrder();
   const slidesDir = join(projectDir, 'slides');
   const entries = await readdir(slidesDir, { withFileTypes: true }).catch(error => {
@@ -137,4 +137,6 @@ async function buildSlides() {
   return routes;
 }
 
-hexo.extend.generator.register('ppt-share', buildSlides);
+if (!hexo.env.args.skipPpt) {
+  hexo.extend.generator.register('ppt-share', buildSlides);
+}
