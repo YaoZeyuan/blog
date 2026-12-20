@@ -1,6 +1,6 @@
 ---
 theme: default
-title: '从回车到响应，中间发生了什么 DeepSeek Harness解析1️⃣'
+title: '从敲下回车到AI响应，中间发生了什么——DeepSeek Harness解析1️⃣'
 aspectRatio: 16/9
 canvasWidth: 1280
 colorSchema: dark
@@ -22,11 +22,11 @@ clicks: 0
 <DshTalk :page="1" :step="$clicks" :active="$nav.currentSlideNo === 1" @seek="$nav.go(1, $event)" @jump="$nav.go($event)" />
 
 <!--
-大家好，今天和大家分享的是「从敲下回车到AI响应，中间发生了什么」，也是 DeepSeek Harness解析的第一部分
+大家好，今天和大家分享Agent开发中的经典问题：「当我们打开DeepSeek Harness，从发送消息到收到回复，这中间发生了什么」
 -->
 
 ---
-title: "我们有五层观察视角"
+title: "五层视角"
 layout: none
 clicks: 4
 ---
@@ -34,9 +34,7 @@ clicks: 4
 <DshTalk :page="2" :step="$clicks" :active="$nav.currentSlideNo === 2" @seek="$nav.go(2, $event)" @jump="$nav.go($event)" />
 
 <!--
-概要
 
-大家好，今天和大家分享Agent开发中的经典问题：「当我们打开DeepSeek Harness，从发送消息到收到回复，这中间发生了什么」
 
 我们有五层观察视角
 
