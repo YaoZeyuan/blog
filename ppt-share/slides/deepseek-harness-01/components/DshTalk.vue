@@ -1,7 +1,5 @@
 <script setup>
 import { ref, computed, watch, onBeforeUnmount, onMounted, nextTick } from 'vue'
-import pages from '../lib/pages.json'
-import lines from '../lib/manuscript.json'
 import trace from '../lib/trace.json'
 import LoopLab from './LoopLab.vue'
 import SurfaceLab from './SurfaceLab.vue'
@@ -11,31 +9,41 @@ import LessonBody from './LessonBody.vue'
 import FlowStage from './FlowStage.vue'
 import HistoryStage from './HistoryStage.vue'
 import '../style.css'
-const props=defineProps({page:Number,step:Number,active:{type:Boolean,default:true}})
+const props = defineProps({
+  pages: { type: Array, required: true },
+  page: { type: Number, required: true },
+  step: { type: Number, required: true },
+  active: { type: Boolean, default: true },
+})
 const emit=defineEmits(['seek','jump'])
-const pageInfo=computed(()=>pages[props.page-1])
+const pageInfo=computed(() => props.pages[props.page - 1])
 const v=computed(()=>pageInfo.value.view)
-const n=computed(()=>Math.max(0,Math.min(Number(props.step)||0,pageInfo.value.max)))
+const n=computed(()=>Math.max(0,Math.min(Number(props.step)||0,pageInfo.value.clicks)))
 const playing=ref(false), overlay=ref(''), zoom=ref(1), sheet=ref(), pic=ref(0)
 const base=import.meta.env.BASE_URL
 function src(i){return globalThis.__dshFigures?.[i] || base+'figures/'+i+'.png'}
-const pictureTitle=computed(()=>pageInfo.value.labels?.[pageInfo.value.images?.indexOf(pic.value)] || pageInfo.value.title)
-const chapters=computed(()=>pages.map((p,i)=>({...p,i})).filter((p,i)=>i===0||p.sec!==pages[i-1].sec||i===1))
+const pictureTitle = computed(() => pageInfo.value.figures?.find(figure => figure.image === pic.value)?.label || pageInfo.value.title)
+const chapters = computed(() => props.pages.flatMap((item, index) => {
+  if (item.view === 'cover') return []
+  const previous = props.pages[index - 1]
+  if (previous?.view !== 'cover' && previous?.section === item.section) return []
+  return [{ section: item.section, page: index + 1 }]
+}))
 const events=['ingest','results','compact'], tools=['tools','plugins','search'], loop=['loop','child','chat']
-const flow=['cycle','linear','projection','inject','replace','op','sources','rebuild','toolflow','expand']
+const flow=['cycle','linear','projection','toolflow','expand']
 const timing={ingest:1150,results:1350,compact:2200,track:1550,cycle:1600,replace:1900,loop:1900,rebuild:1700}
 let timer
 function pause(){ clearTimeout(timer); playing.value=false }
-function seek(i){pause();emit('seek',Math.max(0,Math.min(pageInfo.value.max,Number(i))))}
+function seek(i){pause();emit('seek',Math.max(0,Math.min(pageInfo.value.clicks,Number(i))))}
 function schedule(){
   clearTimeout(timer)
-  if(!playing.value || !props.active || n.value===pageInfo.value.max){pause();return}
+  if(!playing.value || !props.active || n.value===pageInfo.value.clicks){pause();return}
   timer=setTimeout(()=>emit('seek',n.value+1),timing[v.value]||2200)
 }
 function play(){
   if(playing.value){pause();return}
   playing.value=true
-  if(n.value===pageInfo.value.max)emit('seek',0)
+  if(n.value===pageInfo.value.clicks)emit('seek',0)
   else schedule()
 }
 function show(id){
@@ -61,39 +69,39 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
 <template>
 <article class="dsh" :data-page="page" :data-step="n" @click.capture="blur">
   <div class="d-cover" v-if="v==='cover'">
-    <div class="d-series">DeepSeek Harness <span>解析1️⃣</span></div>
-    <h1>从敲下回车到Agent响应，<br/>中间发生了什么</h1>
+    <div class="d-series">{{pageInfo.series}}</div>
+    <h1>{{pageInfo.heading}}</h1>
     <svg viewBox="0 0 495 530" width="495" height="530" aria-hidden="true">
       <defs><marker id="returnArrow" viewBox="0 0 10 10" refX="4.8" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#81c9ff"/></marker></defs>
       <path d="M418 70V298Q418 375 341 375H113" fill="none" stroke="#81c9ff" stroke-width="59" stroke-linejoin="round" marker-end="url(#returnArrow)"/>
       <path d="M418 70V298Q418 375 341 375H113" fill="none" stroke="#d7f4ff" stroke-width="4" stroke-dasharray="27 670" class="pulse"/>
       <g fill="#ffe278"><circle cx="418" cy="49" r="11"/><circle cx="418" cy="14" r="5"/></g>
     </svg>
-    <button class="begin" @click.stop="jump(2)">开始分享　→</button>
+    <button class="begin" @click.stop="jump(2)">{{pageInfo.startLabel}}</button>
   </div>
   <template v-else>
-   <header class="d-mast"><button @click.stop="show('toc')">DeepSeek Harness 解析1️⃣</button><span v-if="pageInfo.sec !== pageInfo.title">{{pageInfo.sec}}</span></header>
+   <header class="d-mast"><button @click.stop="show('toc')">{{pages[0].series}}</button><span v-if="pageInfo.section !== pageInfo.title">{{pageInfo.section}}</span></header>
    <h1 class="d-title" :style="{fontSize:pageInfo.title.length>30?'36px':pageInfo.title.length>24?'42px':'47px'}">{{pageInfo.title}}</h1>
    <div class="d-stage" @input="pause" @click="pause">
-    <LoopLab v-if="loop.includes(v)" :mode="v" :step="n" :lines="lines" @seek="seek"/>
-    <SurfaceLab v-else-if="events.includes(v)" :mode="v" :step="n" :nodes="trace.nodes" @seek="seek"/>
-    <ToolAtlas v-else-if="tools.includes(v)" :mode="v" :step="n" :lines="lines" @seek="seek"/>
-    <TraceReplay v-else-if="v==='track'" :timeline="trace.timeline" :step="n" @seek="seek"/>
-    <HistoryStage v-else-if="['inject','replace','op','sources','rebuild'].includes(v)" :mode="v" :step="n" :lines="lines" @seek="seek"/>
-    <FlowStage v-else-if="flow.includes(v)" :mode="v" :step="n" :lines="lines" @seek="seek"/>
-    <LessonBody v-else :info="pageInfo" :step="n" :lines="lines" :src="src" @show="show" @seek="seek"/>
+    <LoopLab v-if="loop.includes(v)" :mode="v" :step="n" :info="pageInfo" @seek="seek"/>
+    <SurfaceLab v-else-if="events.includes(v)" :mode="v" :step="n" :info="pageInfo" :nodes="trace.nodes" @seek="seek"/>
+    <ToolAtlas v-else-if="tools.includes(v)" :mode="v" :step="n" :info="pageInfo" @seek="seek"/>
+    <TraceReplay v-else-if="v==='track'" :info="pageInfo" :timeline="trace.timeline" :step="n" @seek="seek"/>
+    <HistoryStage v-else-if="['inject','replace','op','sources','rebuild'].includes(v)" :mode="v" :step="n" :info="pageInfo" @seek="seek"/>
+    <FlowStage v-else-if="flow.includes(v)" :mode="v" :step="n" :info="pageInfo" @seek="seek"/>
+    <LessonBody v-else :info="pageInfo" :step="n" :src="src" @show="show" @seek="seek"/>
    </div>
    <footer class="d-foot" @click.stop>
-     <template v-if="pageInfo.max">
-      <button class="gold" @click="play" :aria-label="playing?'暂停':n===pageInfo.max?'重播':'播放'">{{playing?'Ⅱ  暂停':n===pageInfo.max?'↻  重播':'▶  播放'}}</button>
+     <template v-if="pageInfo.clicks">
+      <button class="gold" @click="play" :aria-label="playing?'暂停':n===pageInfo.clicks?'重播':'播放'">{{playing?'Ⅱ  暂停':n===pageInfo.clicks?'↻  重播':'▶  播放'}}</button>
       <button class="chev" @click="seek(n-1)" :disabled="n===0" aria-label="上一步">‹</button>
-      <input type="range" aria-label="演示进度" min="0" :max="pageInfo.max" :value="n" @input="seek($event.target.value)" @change="$event.target.blur()" @keydown.stop />
-      <button class="chev" @click="seek(n+1)" :disabled="n===pageInfo.max" aria-label="下一步">›</button>
-      <span>{{n+1}} / {{pageInfo.max+1}}</span>
+      <input type="range" aria-label="演示进度" min="0" :max="pageInfo.clicks" :value="n" @input="seek($event.target.value)" @change="$event.target.blur()" @keydown.stop />
+      <button class="chev" @click="seek(n+1)" :disabled="n===pageInfo.clicks" aria-label="下一步">›</button>
+      <span>{{n+1}} / {{pageInfo.clicks+1}}</span>
      </template>
      <button v-else @click="show('toc')">目录</button>
      <span style="flex:1"></span>
-     <a v-if="pageInfo.credit" :href="lines[pageInfo.credit.line]" target="_blank" rel="noreferrer">{{pageInfo.credit.name}} ↗</a>
+     <a v-if="pageInfo.credit" :href="pageInfo.credit.url" target="_blank" rel="noreferrer">{{pageInfo.credit.name}} ↗</a>
      <button @click="jump(page-1)" aria-label="上一页">←</button>
      <button @click="show('toc')" aria-label="目录">{{String(page).padStart(2,'0')}} / {{pages.length}}</button>
      <button @click="jump(page+1)" v-if="page<pages.length" aria-label="下一页">→</button>
@@ -113,7 +121,7 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
       <img :src="src(pic)" :alt="pictureTitle" :style="{width:(zoom*100)+'%',height:(zoom*100)+'%'}" @click="zoom=zoom>1?1:2.5"/>
     </section>
     <section v-if="overlay==='toc'" class="d-all">
-      <nav><button v-for="s in chapters.slice(1)" @click="jump(s.i+1)" :key="s.i">{{s.sec}}</button></nav>
+      <nav><button v-for="s in chapters" @click="jump(s.page)" :key="s.page">{{s.section}}</button></nav>
       <div class="d-list"><button v-for="(s,i) in pages" :key="i" @click="jump(i+1)" :class="{gold:i===page-1}"><span>{{String(i+1).padStart(2,'0')}}</span> {{s.title}}</button></div>
     </section>
   </aside>

@@ -33,6 +33,13 @@ type ToolPair = {
 const props = defineProps<{
   timeline: readonly Row[]
   step: number
+  info: {
+    traceHighlight: {
+      tool: string
+      legend: string
+      note: string
+    }
+  }
 }>()
 
 const emit = defineEmits<{ (event: 'seek', step: number): void }>()
@@ -78,7 +85,7 @@ const steps = computed<TraceStep[]>(() => {
 const selectedIndex = computed(() => Math.max(0, Math.min(steps.value.length - 1, Math.floor(props.step))))
 const selected = computed(() => steps.value[selectedIndex.value])
 const turnTime = computed(() => Math.max(1, ...events.value.map(event => event.time)))
-const isWait = (step: TraceStep) => step.calls.some(call => call.tool === 'wait_agent')
+const isWait = (step: TraceStep) => step.calls.some(call => call.tool === props.info.traceHighlight.tool)
 
 const pairs = computed<ToolPair[]>(() => {
   const trace = selected.value
@@ -160,7 +167,7 @@ const ticks = computed(() => [0, .25, .5, .75, 1].map(fraction => ({
         class="step-button"
         :class="{ active: index === selectedIndex,'is-wait': isWait(item), past: index < selectedIndex }"
         :aria-current="index === selectedIndex ? 'step' : undefined"
-        :title="'Step ' + item.number + ' · ' + duration(item.duration) + (isWait(item) ? ' · wait_agent' : '')"
+        :title="'Step ' + item.number + ' · ' + duration(item.duration) + (isWait(item) ? ' · ' + info.traceHighlight.tool : '')"
         @click="emit('seek', index)"
       >
         {{ String(item.number).padStart(2, '0') }}
@@ -171,7 +178,7 @@ const ticks = computed(() => [0, .25, .5, .75, 1].map(fraction => ({
       <div class="distribution-heading">
         <span>实际耗时分布</span>
         <span v-if="selected" class="distribution-legend">
-          <span class="legend-swatch gold-swatch"></span> 含 wait_agent 的步骤
+          <span class="legend-swatch gold-swatch"></span> {{ info.traceHighlight.legend }}
           <span class="legend-swatch blue-swatch"></span> 当前步骤
         </span>
       </div>
@@ -219,7 +226,7 @@ const ticks = computed(() => [0, .25, .5, .75, 1].map(fraction => ({
             <span class="milestone-type">{{ event.type }}</span>
           </div>
         </div>
-        <div v-if="isWait(selected)" class="wait-note">本步骤包含 wait_agent 调用</div>
+        <div v-if="isWait(selected)" class="wait-note">{{ info.traceHighlight.note }}</div>
       </div>
       <div class="tool-side">
         <div class="tool-heading">
@@ -236,7 +243,7 @@ const ticks = computed(() => [0, .25, .5, .75, 1].map(fraction => ({
           tabindex="0"
           aria-label="工具调用及结果列表"
         >
-          <div v-for="pair in pairs" :key="pair.key" class="tool-pair" :class="{ 'wait-pair': pair.name === 'wait_agent' }">
+          <div v-for="pair in pairs" :key="pair.key" class="tool-pair" :class="{ 'wait-pair': pair.name === info.traceHighlight.tool }">
             <strong class="tool-name">{{ pair.name }}</strong>
             <div class="sequence-link">
               <span v-if="pair.call" class="call-seq">#{{ pair.call.seq }}</span>

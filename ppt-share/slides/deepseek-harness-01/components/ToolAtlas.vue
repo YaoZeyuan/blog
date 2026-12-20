@@ -1,43 +1,76 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { toolCatalog, toolColumns, type ToolRecord } from '../lib/toolCatalog'
 
-const props = defineProps<{ mode: string; step: number; lines: Record<string, string> }>()
-const emit = defineEmits<{ seek: [step: number] }>()
-
-function parseTable(raw?: string): string[][] {
-  if (!raw) return []
-  return raw.trim().replace(/^\|/, '').replace(/\|$/, '')
-    .split(/\|\s*\|/)
-    .map(row => row.split('|').map(cell => cell.trim()))
-    .filter(row => row.length > 1 && !row.every(cell => /^:?-+:?$/.test(cell)))
+interface SearchMethod {
+  kind: 'text' | 'regex' | 'bm25'
+  label: string
+  example: string
+  explanation: string
+  inlineExample?: string
+  afterExample?: string
 }
 
-const sourceTools = computed(() => parseTable(props.lines[322]))
-const toolHeaders = computed(() => sourceTools.value[0] ?? ['工具包', '模型可见名称', '依赖', '写入／影响', '随产品发布的别名', '部署说明'])
-const tools = computed(() => sourceTools.value.slice(1))
-const sourcePlugins = computed(() => parseTable(props.lines[371]))
-const plugins = computed(() => sourcePlugins.value.slice(1))
+interface PluginRow {
+  phenomenon: string
+  module: string
+}
+
+interface ToolAtlasInfo {
+  catalog?: {
+    caption: string
+    source: {
+      href: string
+      label: string
+    }
+  }
+  search?: {
+    note: string
+    methods: SearchMethod[]
+  }
+  pluginTable?: {
+    headers: {
+      phenomenon: string
+      module: string
+    }
+    rows: PluginRow[]
+  }
+}
+
+const props = defineProps<{ mode: string; step: number; info: ToolAtlasInfo }>()
+const emit = defineEmits<{ seek: [step: number] }>()
+
+const tools = toolCatalog
+const plugins = computed(() => props.info.pluginTable?.rows ?? [])
 const pageSize = 4
-const pageCount = computed(() => Math.max(1, Math.ceil(tools.value.length / pageSize)))
-const page = computed(() => Math.min(Math.max(0, props.step), pageCount.value - 1))
-const pageRows = computed(() => tools.value.slice(page.value * pageSize, (page.value + 1) * pageSize))
-const selectedTool = ref<string[] | null>(null)
+const pageCount = Math.max(1, Math.ceil(tools.length / pageSize))
+const page = computed(() => Math.min(Math.max(0, props.step), pageCount - 1))
+const pageRows = computed(() => tools.slice(page.value * pageSize, (page.value + 1) * pageSize))
+const selectedTool = ref<ToolRecord | null>(null)
 const pluginIndex = computed(() => Math.min(Math.max(0, props.step), Math.max(0, plugins.value.length - 1)))
 watch(() => [props.step, props.mode], () => { selectedTool.value = null })
 
-const methods = ['文字匹配', '正则匹配', 'BM25']
-const examples = ['读取', 'im_read|read_mcp|stagehand', 'PowerShell 执行 命令']
-const queries = ref([...examples])
-const searchMode = computed(() => Math.min(Math.max(0, props.step), methods.length - 1))
+const methods = computed(() => props.info.search?.methods ?? [])
+const queries = ref<string[]>([])
+watch(methods, (nextMethods) => {
+  queries.value = nextMethods.map(method => method.example)
+}, { immediate: true })
+const searchMode = computed(() => Math.min(Math.max(0, props.step), Math.max(0, methods.value.length - 1)))
+const activeMethod = computed(() => methods.value[searchMode.value])
+const searchNote = computed(() => props.info.search?.note.replace('{count}', String(tools.length)) ?? '')
 const query = computed({
-  get: () => queries.value[searchMode.value],
+  get: () => queries.value[searchMode.value] ?? '',
   set: (value: string) => { queries.value[searchMode.value] = value },
 })
 
-// The full text of each original row is the corpus for these illustrative search methods.
-const corpus = computed(() => tools.value.map(row => ({ row, text: row.join(' ') })))
+function resetQuery() {
+  query.value = activeMethod.value?.example ?? ''
+}
+
+// The full text of each tool record is the corpus for these illustrative search methods.
+const corpus = tools.map(row => ({ row, text: toolColumns.map(column => row[column.key]).join(' ') }))
 const queryError = computed(() => {
-  if (searchMode.value !== 1 || !query.value.trim()) return ''
+  if (activeMethod.value?.kind !== 'regex' || !query.value.trim()) return ''
   try { new RegExp(query.value, 'iu'); return '' } catch { return '正则表达式语法无效' }
 })
 
@@ -64,18 +97,18 @@ function bm25(text: string, documents: string[], termQuery: string): number {
 const results = computed(() => {
   const value = query.value.trim()
   if (!value || queryError.value) return []
-  if (searchMode.value === 1) {
+  if (activeMethod.value?.kind === 'regex') {
     const regex = new RegExp(value, 'iu')
-    return corpus.value.flatMap(({ row, text }) => regex.test(text) ? [{ row, score: null }] : [])
+    return corpus.flatMap(({ row, text }) => regex.test(text) ? [{ row, score: null }] : [])
   }
-  if (searchMode.value === 2) {
-    const documents = corpus.value.map(item => item.text)
-    return corpus.value.map(({ row, text }) => ({ row, score: bm25(text, documents, value) }))
+  if (activeMethod.value?.kind === 'bm25') {
+    const documents = corpus.map(item => item.text)
+    return corpus.map(({ row, text }) => ({ row, score: bm25(text, documents, value) }))
       .filter(item => item.score > 0)
       .sort((left, right) => right.score - left.score)
   }
   const terms = value.toLowerCase().split(/\s+/)
-  return corpus.value.flatMap(({ row, text }) => terms.every(term => text.toLowerCase().includes(term)) ? [{ row, score: null }] : [])
+  return corpus.flatMap(({ row, text }) => terms.every(term => text.toLowerCase().includes(term)) ? [{ row, score: null }] : [])
 })
 </script>
 
@@ -83,7 +116,7 @@ const results = computed(() => {
   <div class="atlas">
     <div v-if="mode === 'tools'" class="tools-mode">
       <div class="atlas-bar">
-        <span>工具目录节选 · <b>{{ tools.length }}</b> 条记录</span>
+        <span>{{ info.catalog?.caption }} · <b>{{ tools.length }}</b> 条记录</span>
         <span class="muted">点击一行查看工具详情</span>
         <nav class="pages" aria-label="工具表分页">
           <button v-for="index in pageCount" :key="index" :class="{ active: page === index - 1 }" @click="emit('seek', index - 1)">{{ index }}</button>
@@ -92,35 +125,33 @@ const results = computed(() => {
       <div class="table-wrap">
         <table class="tool-table">
           <colgroup><col style="width: 20%"><col style="width: 18%"><col style="width: 18%"><col style="width: 15%"><col style="width: 10%"><col style="width: 19%"></colgroup>
-          <thead><tr><th v-for="header in toolHeaders" :key="header">{{ header }}</th></tr></thead>
+          <thead><tr><th v-for="column in toolColumns" :key="column.key">{{ column.label }}</th></tr></thead>
           <tbody>
-            <tr v-for="(row, index) in pageRows" :key="row[0]" @click="selectedTool = row">
-              <td v-for="(cell, column) in row" :key="column" :class="{ toolname: column === 1, packagename: column === 0 }">
-                <button v-if="column === 0" type="button" class="package-button" :aria-label="`展开 ${row[0]}`" @click.stop="selectedTool = row"><span class="cell-text">{{ cell }}</span></button>
-                <span v-else class="cell-text">{{ cell }}</span>
+            <tr v-for="row in pageRows" :key="row.packageName" @click="selectedTool = row">
+              <td v-for="column in toolColumns" :key="column.key" :class="{ toolname: column.key === 'modelTools', packagename: column.key === 'packageName' }">
+                <button v-if="column.key === 'packageName'" type="button" class="package-button" :aria-label="`展开 ${row.packageName}`" @click.stop="selectedTool = row"><span class="cell-text">{{ row[column.key] }}</span></button>
+                <span v-else class="cell-text">{{ row[column.key] }}</span>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="table-foot"><span>{{ page * pageSize + 1 }}–{{ Math.min((page + 1) * pageSize, tools.length) }} / {{ tools.length }}</span><a :href="lines[320]" target="_blank" rel="noreferrer">DeepSeek Harness 工具目录 ↗</a></div>
+      <div class="table-foot"><span>{{ page * pageSize + 1 }}–{{ Math.min((page + 1) * pageSize, tools.length) }} / {{ tools.length }}</span><a :href="info.catalog?.source.href" target="_blank" rel="noreferrer">{{ info.catalog?.source.label }}</a></div>
     </div>
 
     <div v-else-if="mode === 'search'" class="search-mode">
       <div class="search-controls">
         <div class="method-nav" aria-label="检索示意方法">
-          <button v-for="(method, index) in methods" :key="method" :class="{ active: searchMode === index }" @click="emit('seek', index)">{{ method }}</button>
+          <button v-for="(method, index) in methods" :key="method.kind" :class="{ active: searchMode === index }" @click="emit('seek', index)">{{ method.label }}</button>
         </div>
-        <p class="search-note">用 {{ tools.length }} 条工具包记录演示三种检索方法。</p>
+        <p class="search-note">{{ searchNote }}</p>
         <label for="atlas-query">输入查询</label>
         <div class="query-field"><span>⌕</span><input id="atlas-query" v-model="query" type="text" maxlength="100" placeholder="输入工具名、描述或表达式" spellcheck="false" autocomplete="off"></div>
         <p v-if="queryError" class="query-error">{{ queryError }}</p>
-        <button class="reset-query" @click="query = examples[searchMode]">恢复示例</button>
-        <div class="search-explain">
-          <strong>{{ methods[searchMode] }}</strong>
-          <p v-if="searchMode === 0">在包名、工具名、依赖与部署说明等表格内容中做不区分大小写的文本包含匹配；空格分隔多项条件，全部命中才返回。</p>
-          <p v-else-if="searchMode === 1">用正则表达式任意组合多个模式，例如 <code>im_read|read_mcp</code>。</p>
-          <p v-else>词频与逆文档频率结合文档长度评分，得分高的记录优先。此处以拉丁字母单词和汉字为简化切词单位。</p>
+        <button class="reset-query" @click="resetQuery">恢复示例</button>
+        <div v-if="activeMethod" class="search-explain">
+          <strong>{{ activeMethod.label }}</strong>
+          <p>{{ activeMethod.explanation }}<template v-if="activeMethod.inlineExample"><code>{{ activeMethod.inlineExample }}</code>{{ activeMethod.afterExample }}</template></p>
           <p class="dim">点击右侧结果查看工具详情。</p>
         </div>
       </div>
@@ -128,9 +159,9 @@ const results = computed(() => {
         <div class="results-head"><span>检索结果</span><span><b>{{ results.length }}</b> / {{ tools.length }} 条工具包记录</span></div>
         <div v-if="!results.length" class="empty"><span v-if="queryError">请调整表达式。</span><span v-else-if="!query.trim()">输入查询以查看结果。</span><span v-else>未发现匹配记录，试着更换查询词。</span></div>
         <div v-else class="matches">
-          <button v-for="(result, index) in results" :key="result.row[0]" class="match" @click="selectedTool = result.row">
+          <button v-for="(result, index) in results" :key="result.row.packageName" class="match" @click="selectedTool = result.row">
             <span class="rank">{{ String(index + 1).padStart(2, '0') }}</span>
-            <span class="match-info"><strong>{{ result.row[1] }}</strong><span>{{ result.row[0] }}</span></span>
+            <span class="match-info"><strong>{{ result.row.modelTools }}</strong><span>{{ result.row.packageName }}</span></span>
             <span v-if="result.score !== null" class="score">{{ result.score.toFixed(2) }}</span>
             <span v-else class="hit">匹配</span>
             <span class="chevron">›</span>
@@ -140,16 +171,16 @@ const results = computed(() => {
     </div>
 
     <div v-else-if="mode === 'plugins'" class="plugins-mode">
-      <div class="plugin-header"><span>{{ sourcePlugins[0]?.[0] ?? '我们观察到的现象' }}</span><span>{{ sourcePlugins[0]?.[1] ?? '背后的插件或模块' }}</span></div>
-      <button v-for="(row, index) in plugins" :key="row[1]" type="button" class="plugin-row" :class="{ selected: pluginIndex === index, previous: pluginIndex > index }" @click="emit('seek', index)">
-        <span class="plugin-phenomenon">{{ row[0] }}</span><span class="connector" aria-hidden="true"></span><span class="plugin-name">{{ row[1] }}</span>
+      <div class="plugin-header"><span>{{ info.pluginTable?.headers.phenomenon }}</span><span>{{ info.pluginTable?.headers.module }}</span></div>
+      <button v-for="(row, index) in plugins" :key="row.module" type="button" class="plugin-row" :class="{ selected: pluginIndex === index, previous: pluginIndex > index }" @click="emit('seek', index)">
+        <span class="plugin-phenomenon">{{ row.phenomenon }}</span><span class="connector" aria-hidden="true"></span><span class="plugin-name">{{ row.module }}</span>
       </button>
     </div>
 
     <div v-if="selectedTool" class="detail-scrim" @click.self="selectedTool = null">
       <section class="detail" role="dialog" aria-label="工具详情" @keydown.esc="selectedTool = null">
-        <div class="detail-head"><div><strong>{{ selectedTool[0] }}</strong><p>工具详情</p></div><button type="button" @click="selectedTool = null" aria-label="关闭工具详情">×</button></div>
-        <dl><template v-for="(cell, index) in selectedTool" :key="index"><dt>{{ toolHeaders[index] }}</dt><dd>{{ cell }}</dd></template></dl>
+        <div class="detail-head"><div><strong>{{ selectedTool.packageName }}</strong><p>工具详情</p></div><button type="button" @click="selectedTool = null" aria-label="关闭工具详情">×</button></div>
+        <dl><template v-for="column in toolColumns" :key="column.key"><dt>{{ column.label }}</dt><dd>{{ selectedTool[column.key] }}</dd></template></dl>
       </section>
     </div>
   </div>

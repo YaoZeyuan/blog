@@ -1,15 +1,58 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 
+interface ChatContent {
+  stages: string[]
+  question: string
+  replyMeta: string
+  replyText: string
+  inputMeta: string
+  sentMeta: string
+  processingMeta: string
+  waitingReply: string
+  waitingSend: string
+  waitingModel: string
+}
+
+interface LoopContent {
+  notes: string[]
+  input: { title: string; subtitle: string }
+  decision: { lines: string[]; firstLabel: string; repeatLabel: string }
+  directBranch: string
+  toolBranch: string
+  answer: { title: string; code: string }
+  tool: { title: string; code: string }
+  feedback: { title: string; subtitle: string }
+  feedbackLabel: string
+  caveat: string
+}
+
+interface ChildContent {
+  notes: string[]
+  parentScope: string
+  childScope: string
+  childScopeHint: string
+  parentTitle: string
+  delegate: { title: string; code: string }
+  returned: { title: string; subtitle: string }
+  child: { title: string; subtitle: string }
+  tool: { title: string; code: string }
+  log: { title: string; subtitle: string }
+  spawnLabel: string
+  returnLabel: string
+  caveat: string
+}
+
 const props = defineProps<{
   mode: string
   step: number
-  lines: Record<string, string>
+  info: { chat?: ChatContent; loop?: LoopContent; child?: ChildContent }
 }>()
 
-const line = (id: number) => props.lines[id] ?? ''
+const chat = computed(() => props.info.chat)
+const loop = computed(() => props.info.loop)
+const child = computed(() => props.info.child)
 const markerId = useId()
-const chatStages = ['用户提问', '按回车发送', 'LLM 处理', '收到回复']
 const chatStep = computed(() => Math.min(3, Math.max(0, props.step)))
 const loopStep = computed(() => Math.min(5, Math.max(0, props.step)))
 const childStep = computed(() => Math.min(4, Math.max(0, props.step)))
@@ -30,28 +73,6 @@ const childEdges = [
   { path: 'M500 283 H526 V238 H993 V162', step: 4 },
 ]
 
-const loopNote = computed(() => {
-  switch (loopStep.value) {
-    case 0: return line(100)
-    case 1: return line(101)
-    case 2: return line(105)
-    case 3: return line(106)
-    case 4: return line(107)
-    default: return line(103)
-  }
-})
-
-const childNote = computed(() => {
-  const explanation = line(303)
-  switch (childStep.value) {
-    case 0: return line(299)
-    case 1: return explanation.split('。')[0] + '。'
-    case 2: return '子 Agent 在自己的独立 Agent Session 中调用工具。'
-    case 3: return '子 Agent 也会单独记录日志。'
-    default: return '示意：执行结果返回给调用方。'
-  }
-})
-
 function arrow(active: boolean) {
   return `url(#${markerId}-${active ? 'bright' : 'dim'})`
 }
@@ -59,39 +80,39 @@ function arrow(active: boolean) {
 
 <template>
   <div class="loop-lab">
-    <section v-if="mode === 'chat'" class="chat-lab">
+    <section v-if="mode === 'chat' && chat" class="chat-lab">
       <div class="chat-stages">
-        <template v-for="(stage, index) in chatStages" :key="stage">
+        <template v-for="(stage, index) in chat.stages" :key="stage">
           <div class="chat-stage" :class="{ current: chatStep === index, reached: chatStep > index }">
             <span class="stage-dot" />
             <span>{{ stage }}</span>
           </div>
-          <span v-if="index < chatStages.length - 1" class="stage-arrow" :class="{ reached: chatStep > index }">→</span>
+          <span v-if="index < chat.stages.length - 1" class="stage-arrow" :class="{ reached: chatStep > index }">→</span>
         </template>
       </div>
 
       <div class="chat-dialog">
         <div class="chat-message question" :class="{ draft: chatStep === 0 }">
-          <span class="message-meta">{{ chatStep === 0 ? '输入消息' : '已发送' }}</span>
-          <div class="message-text">{{ line(72) }}</div>
+          <span class="message-meta">{{ chatStep === 0 ? chat.inputMeta : chat.sentMeta }}</span>
+          <div class="message-text">{{ chat.question }}</div>
           <span v-if="chatStep === 0" class="enter-key">↵ Enter</span>
         </div>
         <div v-if="chatStep >= 2" class="chat-message answer" :class="{ pending: chatStep === 2 }">
-          <span class="message-meta">{{ chatStep === 3 ? line(73) : 'DeepSeek Harness · LLM 处理中' }}</span>
+          <span class="message-meta">{{ chatStep === 3 ? chat.replyMeta : chat.processingMeta }}</span>
           <div v-if="chatStep === 2" class="waiting">
             <span class="typing-dots" aria-hidden="true"><i /><i /><i /></span>
-            <span>等待回复</span>
+            <span>{{ chat.waitingReply }}</span>
           </div>
-          <div v-else class="message-text">{{ line(74) }}</div>
+          <div v-else class="message-text">{{ chat.replyText }}</div>
         </div>
         <div v-else class="chat-placeholder">
           <span class="placeholder-line" />
-          {{ chatStep === 0 ? '等待发送' : '等待模型处理' }}
+          {{ chatStep === 0 ? chat.waitingSend : chat.waitingModel }}
         </div>
       </div>
     </section>
 
-    <section v-else-if="mode === 'loop'" class="diagram">
+    <section v-else-if="mode === 'loop' && loop" class="diagram">
       <svg class="diagram-lines" viewBox="0 0 1160 474" aria-hidden="true">
         <defs>
           <marker :id="`${markerId}-dim`" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
@@ -109,42 +130,42 @@ function arrow(active: boolean) {
       </svg>
 
       <div class="flow-node loop-input" :class="{ active: loopStep === 0, visited: loopStep > 0 }">
-        <strong>{{ line(100) }}</strong>
-        <span>用户输入</span>
+        <strong>{{ loop.input.title }}</strong>
+        <span>{{ loop.input.subtitle }}</span>
       </div>
 
       <div class="flow-node loop-decision" :class="{ active: loopStep === 1 || loopStep === 4, visited: loopStep > 1 }">
-        <strong>{{ line(101).slice(0,8) }}<br>{{ line(101).slice(8) }}</strong>
-        <span>{{ loopStep >= 4 ? '再次判断' : '模型决策' }}</span>
+        <strong>{{ loop.decision.lines[0] }}<br>{{ loop.decision.lines[1] }}</strong>
+        <span>{{ loopStep >= 4 ? loop.decision.repeatLabel : loop.decision.firstLabel }}</span>
       </div>
 
-      <div class="branch-label direct-branch" :class="{ selected: loopStep === 5 }">{{ line(102) }}</div>
-      <div class="branch-label tool-branch" :class="{ selected: loopStep === 2 }">{{ line(104) }}</div>
+      <div class="branch-label direct-branch" :class="{ selected: loopStep === 5 }">{{ loop.directBranch }}</div>
+      <div class="branch-label tool-branch" :class="{ selected: loopStep === 2 }">{{ loop.toolBranch }}</div>
 
       <div class="flow-node loop-answer success" :class="{ active: loopStep === 5 }">
-        <strong>返回文本</strong>
-        <code>stop_reason = end</code>
+        <strong>{{ loop.answer.title }}</strong>
+        <code>{{ loop.answer.code }}</code>
       </div>
 
       <div class="flow-node loop-tool action" :class="{ active: loopStep === 2, visited: loopStep > 2 }">
-        <strong>执行工具</strong>
-        <code>stop_reason = tool_call</code>
+        <strong>{{ loop.tool.title }}</strong>
+        <code>{{ loop.tool.code }}</code>
       </div>
 
       <div class="flow-node loop-feedback success" :class="{ active: loopStep === 3, visited: loopStep > 3 }">
-        <strong>工具调用结果</strong>
-        <span>回填给模型</span>
+        <strong>{{ loop.feedback.title }}</strong>
+        <span>{{ loop.feedback.subtitle }}</span>
       </div>
 
-      <div class="feedback-label" :class="{ selected: loopStep === 4 }">重新进入循环</div>
+      <div class="feedback-label" :class="{ selected: loopStep === 4 }" >{{ loop.feedbackLabel }}</div>
 
       <div class="diagram-note">
-        <span class="note-text">{{ loopNote }}</span>
-        <span class="caveat">stop_reason 采用课堂简化值（end / tool_call）</span>
+        <span class="note-text">{{ loop.notes[loopStep] }}</span>
+        <span class="caveat">{{ loop.caveat }}</span>
       </div>
     </section>
 
-    <section v-else-if="mode === 'child'" class="diagram child-diagram">
+    <section v-else-if="mode === 'child' && child" class="diagram child-diagram">
       <svg class="diagram-lines" viewBox="0 0 1160 474" aria-hidden="true">
         <defs>
           <marker :id="`${markerId}-dim`" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
@@ -162,44 +183,44 @@ function arrow(active: boolean) {
         <path class="scope-divider" d="M28 208 H1132" />
       </svg>
 
-      <div class="scope-label parent-label">父 Agent Session</div>
-      <div class="scope-label child-label">子 Agent Session <span>独立会话</span></div>
+      <div class="scope-label parent-label">{{ child.parentScope }}</div>
+      <div class="scope-label child-label">{{ child.childScope }} <span>{{ child.childScopeHint }}</span></div>
 
       <div class="flow-node parent-agent" :class="{ visited: true, active: childStep === 0 }">
-        <strong>父 Agent</strong>
+        <strong>{{ child.parentTitle }}</strong>
       </div>
 
       <div class="flow-node delegate-node action" :class="{ active: childStep === 0, visited: childStep > 0 }">
-        <strong>调用 SubAgent</strong>
-        <span class="code-label">{{ line(300) }}</span>
+        <strong>{{ child.delegate.title }}</strong>
+        <span class="code-label">{{ child.delegate.code }}</span>
       </div>
 
       <div class="flow-node returned-node success" :class="{ active: childStep === 4 }">
-        <strong>执行结果返回</strong>
-        <span>调用方收到结果</span>
+        <strong>{{ child.returned.title }}</strong>
+        <span>{{ child.returned.subtitle }}</span>
       </div>
 
       <div class="flow-node child-agent" :class="{ active: childStep === 1, visited: childStep > 1 }">
-        <strong>子 Agent</strong>
-        <span>独立 Agent Session</span>
+        <strong>{{ child.child.title }}</strong>
+        <span>{{ child.child.subtitle }}</span>
       </div>
 
       <div class="flow-node child-tool action" :class="{ active: childStep === 2, visited: childStep > 2 }">
-        <strong>调用工具</strong>
-        <code>tool call</code>
+        <strong>{{ child.tool.title }}</strong>
+        <code>{{ child.tool.code }}</code>
       </div>
 
       <div class="flow-node child-log success" :class="{ active: childStep === 3, visited: childStep > 3 }">
-        <strong>单独记录日志</strong>
-        <span>子 Agent Session</span>
+        <strong>{{ child.log.title }}</strong>
+        <span>{{ child.log.subtitle }}</span>
       </div>
 
-      <div class="link-label spawn-label" :class="{ selected: childStep === 1 }">启动子会话</div>
-      <div class="link-label return-label" :class="{ selected: childStep === 4 }">返回给调用方</div>
+      <div class="link-label spawn-label" :class="{ selected: childStep === 1 }">{{ child.spawnLabel }}</div>
+      <div class="link-label return-label" :class="{ selected: childStep === 4 }">{{ child.returnLabel }}</div>
 
       <div class="diagram-note child-note">
-        <span class="note-text">{{ childNote }}</span>
-        <span class="caveat">调用关系示意</span>
+        <span class="note-text">{{ child.notes[childStep] }}</span>
+        <span class="caveat">{{ child.caveat }}</span>
       </div>
     </section>
   </div>

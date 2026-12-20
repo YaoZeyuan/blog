@@ -1,19 +1,48 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 
+interface DiagramLabel {
+  title: string
+  subtitle?: string
+}
+
+interface DiagramContent {
+  nodes?: DiagramLabel[]
+  introNodes?: DiagramLabel[]
+  expandedNodes?: DiagramLabel[]
+  cycleCaption?: string
+  cycleDescription?: string
+  realmLabel?: string
+  notes?: string[]
+  logSourceLabel?: string
+}
+
+interface ToolFlowContent {
+  notes: string[]
+  name: string
+  queries: string[]
+  schemaKicker: string
+  schemaNameLabel: string
+  schemaParametersLabel: string
+  parameterName: string
+  callKicker: string
+  callRecord: string
+  resultStages: { kicker: string; title: string; record?: string }[]
+  resultCaption: string
+}
+
 const props = defineProps<{
   mode: string
   step: number
-  lines: Record<string, string>
+  info: { diagram: DiagramContent; toolFlow?: ToolFlowContent }
 }>()
 
 const emit = defineEmits<{ seek: [number] }>()
 const markerId = useId()
-const line = (id: number) => props.lines[id] ?? ''
+const diagram = computed(() => props.info.diagram)
+const toolFlow = computed(() => props.info.toolFlow)
 
-interface DiagramNode {
-  title: string
-  subtitle?: string
+interface DiagramLayout {
   x: number
   y: number
   w: number
@@ -22,6 +51,7 @@ interface DiagramNode {
   seek?: number
   tone?: 'blue' | 'green' | 'gold' | 'coral'
   code?: boolean
+  sequence?: boolean
 }
 
 interface DiagramEdge {
@@ -30,11 +60,11 @@ interface DiagramEdge {
   dashed?: boolean
 }
 
-const cycleNodes: DiagramNode[] = [
-  { title: '感知', x: 460, y: 24, w: 240, h: 80, stage: 0, tone: 'blue' },
-  { title: '决策', x: 830, y: 183, w: 220, h: 90, stage: 1, tone: 'gold' },
-  { title: '行动', x: 460, y: 340, w: 240, h: 80, stage: 2, tone: 'coral' },
-  { title: '反馈', x: 110, y: 183, w: 220, h: 90, stage: 3, tone: 'green' },
+const cycleNodes: DiagramLayout[] = [
+  { x: 460, y: 24, w: 240, h: 80, stage: 0, tone: 'blue' },
+  { x: 830, y: 183, w: 220, h: 90, stage: 1, tone: 'gold' },
+  { x: 460, y: 340, w: 240, h: 80, stage: 2, tone: 'coral' },
+  { x: 110, y: 183, w: 220, h: 90, stage: 3, tone: 'green' },
 ]
 
 const cycleEdges: DiagramEdge[] = [
@@ -44,10 +74,10 @@ const cycleEdges: DiagramEdge[] = [
   { path: 'M220 183 C220 98 305 64 460 64', stage: 0 },
 ]
 
-const linearNodes: DiagramNode[] = [
-  { title: '用户提问', x: 48, y: 178, w: 280, h: 104, stage: 0, tone: 'blue' },
-  { title: 'LLM 处理', x: 440, y: 178, w: 280, h: 104, stage: 1, tone: 'gold' },
-  { title: '返回响应文本', x: 832, y: 178, w: 280, h: 104, stage: 2, tone: 'green' },
+const linearNodes: DiagramLayout[] = [
+  { x: 48, y: 178, w: 280, h: 104, stage: 0, tone: 'blue' },
+  { x: 440, y: 178, w: 280, h: 104, stage: 1, tone: 'gold' },
+  { x: 832, y: 178, w: 280, h: 104, stage: 2, tone: 'green' },
 ]
 
 const linearEdges: DiagramEdge[] = [
@@ -55,15 +85,15 @@ const linearEdges: DiagramEdge[] = [
   { path: 'M720 230 H832', stage: 2 },
 ]
 
-const projectionNodes: DiagramNode[] = [
-  { title: 'Session Event Log', subtitle: '完整会话事件日志', x: 24, y: 160, w: 210, h: 108, stage: 0, code: true },
-  { title: 'SurfaceManager', subtitle: '维护事件编号及其顺序', x: 282, y: 40, w: 245, h: 84, stage: 1, code: true },
-  { title: 'Session Surface', subtitle: '[7, 8, 9, 10, 11, 19, 21]', x: 282, y: 163, w: 245, h: 88, stage: 1, code: true },
-  { title: 'deriveMessages()', subtitle: '根据编号读取对应事件', x: 282, y: 290, w: 245, h: 92, stage: 2, code: true, tone: 'gold' },
-  { title: 'Message[]', subtitle: '模型历史消息', x: 575, y: 290, w: 230, h: 92, stage: 3, code: true, tone: 'green' },
-  { title: '模型配置、工具定义等', x: 575, y: 74, w: 230, h: 92, stage: 4, tone: 'gold' },
-  { title: '组装模型请求', x: 867, y: 169, w: 260, h: 97, stage: 4, tone: 'blue' },
-  { title: 'LLM API', x: 867, y: 304, w: 260, h: 78, stage: 5, code: true, tone: 'green' },
+const projectionNodes: DiagramLayout[] = [
+  { x: 24, y: 160, w: 210, h: 108, stage: 0, code: true },
+  { x: 282, y: 40, w: 245, h: 84, stage: 1, code: true },
+  { sequence: true, x: 282, y: 163, w: 245, h: 88, stage: 1, code: true },
+  { x: 282, y: 290, w: 245, h: 92, stage: 2, code: true, tone: 'gold' },
+  { x: 575, y: 290, w: 230, h: 92, stage: 3, code: true, tone: 'green' },
+  { x: 575, y: 74, w: 230, h: 92, stage: 4, tone: 'gold' },
+  { x: 867, y: 169, w: 260, h: 97, stage: 4, tone: 'blue' },
+  { x: 867, y: 304, w: 260, h: 78, stage: 5, code: true, tone: 'green' },
 ]
 
 const projectionEdges: DiagramEdge[] = [
@@ -77,10 +107,10 @@ const projectionEdges: DiagramEdge[] = [
   { path: 'M997 266 V304', stage: 5 },
 ]
 
-const toolNodes: DiagramNode[] = [
-  { title: '注入工具格式', subtitle: '工具名 / 参数', x: 24, y: 22, w: 324, h: 92, stage: 0 },
-  { title: 'tool_use', subtitle: '确认并执行工具', x: 418, y: 22, w: 324, h: 92, stage: 1, code: true, tone: 'gold' },
-  { title: 'tool_result', subtitle: '结果注入上下文', x: 812, y: 22, w: 324, h: 92, stage: 2, code: true, tone: 'green' },
+const toolNodes: DiagramLayout[] = [
+  { x: 24, y: 22, w: 324, h: 92, stage: 0 },
+  { x: 418, y: 22, w: 324, h: 92, stage: 1, code: true, tone: 'gold' },
+  { x: 812, y: 22, w: 324, h: 92, stage: 2, code: true, tone: 'green' },
 ]
 
 const toolEdges: DiagramEdge[] = [
@@ -88,16 +118,16 @@ const toolEdges: DiagramEdge[] = [
   { path: 'M742 68 H812', stage: 2 },
 ]
 
-const moduleNodes: DiagramNode[] = [
-  { title: 'Agent Loop', x: 446, y: 66, w: 268, h: 72, stage: 1, seek: 0, code: true },
-  { title: '会话与日志', x: 42, y: 198, w: 244, h: 70, stage: 1 },
-  { title: 'JSONL / SQLite', x: 42, y: 316, w: 244, h: 76, stage: 1, code: true, tone: 'green' },
-  { title: '上下文管理', x: 320, y: 198, w: 244, h: 70, stage: 1 },
-  { title: '时间注入 / 上下文压缩', x: 320, y: 316, w: 244, h: 76, stage: 1, tone: 'green' },
-  { title: '工具调用', x: 598, y: 198, w: 244, h: 70, stage: 1 },
-  { title: '网页搜索 / 文件读写 / Shell', x: 598, y: 316, w: 244, h: 76, stage: 1, tone: 'green' },
-  { title: '模型调用', x: 876, y: 198, w: 244, h: 70, stage: 1 },
-  { title: 'DeepSeek / 其他模型适配器', x: 876, y: 316, w: 244, h: 76, stage: 1, tone: 'green' },
+const moduleNodes: DiagramLayout[] = [
+  { x: 446, y: 66, w: 268, h: 72, stage: 1, seek: 0, code: true },
+  { x: 42, y: 198, w: 244, h: 70, stage: 1 },
+  { x: 42, y: 316, w: 244, h: 76, stage: 1, code: true, tone: 'green' },
+  { x: 320, y: 198, w: 244, h: 70, stage: 1 },
+  { x: 320, y: 316, w: 244, h: 76, stage: 1, tone: 'green' },
+  { x: 598, y: 198, w: 244, h: 70, stage: 1 },
+  { x: 598, y: 316, w: 244, h: 76, stage: 1, tone: 'green' },
+  { x: 876, y: 198, w: 244, h: 70, stage: 1 },
+  { x: 876, y: 316, w: 244, h: 76, stage: 1, tone: 'green' },
 ]
 
 const moduleEdges: DiagramEdge[] = [
@@ -121,7 +151,7 @@ const current = computed(() => {
   return Math.max(0, Math.min(lastStep, props.step))
 })
 
-const nodes = computed(() => {
+const layouts = computed(() => {
   switch (props.mode) {
     case 'cycle': return cycleNodes
     case 'linear': return linearNodes
@@ -143,38 +173,15 @@ const edges = computed(() => {
   }
 })
 
-const projectionNote = computed(() => {
-  switch (current.value) {
-    case 0: return line(181)
-    case 1: return line(182)
-    case 2: return '根据编号读取对应事件'
-    case 3: return line(183)
-    case 4: return '模型历史消息 + 模型配置、工具定义等'
-    default: return '向 LLM API 提交组装完成的模型请求'
-  }
+const nodes = computed(() => {
+  const labels = props.mode === 'expand'
+    ? current.value === 0 ? diagram.value.introNodes : diagram.value.expandedNodes
+    : diagram.value.nodes
+  return layouts.value.map((layout, index) => ({ ...layout, ...labels?.[index] }))
 })
 
-const toolNote = computed(() => line(309 + current.value))
-
-const webSearchName = computed(() => line(291).trim() || 'web_search')
-const queryLines = computed(() => {
-  const raw = (line(292) || line(206)).replace(/^queries\s*:\s*/, '').trim()
-  if (raw) {
-    try {
-      const parsed: unknown = JSON.parse(raw.startsWith('[') ? raw : `[${raw}]`)
-      if (Array.isArray(parsed) && parsed.every(query => typeof query === 'string')) return parsed as string[]
-    } catch {
-      // The source transcript may be represented as plain text.
-      return [raw]
-    }
-  }
-  return [
-    'deepseek-harness 上下文管理 解析',
-    'DeepSeek Harness context management blog',
-    'deepseek harness 压缩 compaction 上下文',
-  ]
-})
-
+const projectionNote = computed(() => diagram.value.notes?.[current.value] ?? '')
+const toolNote = computed(() => toolFlow.value?.notes[current.value] ?? '')
 function activeEdge(edge: DiagramEdge) {
   return edge.stage === current.value || (props.mode === 'cycle' && current.value === 3 && edge.stage === 0)
 }
@@ -183,7 +190,7 @@ function marker(active: boolean) {
   return `url(#${markerId}-${active ? 'active' : 'rest'})`
 }
 
-function seekStage(node: DiagramNode) {
+function seekStage(node: DiagramLayout) {
   emit('seek', node.seek ?? node.stage)
 }
 </script>
@@ -211,14 +218,14 @@ function seekStage(node: DiagramNode) {
 
     <template v-if="mode === 'cycle' || (mode === 'expand' && current === 0)">
       <div class="cycle-caption">
-        <button v-if="mode === 'expand'" type="button" class="cycle-expand" @click.stop="emit('seek', 1)">Agent Loop</button>
-        <strong v-else>Agent Loop</strong>
-        <span>DeepSeek Harness · Codex · Claude Code</span>
+        <button v-if="mode === 'expand'" type="button" class="cycle-expand" @click.stop="emit('seek', 1)">{{ diagram.cycleCaption }}</button>
+        <strong v-else>{{ diagram.cycleCaption }}</strong>
+        <span>{{ diagram.cycleDescription }}</span>
       </div>
     </template>
 
     <div v-if="mode === 'expand' && current === 1" class="cordis-realm">
-      <span>Cordis 插件运行时</span>
+      <span>{{ diagram.realmLabel }}</span>
     </div>
 
     <button
@@ -234,59 +241,52 @@ function seekStage(node: DiagramNode) {
       @click.stop="seekStage(node)"
     >
       <strong>{{ node.title }}</strong>
-      <span v-if="node.subtitle" :class="{ 'sequence-text': node.title === 'Session Surface' }">{{ node.subtitle }}</span>
+      <span v-if="node.subtitle" :class="{ 'sequence-text': node.sequence }">{{ node.subtitle }}</span>
     </button>
 
     <template v-if="mode === 'projection'">
-      <div class="log-source-label" :class="{ accent: current === 2 }">提供原始事件内容</div>
+      <div class="log-source-label" :class="{ accent: current === 2 }">{{ diagram.logSourceLabel }}</div>
       <div class="diagram-note">{{ projectionNote }}</div>
     </template>
 
-    <template v-if="mode === 'toolflow'">
+    <template v-if="mode === 'toolflow' && toolFlow">
       <div class="tool-explanation">
         <h3>{{ toolNote }}</h3>
 
         <div v-if="current === 0" class="tool-details">
           <div class="tool-identity">
-            <span class="detail-kicker">格式示意</span>
-            <strong>{{ webSearchName }}</strong>
+            <span class="detail-kicker">{{ toolFlow.schemaKicker }}</span>
+            <strong>{{ toolFlow.name }}</strong>
           </div>
           <div class="definition-lines">
-            <div><code>name</code><span>{{ webSearchName }}</span></div>
-            <div><code>parameters</code><span>queries</span></div>
+            <div><code>{{ toolFlow.schemaNameLabel }}</code><span>{{ toolFlow.name }}</span></div>
+            <div><code>{{ toolFlow.schemaParametersLabel }}</code><span>{{ toolFlow.parameterName }}</span></div>
           </div>
         </div>
 
         <div v-else-if="current === 1" class="tool-details">
           <div class="tool-identity">
-            <span class="detail-kicker">实际调用</span>
-            <strong>{{ webSearchName }}</strong>
-            <span class="record-id">seq 22 · tool/call</span>
+            <span class="detail-kicker">{{ toolFlow.callKicker }}</span>
+            <strong>{{ toolFlow.name }}</strong>
+            <span class="record-id">{{ toolFlow.callRecord }}</span>
           </div>
           <div class="query-panel">
-            <code>queries: [</code>
-            <div v-for="(query, index) in queryLines" :key="index" class="query-value">{{ JSON.stringify(query) }}{{ index < queryLines.length - 1 ? ',' : '' }}</div>
+            <code>{{ toolFlow.parameterName }}: [</code>
+            <div v-for="(query, index) in toolFlow.queries" :key="index" class="query-value">{{ JSON.stringify(query) }}{{ index < toolFlow.queries.length - 1 ? ',' : '' }}</div>
             <code>]</code>
           </div>
         </div>
 
         <div v-else class="tool-result-flow">
-          <div class="tool-result-item">
-            <span class="detail-kicker">执行结果事件</span>
-            <strong>tool/result</strong>
-            <span class="record-id">seq 26 · {{ webSearchName }}</span>
-          </div>
-          <span class="result-arrow">→</span>
-          <div class="tool-result-item">
-            <span class="detail-kicker">注入上下文</span>
-            <strong>tool_result</strong>
-          </div>
-          <span class="result-arrow">→</span>
-          <div class="tool-result-item">
-            <span class="detail-kicker">提交给模型</span>
-            <strong>LLM</strong>
-          </div>
-          <span class="result-caption">这里只展示工具返回结果的流程，省略搜索结果正文。</span>
+          <template v-for="(item, index) in toolFlow.resultStages" :key="item.title">
+            <span v-if="index > 0" class="result-arrow">→</span>
+            <div class="tool-result-item">
+              <span class="detail-kicker">{{ item.kicker }}</span>
+              <strong>{{ item.title }}</strong>
+              <span v-if="item.record" class="record-id">{{ item.record }}</span>
+            </div>
+          </template>
+          <span class="result-caption">{{ toolFlow.resultCaption }}</span>
         </div>
       </div>
     </template>

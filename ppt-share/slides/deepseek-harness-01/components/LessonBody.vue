@@ -1,159 +1,230 @@
 <script setup>
-import {computed} from 'vue'
-const props=defineProps({info:Object,step:Number,lines:Object,src:Function})
-const emit=defineEmits(['seek','show'])
-const v=computed(()=>props.info.view), n=computed(()=>props.step), L=props.lines
-const levels=[47,50,53,55,61]
-const questionGroups=[[[121,122],[123,124],[125,126,127,128,129],[130,131,132,133,134,135]],[[136,137,138,139],[141,142,143],[144,145],[146,147],[148,149]]]
-const tools=['skill','web_search','pwsh']
-const invoke=[[204,295],[205,206],[207,208]]
-const raw= L[112].split(/(?=\{ "type": "tool-call")/)
-const issues=computed(()=>questionGroups[props.info.group])
-const split=computed(()=>L[63].split(/ (?=其次，|最后，|这部分会)/))
-const seg=L[281].split(' ')
-const parts=[seg[0],seg.slice(1,3).join(' '),seg.slice(3).join(' ')]
-const modules=L[358].split(' - ')
-const topRows=[['Qwen3-30B-A3B-Instruct-2507',69,16],['Qwen3.6-35B-A3B',52,8],['DeepSeek-V4-Flash-0731',30,5]]
-const levelsText=[[48,49],[51],[54],[56],[62]]
-const sample={
- 224:"const surface = events.filter(event => {\n  return [\n    'system/message', 'developer/message',\n    'user/message', 'assistant/message', 'tool/result'\n  ].includes(event.type)\n})",
- 279:"const messages = [\n  systemPrompt,\n  ...需要压缩的历史消息,\n  {\n    role: 'user',\n    content: '请将上述对话整理成结构化摘要……'\n  }\n]\nconst summary = await llm.generate({\n  messages, tools: 原来的工具定义\n})",
- 361:"while (true) {\n  const response = await llm.generate(messages)\n  if (!response.toolCalls.length) {\n    return response.text\n  }\n  const results = await executeTools(response.toolCalls)\n  messages.push(response, ...results)\n}",
- 364:"while (true) {\n  await loadSkills()\n  await injectTime()\n  await injectWorkspaceContext()\n  await checkCompaction()\n  await prepareTools()\n  const response = await llm.generate(messages)\n  await recordUsage()\n  await saveLog()\n  for (const tool of response.toolCalls) {\n    await checkPermission(tool)\n    await checkSandbox(tool)\n    await executeTool(tool)\n  }\n  // 越来越多的业务逻辑……\n}"
-}
-function rows(s){return s.split('\n')}
-function show(i){emit('show',i)}
+import { computed } from 'vue'
+
+const props = defineProps({
+  info: { type: Object, required: true },
+  step: { type: Number, required: true },
+  src: { type: Function, required: true },
+})
+const emit = defineEmits(['seek', 'show'])
+const view = computed(() => props.info.view)
+const n = computed(() => props.step)
+const current = computed(() => props.info.steps?.[n.value])
 </script>
+
 <template>
-<div class="lesson">
-  <div v-if="v==='levels'" class="pair">
-    <div class="stack levels"><button v-for="(k,i) in levels" :key="k" class="rule" :class="{sel:n===i}" @click="emit('seek',i)"><b>{{L[k].slice(0,2)}}</b>{{L[k].slice(3)}}</button></div>
-    <div class="stack" :key="n"><p v-if="n===0" class="lead">{{L[45]}}</p><p v-for="j in levelsText[n]" :key="j" :class="j===48?'sky big':'copy'">{{L[j]}}</p></div>
-  </div>
-  <div v-else-if="v==='feature'" :class="info.wide?'feature wide':'feature'">
-    <div :key="n" class="feature-copy"><p v-for="id in info.steps[n]" :key="id">{{L[id]}}</p></div>
-    <button class="art" @click="show(info.images[0])"><img :src="src(info.images[0])" :alt="info.title"/></button>
-  </div>
-  <div v-else-if="v==='depth'" class="stack depth">
-    <p class="gold lead">{{L[62]}}</p>
-    <p :key="n" class="copy">{{split[n]}}</p>
-    <button v-if="n<2" class="art" @click="show(3)"><img :src="src(3)" :alt="info.title"/></button>
-    <p v-else class="muted">{{split[3]}}</p>
-  </div>
-  <div v-else-if="v==='gallery'" class="gallery" :class="{single:!info.labels}">
-    <div v-for="(id,i) in info.images" :key="id">
-      <p v-if="info.labels">{{info.labels[i]}}</p>
-      <button class="art" @click="show(id)"><img :src="src(id)" :alt="info.labels?.[i] || info.title"/></button>
+  <div class="lesson">
+    <div v-if="view === 'levels'" class="pair">
+      <div class="stack levels">
+        <button v-for="(item, i) in info.levels" :key="item.level" class="rule" :class="{sel: n === i}"
+          :aria-pressed="n === i" @click="emit('seek', i)">
+          <b>{{ item.level }}</b>{{ item.label }}
+        </button>
+      </div>
+      <div :key="n" class="stack level-detail">
+        <p class="sky big">{{ info.levels[n].highlight }}</p>
+        <p class="copy">{{ info.levels[n].explanation }}</p>
+      </div>
+    </div>
+
+    <div v-else-if="view === 'feature'" class="feature" :class="{wide: info.wide}">
+      <div :key="n" class="feature-copy">
+        <p v-for="text in current.paragraphs" :key="text">{{ text }}</p>
+      </div>
+      <button class="art" @click="emit('show', info.image)"><img :src="src(info.image)" :alt="info.title"/></button>
+    </div>
+
+    <div v-else-if="view === 'depth'" class="stack depth">
+      <p class="gold lead">{{ info.lead }}</p>
+      <p :key="n" class="copy">{{ current.text }}</p>
+      <button v-if="current.image" class="art" @click="emit('show', current.image)">
+        <img :src="src(current.image)" :alt="info.title"/>
+      </button>
+      <p v-if="current.summary" class="muted">{{ current.summary }}</p>
+    </div>
+
+    <div v-else-if="view === 'gallery'" class="gallery" :class="{single: info.figures.length === 1}">
+      <div v-for="figure in info.figures" :key="figure.image">
+        <p v-if="figure.label">{{ figure.label }}</p>
+        <button class="art" @click="emit('show', figure.image)">
+          <img :src="src(figure.image)" :alt="figure.label || info.title"/>
+        </button>
+      </div>
+    </div>
+
+    <div v-else-if="view === 'choice'" class="stack">
+      <p class="lead">{{ info.lead }}</p>
+      <p class="copy">{{ info.context }}</p>
+      <div class="duo">
+        <button v-for="(choice, i) in info.choices" :key="choice.label" :class="{selected: n === i+1}" @click="emit('seek', i+1)">
+          <b class="big">{{ choice.label }}</b>
+          <p v-if="n >= i+1">{{ choice.explanation }}</p>
+        </button>
+      </div>
+    </div>
+
+    <div v-else-if="view === 'calls'" class="feature">
+      <div class="stack">
+        <p class="copy">{{ info.summary }}</p>
+        <button v-for="(tool, i) in info.tools" :key="tool" class="rule" :class="{sel: n === i+1}" @click="emit('seek', i+1)">
+          <b>0{{ i+1 }}</b>{{ tool }}
+        </button>
+      </div>
+      <button class="art" @click="emit('show', info.image)"><img :src="src(info.image)" alt="工具调用"/></button>
+    </div>
+
+    <div v-else-if="view === 'raw' || view === 'invoke'" :class="view === 'raw' ? 'raw' : 'stack invoke'">
+      <nav>
+        <button v-for="(tab, i) in info.tabs" :key="tab.label" :class="{sel: n === i}" @click="emit('seek', i)">
+          {{ tab.label }}
+        </button>
+      </nav>
+      <pre :key="n" @wheel.stop>{{ info.tabs[n].content }}</pre>
+      <p v-if="info.tabs[n].caption" class="muted">{{ info.tabs[n].caption }}</p>
+    </div>
+
+    <div v-else-if="view === 'beat'" :key="n" class="stack">
+      <p class="big" :class="{gold: current.accent}">{{ current.heading }}</p>
+      <p v-for="detail in current.details" :key="detail" class="copy muted">{{ detail }}</p>
+    </div>
+
+    <div v-else-if="view === 'issues'" class="stack issues">
+      <button v-for="(item, i) in info.questions" :key="item.question" class="rule" :class="{sel: n === i}" @click="emit('seek', i)">
+        <span>{{ item.question }}</span>
+        <span v-show="n === i" class="reply">{{ item.answers.join('　') }}</span>
+      </button>
+    </div>
+
+    <div v-else-if="view === 'chapter'" class="stack chapter">
+      <p v-if="info.intro" class="copy">{{ info.intro }}</p>
+      <p v-if="info.context" class="muted">{{ info.context }}</p>
+      <button v-for="(item, i) in info.items" :key="item" class="rule" :class="{sel: i === n}" @click="emit('seek', i)">
+        <b>0{{ i+1 }}</b>{{ item }}
+      </button>
+      <p v-if="info.summary" class="muted">{{ info.summary }}</p>
+    </div>
+
+    <div v-else-if="view === 'memory'" class="feature">
+      <div class="stack">
+        <p class="sky">{{ info.label }}</p>
+        <p class="lead">{{ info.heading }}</p>
+        <p v-if="n < 2" class="muted">{{ info.context }}</p>
+        <p v-for="detail in info.details" v-show="n > 0" :key="detail">{{ detail }}</p>
+      </div>
+      <div v-if="n === 2" class="stack">
+        <p>{{ info.explanation }}</p>
+        <button class="art" style="height:275px" @click="emit('show', info.image)">
+          <img :src="src(info.image)" :alt="info.alt"/>
+        </button>
+      </div>
+      <p v-else class="big gold">{{ info.limit }}</p>
+    </div>
+
+    <div v-else-if="view === 'benchmark'" class="stack bench">
+      <p class="copy">{{ info.description }}</p>
+      <div class="benchrow muted">
+        <span></span><span v-for="column in info.columns" :key="column">{{ column }}</span>
+      </div>
+      <div v-for="(model, i) in info.models" :key="model.name" class="benchrow" :class="{dim: i > n}">
+        <button @click="emit('seek', i)">{{ model.name }}</button>
+        <div v-for="(count, j) in [model.badCases, model.logicErrors]" :key="j">
+          <i :style="{width:(i>n ? 0 : count*3.2)+'px',background:j===0 ? 'var(--sky)' : 'var(--gold)'}"></i>{{ count }}
+        </div>
+      </div>
+      <p v-if="n === info.models.length-1" class="green">{{ info.conclusion }}</p>
+    </div>
+
+    <div v-else-if="view === 'quote'" class="stack">
+      <p v-for="text in info.paragraphs" :key="text" :class="text.length<60 ? 'big' : 'lead'">{{ text }}</p>
+      <div v-if="info.links" class="links-small">
+        <a v-for="link in info.links" :key="link.label" :href="link.url" target="_blank" rel="noreferrer">{{ link.label }}</a>
+      </div>
+    </div>
+
+    <div v-else-if="view === 'goals'" class="stack">
+      <div class="duo">
+        <button v-for="(goal, i) in info.goals" :key="goal.label" :class="{selected: n === i}" @click="emit('seek', i)">
+          <b class="big">{{ goal.label }}</b>
+          <p>{{ goal.explanation }}</p>
+        </button>
+      </div>
+      <p v-if="n === info.goals.length" class="gold lead">{{ info.conclusion }}</p>
+      <p v-else>{{ info.context }}</p>
+    </div>
+
+    <div v-else-if="view === 'terms'" class="stack terms">
+      <button v-for="(row, i) in info.terms" :key="row.term" class="rule" :class="{sel: n === i}" @click="emit('seek', i)">
+        <span>{{ row.term }}</span><span>{{ row.definition }}</span>
+      </button>
+      <p :key="n" class="muted">{{ info.terms[n].detail }}</p>
+    </div>
+
+    <div v-else-if="view === 'code'" class="stack">
+      <template v-if="n === 0">
+        <p class="lead">{{ info.caption }}</p>
+        <pre class="code">{{ info.code }}</pre>
+      </template>
+      <div v-else class="prompt" @wheel.stop>{{ info.prompt }}</div>
+    </div>
+
+    <div v-else-if="view === 'recap'" class="stack">
+      <button v-for="(text, i) in info.items" :key="text" class="rule line" :class="{sel: i === n}" @click="emit('seek', i)">{{ text }}</button>
+    </div>
+
+    <div v-else-if="view === 'whatis'" class="stack">
+      <p class="lead">{{ info.lead }}</p>
+      <button v-for="(item, i) in info.examples" :key="item.question" class="rule" :class="{sel: n === i}" @click="emit('seek', i)">
+        <span style="width:520px">{{ item.question }}</span><span>{{ item.tool }}</span>
+      </button>
+      <pre :key="n" class="code-tiny">{{ info.examples[n].arguments }}</pre>
+    </div>
+
+    <div v-else-if="view === 'references'" class="references">
+      <a v-for="link in info.links" :key="link.label" :href="link.url" :class="{illustrated:link.cover}" target="_blank" rel="noreferrer">
+        <img v-if="link.cover" :src="src(link.cover)" alt=""/>
+        <span>{{ link.label }}<i aria-hidden="true">↗</i></span>
+      </a>
+    </div>
+
+    <div v-else-if="view === 'links'" class="links">
+      <div class="stack">
+        <strong v-if="info.hero" class="gold lead">{{ info.hero }}</strong>
+        <a v-for="link in info.links" :key="link.label" :href="link.url" target="_blank" rel="noreferrer">
+          <span>{{ link.label }}</span><i>↗</i>
+        </a>
+      </div>
+    </div>
+
+    <div v-else-if="view === 'modules'" class="stack modules">
+      <button v-for="(group, i) in info.groups" :key="i" class="rule" :class="{sel: n === i}" @click="emit('seek', i)">
+        <span v-for="item in group" :key="item">{{ item }}</span>
+      </button>
+    </div>
+
+    <div v-else-if="view === 'compare'" class="compare">
+      <div v-for="(example, i) in info.examples" :key="example.label" :class="{dim: n !== i}" @click="emit('seek', i)">
+        <p :class="{gold: n === i}">{{ example.label }}</p>
+        <pre><span v-for="(line, j) in example.code.split('\n')" :key="j" :class="{green: i && n && /await/.test(line) && !line.includes('llm.generate')}">{{ line }}</span></pre>
+      </div>
+    </div>
+
+    <div v-else-if="view === 'answer'" class="stack">
+      <p class="lead">{{ info.question }}</p>
+      <p v-if="n" class="big gold" style="font-size:38px">{{ info.answer }}</p>
+    </div>
+
+    <div v-else-if="view === 'closing'" class="stack">
+      <div class="duo">
+        <div v-for="topic in info.topics" :key="topic.heading">
+          <b class="lead sky">{{ topic.heading }}</b>
+          <p v-for="item in topic.items" :key="item">{{ item }}</p>
+        </div>
+      </div>
+      <p class="lead">{{ info.conclusion }}</p>
     </div>
   </div>
-  <div v-else-if="v==='choice'" class="stack">
-    <p class="lead">{{L[79]}}</p><p class="copy">{{L[81]}}</p>
-    <div class="duo"><button v-for="(j,i) in [82,84]" :key="j" @click="emit('seek',i+1)" :class="{'selected':n===i+1}"><b class="big">{{L[j]}}</b><p v-if="n>=i+1">{{L[j+1]}}</p></button></div>
-  </div>
-  <div v-else-if="v==='calls'" class="feature">
-    <div class="stack"><p class="copy">{{L[109]}}</p>
-     <button class="rule" v-for="(k,i) in tools" :key="k" :class="{sel:n===i+1}" @click="emit('seek',i+1)"><b>0{{i+1}}</b>{{k}}</button>
-    </div>
-    <button class="art" @click="show(10)"><img :src="src(10)" alt="工具调用"/></button>
-  </div>
-  <div v-else-if="v==='raw'" class="raw">
-   <nav><button v-for="(s,i) in ['reasoning',...tools]" :key="s" :class="{sel:n===i}" @click="emit('seek',i)">{{s}}</button></nav>
-   <pre :key="n" @wheel.stop>{{raw[n]}}</pre>
-  </div>
-  <div v-else-if="v==='beat'" class="stack" :key="n">
-   <p v-for="(id,i) in info.steps[n]" :key="id" :class="[i?'copy muted':'big',n===2?'gold':'']">{{L[id]}}</p>
-  </div>
-  <div v-else-if="v==='issues'" class="stack issues">
-    <button v-for="([q,...answers],i) in issues" :key="q" class="rule" :class="{sel:n===i}" @click="emit('seek',i)">
-      <span>{{L[q]}}</span><span class="reply" v-show="n===i">{{answers.map(t=>L[t]).join('　')}}</span>
-    </button>
-  </div>
-  <div v-else-if="v==='chapter'" class="stack chapter">
-    <p class="copy" v-if="info.start===282">{{L[283]}}</p>
-    <p v-if="info.start===282" class="muted">{{L[284]}}</p>
-    <button v-for="(id,i) in info.items" :key="id" @click="emit('seek',i)" class="rule" :class="{sel:i===n}"><b>0{{i+1}}</b>{{L[id]}}</button>
-    <p class="muted" v-if="info.start===150">{{L[154]}}</p>
-  </div>
-  <div v-else-if="v==='memory'" class="feature">
-   <div class="stack"><p class="sky">{{L[157]}}</p><p class="lead">{{L[158]}}</p><p v-if="n<2" class="muted">{{L[159]}}</p>
-     <p v-for="id in [160,161]" v-show="n>0" :key="id">{{L[id]}}</p>
-   </div>
-   <div class="stack" v-if="n===2"><p>{{L[162]}}</p><button class="art" style="height:275px" @click="show(11)"><img :src="src(11)" alt="上下文长度与模型表现"/></button></div>
-   <p v-else class="big gold">1M</p>
-  </div>
-  <div v-else-if="v==='benchmark'" class="stack bench">
-    <p class="copy">{{L[170].slice(L[170].indexOf('使用1000'))}}</p>
-    <div class="benchrow muted"><span></span><span>bad case 数</span><span>逻辑错误数</span></div>
-    <div class="benchrow" v-for="(a,i) in topRows" :key="a[0]" :class="{dim:i>n}">
-      <button @click="emit('seek',i)">{{a[0]}}</button>
-      <div v-for="j in [1,2]" :key="j"><i :style="{width:(i>n?0:a[j]*3.2)+'px',background:j===1?'var(--sky)':'var(--gold)'}"></i>{{a[j]}}</div>
-    </div>
-    <p class="green" v-if="n===2">{{L[167]}}　{{L[168]}}</p>
-  </div>
-  <div v-else-if="v==='quote'" class="stack">
-    <p v-for="i in info.items" :class="L[i].length<60?'big':'lead'" :key="i">{{L[i]}}</p>
-    <div class="links-small" v-if="info.links"><a v-for="a in info.links" :href="a[1]" :key="a[1]" target="_blank" rel="noreferrer">{{a[0]}}</a></div>
-  </div>
-  <div v-else-if="v==='goals'" class="stack">
-    <div class="duo">
-      <button v-for="(id,i) in [174,175]" :key="id" :class="{selected:n===i}" @click="emit('seek',i)"><b class="big">{{L[id].split('：')[0]}}</b><p>{{L[id].split('：')[1]}}</p></button>
-    </div>
-    <p v-if="n===2" class="gold lead">{{L[177]}}</p><p v-else>{{L[176]}}</p>
-  </div>
-  <div v-else-if="v==='terms'" class="stack terms">
-    <button class="rule" v-for="(id,i) in [181,182,183]" :class="{sel:n===i}" :key="id" @click="emit('seek',i)"><span>{{L[id].split(' => ')[0]}}</span><span>{{L[id].split(' => ')[1]}}</span></button>
-    <p class="muted" :key="n">{{['Session Event Log　会话事件日志　记录发生过什么','Session Surface　会话的有序投影　记录当前应该使用哪些事件构建模型历史，以及它们的排列顺序','deriveMessages()　Message[]'][n]}}</p>
-  </div>
-  <div v-else-if="v==='invoke'" class="stack invoke">
-    <nav><button v-for="(ids,i) in invoke" :key="i" :class="{sel:i===n}" @click="emit('seek',i)">{{L[ids[0]]}}</button></nav>
-    <pre :key="n">{{L[invoke[n][1]]}}</pre>
-    <p v-if="n===2" class="muted">{{L[209]}}</p>
-  </div>
-  <div v-else-if="v==='code'" class="stack">
-    <template v-if="n===0"><p class="lead">{{L[info.caption]}}</p><pre class="code">{{sample[info.code]}}</pre></template>
-    <div v-else class="prompt" @wheel.stop>{{L[280].split(' ## ').join('\n\n## ')}}</div>
-  </div>
-  <div v-else-if="v==='recap'" class="stack">
-    <button class="rule line" v-for="(s,i) in parts" :key="s" :class="{sel:i===n}" @click="emit('seek',i)">{{s}}</button>
-  </div>
-  <div v-else-if="v==='whatis'" class="stack">
-    <p class="lead">{{L[289]}}</p>
-    <button class="rule" v-for="([q,id],i) in [[290,291],[293,294],[296,297]]" :key="q" @click="emit('seek',i)" :class="{sel:n===i}"><span style="width:520px">{{L[q]}}</span><span>{{L[id]}}</span></button>
-    <pre class="code-tiny" :key="n">{{L[[292,295,298][n]]}}</pre>
-  </div>
-  <div v-else-if="v==='references'" class="references">
-   <a v-for="[title,href,cover] in info.links" :key="href" :href="href" :class="{illustrated:cover}" target="_blank" rel="noreferrer">
-    <img v-if="cover" :src="src(cover)" alt=""/>
-    <span>{{title}}<i aria-hidden="true">↗</i></span>
-   </a>
-  </div>
-  <div v-else-if="v==='links'" class="links">
-   <div class="stack">
-    <strong v-if="info.hero" class="gold lead">{{L[324]}}　{{L[325]}}</strong>
-    <a v-for="(a,i) in info.links" :key="a[1]" :href="a[1]" target="_blank" rel="noreferrer"><span>{{a[0]}}</span><i>↗</i></a>
-   </div>
-  </div>
-  <div v-else-if="v==='modules'" class="stack modules">
-    <button v-for="i in 3" class="rule" :class="{sel:n===i-1}" :key="i" @click="emit('seek',i-1)">
-       <span v-for="a in modules.slice(i*3-3,i*3)" :key="a">{{a}}</span>
-    </button>
-  </div>
-  <div v-else-if="v==='compare'" class="compare">
-    <div v-for="(id,i) in [361,364]" :key="id" :class="{dim:n!==i}" @click="emit('seek',i)">
-     <p :class="{gold:n===i}">{{L[id-1]}}</p>
-     <pre><span v-for="(a,j) in rows(sample[id])" :key="j" :class="{green:i && n && /await/.test(a) && !a.includes('llm.generate')}">{{a}}</span></pre>
-    </div>
-  </div>
-  <div v-else-if="v==='answer'" class="stack">
-    <p class="lead">{{L[366].split('。')[1]}}</p>
-    <p class="big gold" v-if="n" style="font-size:38px">{{L[367]}}</p>
-  </div>
-  <div v-else-if="v==='closing'" class="stack">
-    <div class="duo"><div v-for="id in [378,381]" :key="id"><b class="lead sky">{{L[id]}}</b><p v-for="i in (id===378?2:3)" :key="i">{{L[id+i]}}</p></div></div>
-    <p class="lead">{{L[377]}}</p>
-  </div>
-</div>
 </template>
+
 <style scoped>
 .lesson {height:100%;width:100%}
 .lesson p {font-size:26px;line-height:1.63}
@@ -165,6 +236,9 @@ function show(i){emit('show',i)}
 @keyframes reading{from{opacity:.1;transform:translateY(9px)}to{opacity:1;transform:none}}
 .pair,.feature,.gallery,.duo,.compare {display:grid;grid-template-columns:1fr 1fr;gap:52px;height:100%;align-items:center}
 .pair {grid-template-columns:360px 1fr;gap:60px}
+.level-detail {display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr;align-items:start}
+.level-detail .big {align-self:end}
+.level-detail .copy {text-wrap:balance;white-space:pre-line}
 .lesson .rule {border-top:1px solid var(--line);display:flex;align-items:center;gap:34px;width:100%;text-align:left;min-height:78px;padding:12px 0;color:var(--muted);font-size:30px;line-height:1.4}
 .lesson .rule b {font:25px Consolas,monospace;color:var(--sky)}
 .lesson .sel,.lesson button.selected,.lesson .rule.sel b {color:var(--gold)}

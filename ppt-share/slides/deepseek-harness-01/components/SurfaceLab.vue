@@ -1,69 +1,80 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-const props = withDefaults(defineProps<{
-  mode: string
-  step: number
-  nodes?: number[]
-}>(), { nodes: () => [] })
-
-const emit = defineEmits<{ (event: 'seek', step: number): void }>()
-
 type LogRow = {
   seq: number
   type: string
   detail: string
   operation?: 'append' | 'replace'
 }
+type SurfaceEntry = {
+  seq: number
+  label: string
+}
+type CompactionContent = {
+  startSeq: number
+  summaryRecord: { seq: number; note: string }
+  replacementSeq: number
+  replaceStartIndex: number
+  retainedSeqs: number[]
+  resultSurface: SurfaceEntry[]
+  retainedLabel: string
+  historyRange: string
+  summaryNote: string
+  historyRetentionNote: string
+}
 
-const ingest: LogRow[] = [
-  { seq: 3, type: 'inbox/enqueue', detail: '用户消息进入队列' },
-  { seq: 4, type: 'turn/start', detail: '轮次开始' },
-  { seq: 5, type: '收件箱消费事件', detail: '消费用户输入' },
-  { seq: 6, type: 'step/start', detail: '步骤开始' },
-  { seq: 7, type: 'system/message', detail: '系统提示词', operation: 'append' },
-  { seq: 8, type: 'user/message', detail: '你的原始问题', operation: 'append' },
-  { seq: 9, type: 'user/message', detail: '运行环境信息', operation: 'append' },
-  { seq: 10, type: 'user/message', detail: 'Skill 列表', operation: 'append' },
-  { seq: 11, type: 'user/message', detail: '时间信息', operation: 'append' },
-  { seq: 12, type: 'request/header', detail: '模型配置、工具定义等' },
-  { seq: 13, type: 'request/context', detail: '上下文窗口信息' },
-]
-const results: LogRow[] = [
-  { seq: 19, type: 'assistant/message', detail: '模型回复，包含三个工具调用请求', operation: 'append' },
-  { seq: 20, type: 'tool/call', detail: '执行 skill' },
-  { seq: 21, type: 'tool/result', detail: 'skill 执行结果', operation: 'append' },
-  { seq: 22, type: 'tool/call', detail: '执行 web_search' },
-  { seq: 26, type: 'tool/result', detail: 'web_search 执行结果', operation: 'append' },
-  { seq: 27, type: 'tool/call', detail: '执行 pwsh' },
-  { seq: 30, type: 'tool/result', detail: 'pwsh 执行失败的结果', operation: 'append' },
-  { seq: 31, type: 'step/end', detail: '当前步骤结束' },
-  { seq: 32, type: 'step/start', detail: '下一个步骤开始' },
-]
-const compact: LogRow[] = [
-  { seq: 598, type: 'command/run', detail: '执行 /compact' },
-  { seq: 599, type: 'compaction/start', detail: '压缩开始' },
-  { seq: 601, type: 'compaction/summary', detail: '记录生成的摘要、用量和压缩范围等' },
-  { seq: 602, type: 'user/message', detail: '生成携带摘要的消息，执行 Surface 替换', operation: 'replace' },
-  { seq: 603, type: 'compaction/end', detail: '压缩结束' },
-]
+const props = withDefaults(defineProps<{
+  mode: string
+  step: number
+  nodes?: number[]
+  info: {
+    surfaceRows: LogRow[]
+    initialSurface: SurfaceEntry[]
+    compaction?: CompactionContent
+  }
+}>(), { nodes: () => [] })
 
-const labels = new Map<number, string>(
-  [...ingest, ...results].filter(row => row.operation).map(row => [row.seq, row.detail]),
-)
-labels.set(602, '压缩后的历史摘要消息')
-labels.set(594, '上一轮保留下来的模型回复')
+const emit = defineEmits<{ (event: 'seek', step: number): void }>()
 
 const isCompact = computed(() => props.mode === 'compact')
-const rows = computed(() => isCompact.value ? compact : props.mode === 'results' ? results : ingest)
+const rows = computed(() => props.info.surfaceRows)
+const compaction = computed(() => props.info.compaction)
+const initialSurface = computed(() => props.info.initialSurface)
+const labels = computed(() => {
+  const entries = new Map<number, string>(
+    initialSurface.value.map(entry => [entry.seq, entry.label]),
+  )
+  for (const row of rows.value) {
+    if (row.operation) entries.set(row.seq, row.detail)
+  }
+  for (const entry of compaction.value?.resultSurface ?? []) {
+    entries.set(entry.seq, entry.label)
+  }
+  return entries
+})
+
 const position = computed(() => Math.min(rows.value.length, Math.max(0, Math.floor(props.step))))
 const activeRow = computed(() => rows.value[position.value - 1])
-const replaced = computed(() => isCompact.value && position.value >= 4)
-const historyCount = computed(() => props.nodes.filter(seq => seq !== 7 && seq !== 594).length)
+
+function reached(seq: number | undefined): boolean {
+  return seq !== undefined && rows.value.slice(0, position.value).some(row => row.seq === seq)
+}
+
+function isRetained(seq: number): boolean {
+  return compaction.value?.retainedSeqs.includes(seq) ?? false
+}
+
+const compactionStarted = computed(() => reached(compaction.value?.startSeq))
+const summaryRecorded = computed(() => reached(compaction.value?.summaryRecord.seq))
+const replaced = computed(() => isCompact.value && reached(compaction.value?.replacementSeq))
+const historyCount = computed(() => props.nodes.filter(seq => !isRetained(seq)).length)
 
 const surface = computed(() => {
-  if (isCompact.value) return replaced.value ? [7, 602, 594] : props.nodes
-  const previous = props.mode === 'results' ? [7, 8, 9, 10, 11] : []
+  if (isCompact.value) {
+    return replaced.value ? compaction.value!.resultSurface.map(entry => entry.seq) : props.nodes
+  }
+  const previous = initialSurface.value.map(entry => entry.seq)
   const appended = rows.value.slice(0, position.value).filter(row => row.operation === 'append').map(row => row.seq)
   return [...previous, ...appended]
 })
@@ -119,14 +130,14 @@ const sequenceText = computed(() => {
         </span>
       </button>
 
-      <div v-if="isCompact" class="operation-note">
-        <div :class="{ ready: position >= 3 }">
-          <span class="note-label">#601</span>
-          <span>保存压缩记录，Surface 不变</span>
+      <div v-if="isCompact && compaction" class="operation-note">
+        <div :class="{ ready: summaryRecorded }">
+          <span class="note-label">#{{ compaction.summaryRecord.seq }}</span>
+          <span>{{ compaction.summaryRecord.note }}</span>
         </div>
-        <div :class="{ ready: position >= 4 }">
-          <span class="note-label">#602</span>
-          <code>surface.splice(1, {{ historyCount }}, 602)</code>
+        <div :class="{ ready: replaced }">
+          <span class="note-label">#{{ compaction.replacementSeq }}</span>
+          <code>surface.splice({{ compaction.replaceStartIndex }}, {{ historyCount }}, {{ compaction.replacementSeq }})</code>
         </div>
       </div>
     </div>
@@ -162,7 +173,7 @@ const sequenceText = computed(() => {
       <div class="surface-columns">
         <span>seq</span><span>模型可见消息</span>
       </div>
-      <Transition v-if="isCompact" name="replace-view" mode="out-in">
+      <Transition v-if="isCompact && compaction" name="replace-view" mode="out-in">
         <div v-if="!replaced" key="history" class="compact-history">
           <div class="node-matrix" aria-label="压缩前的所有 Surface 节点">
             <span
@@ -170,16 +181,16 @@ const sequenceText = computed(() => {
               :key="seq"
               class="matrix-node"
               :class="{
-                retained: seq === 7 || seq === 594,
-                marked: position >= 2 && seq !== 7 && seq !== 594,
+                retained: isRetained(seq),
+                marked: compactionStarted && !isRetained(seq),
               }"
             >{{ seq }}</span>
           </div>
           <div class="compact-key">
-            <span class="key-item"><i class="key-retained"></i> 7、594 保留</span>
-            <span class="key-item" :class="{ 'key-marked': position >= 2 }"><i></i> 8 ～ 590（{{ historyCount }} 个历史消息节点）</span>
+            <span class="key-item"><i class="key-retained"></i> {{ compaction.retainedLabel }}</span>
+            <span class="key-item" :class="{ 'key-marked': compactionStarted }"><i></i> {{ compaction.historyRange }}（{{ historyCount }} 个历史消息节点）</span>
           </div>
-          <p v-if="position === 3" class="summary-note">调用模型生成摘要，等待 #602 执行 replace。</p>
+          <p v-if="summaryRecorded && !replaced" class="summary-note">{{ compaction.summaryNote }}</p>
         </div>
         <div v-else key="replacement" class="compact-after">
           <TransitionGroup name="surface-entry" tag="div" class="surface-list">
@@ -187,7 +198,7 @@ const sequenceText = computed(() => {
               v-for="seq in surface"
               :key="seq"
               class="surface-node"
-              :class="{ newest: activeRow?.seq === seq, replacement: seq === 602 }"
+              :class="{ newest: activeRow?.seq === seq, replacement: seq === compaction.replacementSeq }"
             >
               <span class="seq">#{{ seq }}</span>
               <span class="node-label">{{ labels.get(seq) }}</span>
@@ -195,7 +206,7 @@ const sequenceText = computed(() => {
           </TransitionGroup>
           <div class="compression-note">
             <span class="compression-value">{{ historyCount }} → 1</span>
-            <span>原始历史仍保存在 Event Log</span>
+            <span>{{ compaction.historyRetentionNote }}</span>
           </div>
         </div>
       </Transition>
@@ -204,7 +215,7 @@ const sequenceText = computed(() => {
           v-for="seq in surface"
           :key="seq"
           class="surface-node"
-          :class="{ newest: activeRow?.seq === seq, previous: mode === 'results' && seq < 19 }"
+          :class="{ newest: activeRow?.seq === seq, previous: initialSurface.some(entry => entry.seq === seq) }"
         >
           <span class="seq">#{{ seq }}</span>
           <span class="node-label">{{ labels.get(seq) }}</span>

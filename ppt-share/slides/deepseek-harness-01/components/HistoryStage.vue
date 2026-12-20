@@ -1,85 +1,108 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps<{ mode: string; step: number; lines: Record<string, string> }>()
+interface InjectionContent {
+  events: { seq: number; type: string; title: string; text: string }[]
+  logTitle: string
+  logSubtitle: string
+  requestHeader: { seq: number; type: string; description: string; label: string }
+  autoInjectLabel: string
+  requestTitle: string
+  historyField: { name: string; description: string }
+  toolsField: { name: string; description: string }
+  requestNote: string
+  surfaceTitle: string
+}
+
+interface ReplacementContent {
+  eventLabels: string[]
+  notes: string[]
+  logTitle: string
+  logSubtitle: string
+  surfaceTitle: string
+  surfaceSubtitle: string
+  filterStatus: string
+  replaceStatus: string
+  appendStatus: string
+  wrongPlacement: string
+  correctPlacement: string
+}
+
+interface OperationContent {
+  codeHeading: string
+  appendCode: string
+  replaceCode: string
+  operationTitle: string
+  operationSubtitle: string
+  appendLabel: string
+  replaceLabel: string
+  beforeLabel: string
+  afterLabel: string
+  steps: { action: string; note: string }[]
+}
+
+interface SourceExample {
+  heading: string
+  currentLabel: string
+  event: {
+    seq: number
+    type: string
+    surfaceOp: string | { op: string; startSeq: number; endSeq: number }
+    sourceEventSeqs: number[]
+  }
+  sourceLabels: string[]
+  explanation: string
+}
+
+interface ReplayContent {
+  codeHeading: string
+  code: string[]
+  logTitle: string
+  surfaceTitle: string
+  actions: string[]
+  completeStatus: string
+  inProgressStatus: string
+  completeNote: string
+  note: string
+}
+
+const props = defineProps<{
+  mode: string
+  step: number
+  info: {
+    injection?: InjectionContent
+    replacement?: ReplacementContent
+    operation?: OperationContent
+    sourceExamples?: SourceExample[]
+    replay?: ReplayContent
+  }
+}>()
 const emit = defineEmits<{ seek: [step: number] }>()
 
-const initialEvents = [
-  { seq: 7, type: 'system/message', title: '系统提示词' },
-  { seq: 8, type: 'user/message', title: '用户问题' },
-  { seq: 9, type: 'user/message', title: '运行环境信息' },
-  { seq: 10, type: 'user/message', title: 'Skill 列表' },
-  { seq: 11, type: 'user/message', title: '时间信息' },
-]
-const injectionIndex = computed(() => Math.min(4, Math.max(0, props.step)))
-const selectedEvent = computed(() => initialEvents[injectionIndex.value])
-const initialSurface = computed(() => initialEvents.slice(0, injectionIndex.value + 1))
-const selectedText = computed(() => {
-  if (injectionIndex.value === 0) return props.lines[194]
-  if (injectionIndex.value === 1) return props.lines[200]
-  return selectedEvent.value.title
-})
+const injection = computed(() => props.info.injection)
+const replacement = computed(() => props.info.replacement)
+const operation = computed(() => props.info.operation)
+const replay = computed(() => props.info.replay)
 
-const eventLabels = ['系统提示词', '用户 A', '回答 A', '用户 B', '回答 B', '用户 C', '回答 C', '历史摘要']
+const initialEvents = computed(() => injection.value?.events ?? [])
+const injectionIndex = computed(() => Math.min(4, Math.max(0, props.step)))
+const selectedEvent = computed(() => initialEvents.value[injectionIndex.value])
+const initialSurface = computed(() => initialEvents.value.slice(0, injectionIndex.value + 1))
+
 const initialLog = [1, 2, 3, 4, 5, 6, 7]
 const compactedLog = [...initialLog, 8]
 const replacementStep = computed(() => Math.min(3, Math.max(0, props.step)))
 const replacementLog = computed(() => replacementStep.value === 0 ? initialLog : compactedLog)
 const replacementSurface = computed(() => replacementStep.value === 0 ? initialLog
   : replacementStep.value === 1 ? compactedLog : [1, 8, 6, 7])
-const replacementNotes = [
-  '原始事件顺序，也是当前 Surface 的顺序。',
-  '事件 8 刚刚写入日志。仅过滤消息类型，会把它放到事件 6、7 之后。',
-  'replace：用事件 8 替换 Surface 当前的事件 2–5。',
-  'Surface 顺序是 [1, 8, 6, 7]，原始 Event Log 仍保留 1–8。',
-]
-const replacementNote = computed(() => replacementNotes[replacementStep.value])
-
 const opStep = computed(() => Math.min(2, Math.max(0, props.step)))
 const opNodes = computed(() => opStep.value === 0 ? [1, 2, 3] : opStep.value === 1 ? [1, 2, 3, 4] : [1, 5, 4])
 const opBefore = computed(() => opStep.value === 2 ? [1, 2, 3, 4] : [1, 2, 3])
-const appendCode = `if (plan?.kind === 'append') {
-  state.nodes.push(plan.seq)
-}`
-const replaceCode = `else if (plan?.kind === 'replace') {
-  state.nodes.splice(
-    plan.startIdx,
-    plan.endIdx - plan.startIdx + 1,
-    plan.seq
-  )
-  state.replaceGeneration += 1
-  state.contentGeneration += 1
-}`
-
-const toolSource = { seq: 21, type: 'tool/result', surfaceOp: 'append', sourceEventSeqs: [20] }
-const compactSource = { seq: 8, type: 'user/message', surfaceOp: { op: 'replace', startSeq: 2, endSeq: 5 }, sourceEventSeqs: [2, 3, 4, 5] }
-const sourceExample = computed(() => props.step > 0 ? compactSource : toolSource)
-const sourceJson = computed(() => {
-  const text = props.lines[props.step > 0 ? 252 : 249]
-  if (text) {
-    try { return JSON.stringify(JSON.parse(text), null, 2) } catch { return JSON.stringify(sourceExample.value, null, 2) }
-  }
-  return JSON.stringify(sourceExample.value, null, 2)
-})
-
+const sourceExample = computed(() => props.info.sourceExamples?.[props.step > 0 ? 1 : 0])
+const sourceJson = computed(() => JSON.stringify(sourceExample.value?.event, null, 2))
 const replayStep = computed(() => Math.min(4, Math.max(0, props.step)))
 const replayCount = computed(() => [0, 3, 5, 7, 8][replayStep.value])
 const replayNodes = computed(() => replayCount.value === 8 ? [1, 8, 6, 7] : initialLog.slice(0, replayCount.value))
-const replayCode = [
-  'const surface = []',
-  'for (const event of eventLog) {',
-  '  const operation = event.surfaceOp',
-  '  if (!operation) { continue }',
-  "  if (operation === 'append') {",
-  '    surface.push(event.seq)',
-  '  }',
-  "  if (operation.op === 'replace') {",
-  '    const start = surface.indexOf(operation.startSeq)',
-  '    const end = surface.indexOf(operation.endSeq)',
-  '    surface.splice(start, end - start + 1, event.seq)',
-  '  }',
-  '}',
-]
 function replayLineActive(index: number): boolean {
   if (replayStep.value === 0) return index === 0
   if (replayStep.value === 4) return index >= 7 && index <= 11
@@ -89,84 +112,84 @@ function replayLineActive(index: number): boolean {
 
 <template>
   <div class="history-stage">
-    <div v-if="mode === 'inject'" class="injection">
+    <div v-if="mode === 'inject' && injection && selectedEvent" class="injection">
       <div class="inject-main">
         <div class="events-pane">
-          <header class="section-label">Event Log <span>首次请求 · 节选</span></header>
+          <header class="section-label">{{ injection.logTitle }} <span>{{ injection.logSubtitle }}</span></header>
           <button v-for="(event, index) in initialEvents" :key="event.seq" class="event-line" :class="{ 'row-selected': index === injectionIndex, 'row-done': index < injectionIndex }" @click="emit('seek', index)">
             <span class="seq">#{{ event.seq }}</span><span class="event-type">{{ event.type }}</span><span>{{ event.title }}</span><span class="event-check">{{ index <= injectionIndex ? '✓' : '·' }}</span>
           </button>
-          <div class="other-request"><span class="seq">#12</span><div><strong>request/header</strong><p>工具定义、模型配置等</p></div><span>Tools</span></div>
+          <div class="other-request"><span class="seq">#{{ injection.requestHeader.seq }}</span><div><strong>{{ injection.requestHeader.type }}</strong><p>{{ injection.requestHeader.description }}</p></div><span>{{ injection.requestHeader.label }}</span></div>
         </div>
         <div class="inject-preview">
           <header class="section-label"><span class="event-badge">#{{ selectedEvent.seq }}</span>{{ selectedEvent.title }}</header>
-          <div class="original-text" :class="{ quotation: injectionIndex < 2 }">{{ selectedText }}</div>
-          <div v-if="injectionIndex >= 2" class="inject-note">{{ selectedEvent.type }} · 自动注入</div>
-          <div class="surface-label">下一次模型请求</div>
-          <div class="request-fields"><span class="request-field"><b>Message[]</b> 历史消息</span><span class="request-plus">+</span><span class="request-field separate"><b>Tools</b> 工具定义</span></div>
-          <p class="small-note">#12 的工具定义通过请求字段提供。</p>
+          <div class="original-text" :class="{ quotation: injectionIndex < 2 }">{{ selectedEvent.text }}</div>
+          <div v-if="injectionIndex >= 2" class="inject-note">{{ selectedEvent.type }} · {{ injection.autoInjectLabel }}</div>
+          <div class="surface-label">{{ injection.requestTitle }}</div>
+          <div class="request-fields"><span class="request-field"><b>{{ injection.historyField.name }}</b> {{ injection.historyField.description }}</span><span class="request-plus">+</span><span class="request-field separate"><b>{{ injection.toolsField.name }}</b> {{ injection.toolsField.description }}</span></div>
+          <p class="small-note">{{ injection.requestNote }}</p>
         </div>
       </div>
-      <div class="surface-strip"><span class="section-label">Surface</span><TransitionGroup name="history-list" tag="div" class="inline-nodes"><span v-for="event in initialSurface" :key="event.seq" class="small-node" :class="{ current: event.seq === selectedEvent.seq }">{{ event.seq }}</span></TransitionGroup><span class="array-display">[{{ initialSurface.map(event => event.seq).join(', ') }}]</span></div>
+      <div class="surface-strip"><span class="section-label">{{ injection.surfaceTitle }}</span><TransitionGroup name="history-list" tag="div" class="inline-nodes"><span v-for="event in initialSurface" :key="event.seq" class="small-node" :class="{ current: event.seq === selectedEvent.seq }">{{ event.seq }}</span></TransitionGroup><span class="array-display">[{{ initialSurface.map(event => event.seq).join(', ') }}]</span></div>
     </div>
 
-    <div v-else-if="mode === 'replace'" class="replace-mode">
+    <div v-else-if="mode === 'replace' && replacement" class="replace-mode">
       <div class="replace-strip">
-        <header class="section-label">Event Log <span>按记录顺序，只追加</span></header>
+        <header class="section-label">{{ replacement.logTitle }} <span>{{ replacement.logSubtitle }}</span></header>
         <TransitionGroup name="history-list" tag="div" class="node-track">
-          <div v-for="seq in replacementLog" :key="seq" class="sequence-node" :class="{ archived: replacementStep >= 2 && seq >= 2 && seq <= 5, addition: seq === 8, oldrange: replacementStep === 1 && seq >= 2 && seq <= 5 }"><b>{{ seq }}</b><span>{{ eventLabels[seq - 1] }}</span></div>
+          <div v-for="seq in replacementLog" :key="seq" class="sequence-node" :class="{ archived: replacementStep >= 2 && seq >= 2 && seq <= 5, addition: seq === 8, oldrange: replacementStep === 1 && seq >= 2 && seq <= 5 }"><b>{{ seq }}</b><span>{{ replacement.eventLabels[seq - 1] }}</span></div>
         </TransitionGroup>
       </div>
-      <div class="replace-divider"><div><span v-if="replacementStep === 1" class="filter-status">filter → [1, 2, 3, 4, 5, 6, 7, 8]</span><span v-else-if="replacementStep >= 2" class="replace-status">replace(2…5, 8)</span><span v-else class="muted">SurfaceOp: append</span></div><p>{{ replacementNote }}</p></div>
+      <div class="replace-divider"><div><span v-if="replacementStep === 1" class="filter-status">{{ replacement.filterStatus }}</span><span v-else-if="replacementStep >= 2" class="replace-status">{{ replacement.replaceStatus }}</span><span v-else class="muted">{{ replacement.appendStatus }}</span></div><p>{{ replacement.notes[replacementStep] }}</p></div>
       <div class="replace-strip">
-        <header class="section-label">Surface <span>下一次模型可见历史</span></header>
+        <header class="section-label">{{ replacement.surfaceTitle }} <span>{{ replacement.surfaceSubtitle }}</span></header>
         <TransitionGroup name="history-list" tag="div" class="node-track">
-          <div v-for="seq in replacementSurface" :key="seq" class="sequence-node" :class="{ oldrange: replacementStep === 1 && seq >= 2 && seq <= 5, addition: seq === 8, wrongplace: seq === 8 && replacementStep === 1 }"><b>{{ seq }}</b><span>{{ eventLabels[seq - 1] }}</span></div>
+          <div v-for="seq in replacementSurface" :key="seq" class="sequence-node" :class="{ oldrange: replacementStep === 1 && seq >= 2 && seq <= 5, addition: seq === 8, wrongplace: seq === 8 && replacementStep === 1 }"><b>{{ seq }}</b><span>{{ replacement.eventLabels[seq - 1] }}</span></div>
         </TransitionGroup>
       </div>
-      <div class="sequence-footer"><span>Surface = <b>[{{ replacementSurface.join(', ') }}]</b></span><span v-if="replacementStep === 1" class="coral">摘要没有出现在 C 对话之前</span><span v-if="replacementStep >= 2" class="green">摘要位于 6、7 之前</span></div>
+      <div class="sequence-footer"><span>Surface = <b>[{{ replacementSurface.join(', ') }}]</b></span><span v-if="replacementStep === 1" class="coral">{{ replacement.wrongPlacement }}</span><span v-if="replacementStep >= 2" class="green">{{ replacement.correctPlacement }}</span></div>
     </div>
 
-    <div v-else-if="mode === 'op'" class="op-mode">
+    <div v-else-if="mode === 'op' && operation" class="op-mode">
       <div class="code-panel">
-        <header class="section-label">源码中的两种操作</header>
-        <div class="code-segment" :class="{ 'code-active': opStep === 1 }"><pre>{{ appendCode }}</pre></div>
-        <div class="code-segment" :class="{ 'code-active': opStep === 2 }"><pre>{{ replaceCode }}</pre></div>
+        <header class="section-label">{{ operation.codeHeading }}</header>
+        <div class="code-segment" :class="{ 'code-active': opStep === 1 }"><pre>{{ operation.appendCode }}</pre></div>
+        <div class="code-segment" :class="{ 'code-active': opStep === 2 }"><pre>{{ operation.replaceCode }}</pre></div>
       </div>
       <div class="op-example">
-        <header class="section-label">surfaceOp <span>将事件放进 Surface</span></header>
-        <div class="op-values"><span :class="{ 'value-active': opStep === 1 }">'append'</span><span :class="{ 'value-active': opStep === 2 }">{ op: 'replace', startSeq, endSeq }</span></div>
-        <div class="op-caption">操作前</div><div class="inline-nodes before-op"><span v-for="seq in opBefore" :key="seq" class="small-node" :class="{ oldrange: opStep === 2 && (seq === 2 || seq === 3) }">{{ seq }}</span></div>
-        <div class="action-statement" :class="{ green: opStep === 2 }"><span class="down">↓</span>{{ opStep === 0 ? '已存在 3 个节点' : opStep === 1 ? 'push(4)' : 'splice(1, 2, 5)' }}</div>
-        <div class="op-caption">操作后</div><TransitionGroup name="history-list" tag="div" class="inline-nodes after-op"><span v-for="seq in opNodes" :key="seq" class="small-node" :class="{ current: (opStep === 1 && seq === 4) || (opStep === 2 && seq === 5) }">{{ seq }}</span></TransitionGroup>
-        <p class="small-note">{{ opStep === 2 ? 'startSeq=2、endSeq=3 对应当前 Surface 的位置索引 1 和 2。' : opStep === 1 ? '事件 4 进入队尾。' : 'append 与 replace 都产生确定的节点顺序。' }}</p>
+        <header class="section-label">{{ operation.operationTitle }} <span>{{ operation.operationSubtitle }}</span></header>
+        <div class="op-values"><span :class="{ 'value-active': opStep === 1 }">{{ operation.appendLabel }}</span><span :class="{ 'value-active': opStep === 2 }">{{ operation.replaceLabel }}</span></div>
+        <div class="op-caption">{{ operation.beforeLabel }}</div><div class="inline-nodes before-op"><span v-for="seq in opBefore" :key="seq" class="small-node" :class="{ oldrange: opStep === 2 && (seq === 2 || seq === 3) }">{{ seq }}</span></div>
+        <div class="action-statement" :class="{ green: opStep === 2 }"><span class="down">↓</span>{{ operation.steps[opStep].action }}</div>
+        <div class="op-caption">{{ operation.afterLabel }}</div><TransitionGroup name="history-list" tag="div" class="inline-nodes after-op"><span v-for="seq in opNodes" :key="seq" class="small-node" :class="{ current: (opStep === 1 && seq === 4) || (opStep === 2 && seq === 5) }">{{ seq }}</span></TransitionGroup>
+        <p class="small-note">{{ operation.steps[opStep].note }}</p>
       </div>
     </div>
 
-    <div v-else-if="mode === 'sources'" class="sources-mode">
-      <div class="code-panel"><header class="section-label">{{ step > 0 ? '压缩摘要' : '工具执行结果' }} · 事件 JSON</header><pre class="source-code">{{ sourceJson }}</pre></div>
+    <div v-else-if="mode === 'sources' && sourceExample" class="sources-mode">
+      <div class="code-panel"><header class="section-label">{{ sourceExample.heading }} · 事件 JSON</header><pre class="source-code">{{ sourceJson }}</pre></div>
       <div class="source-diagram">
         <header class="section-label">sourceEventSeqs <span>来源事件</span></header>
         <div class="source-head">当前事件</div>
-        <div class="source-result"><b>#{{ sourceExample.seq }}</b><div><span>{{ sourceExample.type }}</span><strong>{{ step > 0 ? '历史摘要' : '工具执行结果' }}</strong></div></div>
-        <div class="source-arrow"><span>sourceEventSeqs:</span> [{{ sourceExample.sourceEventSeqs.join(', ') }}]</div>
+        <div class="source-result"><b>#{{ sourceExample.event.seq }}</b><div><span>{{ sourceExample.event.type }}</span><strong>{{ sourceExample.currentLabel }}</strong></div></div>
+        <div class="source-arrow"><span>sourceEventSeqs:</span> [{{ sourceExample.event.sourceEventSeqs.join(', ') }}]</div>
         <div class="source-head">引用的原始日志事件</div>
-        <div class="source-nodes"><div v-for="seq in sourceExample.sourceEventSeqs" :key="seq" class="source-node"><b>#{{ seq }}</b><span>{{ step > 0 ? eventLabels[seq - 1] : 'tool/call' }}</span></div></div>
-        <p class="source-explain">{{ step > 0 ? (lines[253] || '表示这条摘要引用了哪些历史事件') : (lines[250] || '表示事件 21 是执行事件 20 对应的工具调用产生的结果') }}</p>
+        <div class="source-nodes"><div v-for="(seq, index) in sourceExample.event.sourceEventSeqs" :key="seq" class="source-node"><b>#{{ seq }}</b><span>{{ sourceExample.sourceLabels[index] }}</span></div></div>
+        <p class="source-explain">{{ sourceExample.explanation }}</p>
       </div>
     </div>
 
-    <div v-else-if="mode === 'rebuild'" class="rebuild-mode">
-      <div class="code-panel replay-code"><header class="section-label">重建 Surface · 简化代码</header><pre><span v-for="(line, index) in replayCode" :key="index" :class="{ 'replay-code-current': replayLineActive(index) }">{{ line }}</span></pre></div>
+    <div v-else-if="mode === 'rebuild' && replay" class="rebuild-mode">
+      <div class="code-panel replay-code"><header class="section-label">{{ replay.codeHeading }}</header><pre><span v-for="(line, index) in replay.code" :key="index" :class="{ 'replay-code-current': replayLineActive(index) }">{{ line }}</span></pre></div>
       <div class="replay-diagram">
-        <header class="section-label">持久化 Event Log <span>已回放 {{ replayCount }} / 8</span></header>
+        <header class="section-label">{{ replay.logTitle }} <span>已回放 {{ replayCount }} / 8</span></header>
         <div class="replay-log"><button v-for="seq in compactedLog" :key="seq" class="replay-node" :class="{ 'replayed': seq <= replayCount, addition: seq === 8 && replayCount === 8 }" :title="`回放至事件 ${seq}`" @click="emit('seek', seq <= 3 ? 1 : seq <= 5 ? 2 : seq <= 7 ? 3 : 4)"><b>{{ seq }}</b><span>{{ seq === 8 ? 'replace' : 'append' }}</span></button></div>
-        <div class="replay-action"><span class="down">↓</span>{{ replayStep === 0 ? '程序重启，内存 Surface 清空' : replayStep === 4 ? '执行原始日志中最后一条 replace 操作' : `按日志次序回放 append 事件 1–${replayCount}` }}</div>
-        <header class="section-label">内存中的 Surface <span>{{ replayStep === 4 ? '恢复完成' : '正在重建' }}</span></header>
+        <div class="replay-action"><span class="down">↓</span>{{ replay.actions[replayStep] }}</div>
+        <header class="section-label">{{ replay.surfaceTitle }} <span>{{ replayStep === 4 ? replay.completeStatus : replay.inProgressStatus }}</span></header>
         <div class="replay-memory"><div v-if="!replayNodes.length" class="empty-surface">[ ]</div><TransitionGroup name="history-list" tag="div" class="inline-nodes"><span v-for="seq in replayNodes" :key="seq" class="small-node" :class="{ current: seq === 8 }">{{ seq }}</span></TransitionGroup></div>
         <p class="surface-result">Surface = <b>[{{ replayNodes.join(', ') }}]</b></p>
-        <p v-if="replayStep === 4" class="replay-done">✓ 恢复了与压缩后完全相同的顺序</p>
-        <p v-else class="small-note">只要事件日志相同，重放相同的操作即可重建相同的 Surface 顺序。</p>
+        <p v-if="replayStep === 4" class="replay-done">{{ replay.completeNote }}</p>
+        <p v-else class="small-note">{{ replay.note }}</p>
       </div>
     </div>
   </div>
