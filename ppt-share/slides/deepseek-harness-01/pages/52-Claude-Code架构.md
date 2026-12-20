@@ -12,7 +12,7 @@ credit:
 ```
 
 <!--
+
 Claude Code的架构长这样
 
-<https://github.com/VILA-Lab/Dive-into-Claude-Code/blob/main/assets/layered_architecture.png>
 -->

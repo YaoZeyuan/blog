@@ -26,19 +26,25 @@ diagram:
 ```
 
 <!--
-Cordis 插件: Harness的操作系统
 
-讲完了日志和工具，接下来就是如何把这两个功能合并起来----这就要提到DeepSeek Harness 的基座：Cordis框架了
+回看一下我们最初的Agent Loop的样子：只有四步，而现在长这样
 
-<https://cordis.moe/zh-CN/guide/>
+```mermaid
+flowchart TB
+    subgraph C["Cordis 插件运行时"]
+        direction TB
+        A["Agent Loop"]
 
-<https://mp.weixin.qq.com/s/3vtCkp6EbA5MhRERD6f17A>
+        A --\> B["会话与日志"]
+        A --\> D["上下文管理"]
+        A --\> E["工具调用"]
+        A --\> F["模型调用"]
 
-讲完了日志和工具，我们就可以建立起基本的Agent Loop框架了
+        B --\> B1["JSONL / SQLite"]
+        D --\> D1["时间注入 / 上下文压缩"]
+        E --\> E1["网页搜索 / 文件读写 / Shell"]
+        F --\> F1["DeepSeek / 其他模型适配器"]
+    end
+```
 
-最开始我们的Agent Loop长这样
-
-大致是这个样子
-
-flowchart TB subgraph C["Cordis 插件运行时"] direction TB A["Agent Loop"] A --&gt; B["会话与日志"] A --&gt; D["上下文管理"] A --&gt; E["工具调用"] A --&gt; F["模型调用"] B --&gt; B1["JSONL / SQLite"] D --&gt; D1["时间注入 / 上下文压缩"] E --&gt; E1["网页搜索 / 文件读写 / Shell"] F --&gt; F1["DeepSeek / 其他模型适配器"] end
 -->

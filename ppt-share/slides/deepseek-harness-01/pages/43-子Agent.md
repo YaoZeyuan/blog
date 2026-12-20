@@ -36,13 +36,9 @@ child:
 ```
 
 <!--
-调用SubAgent在主进程视角下也是工具
 
-TOOL_SUBAGENT
-
-const definition = defineTool({ name: toolName, guidance: { section: DELEGATION_SECTION, order: 'TOOL_SUBAGENT', retirement: 'The subagent delegation tools are no longer available. Their instructions no longer apply.',
-
-<https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/tool-subagent/src/index.ts#L223>
+进一步的，SubAgent调用在主进程视角下也是[工具](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/tool-subagent/src/index.ts#L223)
 
 只不过SubAgent在调用方视角下是tool call，但在自身视角下是一个独立Agent Session会话，也会单独记录日志。只是要将执行结果作为tool_result 返回给调用方而已
+
 -->

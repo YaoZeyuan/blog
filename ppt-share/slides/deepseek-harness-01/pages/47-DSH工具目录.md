@@ -12,11 +12,7 @@ catalog:
 ```
 
 <!--
-DeepSeek Harness
-
-注册在ctx.tools下
-
-<https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/tool-catalog.zh.md>
+而 DeepSeek Harness 的工具都注册在[ctx.tools](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/tool-catalog.zh.md)下
 
 这里也是仅列举部分
 
@@ -36,4 +32,5 @@ DeepSeek Harness
 | @deepseek-ai/dsh-tool-present                              | present                                                                                                       | ctx.workingDirectory、ctx.tools, ctx.fs, ctx.agents                                                                                           | tool/call, deliverables/presented 在成功的最终结果之后, tool/result                                              | -                | 交付归调用方 Session 所有；Web ui-deliverables 提供源文件打开与卡片。                                                                                                                                                                                                                                                                                                                                                             |
 | @deepseek-ai/dsh-tool-pwsh                                 | pwsh                                                                                                          | ctx.workingDirectory、ctx.tools、ctx.shell、ctx.systemPrompt、ctx.shellEnv、ctx.jobs for run_in_background and the job-backed foreground path | tool/call、tool/result                                                                                           | -                | pwsh 工具是 Windows 组合中 bash 执行器 seam 的 PowerShell 方言消费方（由 @deepseek-ai/dsh-pwsh-local 等 PowerShell 执行器为 ctx.shell 提供后端）；除沙箱接口外，它逐项对应 bash 工具调用。使用 run_in_background 的运行会注册到通用 ctx.jobs 运行时，并通过 job_* 工具收集／停止；托管的 DSH_* 环境来自 @deepseek-ai/dsh-shell-env。每次调用都在新进程中运行，不使用持久 PTY 会话。路径采用原生 C:\... 形式，变量采用 $env:NAME。 |
 | @deepseek-ai/dsh-tool-cordis                               | cordis_inspect                                                                                                | ctx.tools, ctx.cordisInspect                                                                                                                  | tool/call, tool/result                                                                                           | -                | Desktop 标准模式、创造模式和 SDK profile 提供一个只读运行时检查工具。省略 query 获取 provider 目录；传入 query 查询已声明的方法。Cordis host runner 提供检查注册表；Client 查询需要已连接页面。持久化变更编写为组合包，再通过 plugin_manager 安装。                                                                                                                                                                               |
+
 -->
