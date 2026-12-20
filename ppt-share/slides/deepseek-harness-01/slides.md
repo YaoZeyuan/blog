@@ -1,6 +1,6 @@
 ---
 theme: default
-title: '从回车发送到响应，中间发生了什么 DeepSeek Harness解析1️⃣'
+title: '从回车到响应，中间发生了什么 DeepSeek Harness解析1️⃣'
 aspectRatio: 16/9
 canvasWidth: 1280
 colorSchema: dark
@@ -22,7 +22,7 @@ clicks: 0
 <DshTalk :page="1" :step="$clicks" :active="$nav.currentSlideNo === 1" @seek="$nav.go(1, $event)" @jump="$nav.go($event)" />
 
 <!--
-从回车发送到响应，中间发生了什么 DeepSeek Harness解析1️⃣
+大家好，今天和大家分享的是「从敲下回车到AI响应，中间发生了什么」，也是 DeepSeek Harness解析的第一部分
 -->
 
 ---
@@ -504,8 +504,8 @@ clicks: 2
 <!--
 具体实现
 
-| 官方术语 | 中文理解 | 用途 | 
-|---|---|---| | Session Event Log | 会话事件日志 | 记录发生过什么 | 
+| 官方术语 | 中文理解 | 用途 |
+| -------- | -------- | ---- || Session Event Log | 会话事件日志 | 记录发生过什么 | 
 | Session Surface | 会话的有序投影 | 记录当前应该使用哪些事件构建模型历史，以及它们的排列顺序 |
 
 涉及概念
@@ -635,19 +635,19 @@ clicks: 11
 
 第一轮对话
 
-| seq | 事件类型 | 含义 | 进入 Surface | 
-|---:|---|---|:---:| 
-| 3 | inbox/enqueue | 用户消息进入队列 | ❌ | 
-| 4 | turn/start | 轮次开始 | ❌ | 
-| 5 | 收件箱消费事件 | 消费用户输入 | ❌ | 
-| 6 | step/start | 步骤开始 | ❌ | 
-| 7 | system/message | 系统提示词 | ✅ | 
-| 8 | user/message | 你的原始问题 | ✅ | 
-| 9 | user/message | 运行环境信息 | ✅ | 
-| 10 | user/message | Skill 列表 | ✅ | 
-| 11 | user/message | 时间信息 | ✅ | 
-| 12 | request/header | 模型配置、工具定义等 | ❌ | 
-| 13 | request/context | 上下文窗口信息 | ❌ |
+|  seq | 事件类型        | 含义                 | 进入 Surface |
+| ---: | --------------- | -------------------- | :----------: |
+|    3 | inbox/enqueue   | 用户消息进入队列     |      ❌       |
+|    4 | turn/start      | 轮次开始             |      ❌       |
+|    5 | 收件箱消费事件  | 消费用户输入         |      ❌       |
+|    6 | step/start      | 步骤开始             |      ❌       |
+|    7 | system/message  | 系统提示词           |      ✅       |
+|    8 | user/message    | 你的原始问题         |      ✅       |
+|    9 | user/message    | 运行环境信息         |      ✅       |
+|   10 | user/message    | Skill 列表           |      ✅       |
+|   11 | user/message    | 时间信息             |      ✅       |
+|   12 | request/header  | 模型配置、工具定义等 |      ❌       |
+|   13 | request/context | 上下文窗口信息       |      ❌       |
 
 surface状态：[7, 8, 9, 10, 11]
 -->
@@ -663,17 +663,17 @@ clicks: 9
 <!--
 决定调用skill、web_search、pwsh三个工具后
 
-| seq | 事件类型 | 含义 | 进入 Surface | 
-|---:|---|---|:---:| 
-| 19 | assistant/message | 模型回复，包含三个工具调用请求 | ✅ | 
-| 20 | tool/call | 执行 skill | ❌ | 
-| 21 | tool/result | skill 执行结果 | ✅ | 
-| 22 | tool/call | 执行 web_search | ❌ | 
-| 26 | tool/result | web_search 执行结果 | ✅ | 
-| 27 | tool/call | 执行 pwsh | ❌ | 
-| 30 | tool/result | pwsh 执行失败的结果 | ✅ | 
-| 31 | step/end | 当前步骤结束 | ❌ | 
-| 32 | step/start | 下一个步骤开始 | ❌ |
+|  seq | 事件类型          | 含义                           | 进入 Surface |
+| ---: | ----------------- | ------------------------------ | :----------: |
+|   19 | assistant/message | 模型回复，包含三个工具调用请求 |      ✅       |
+|   20 | tool/call         | 执行 skill                     |      ❌       |
+|   21 | tool/result       | skill 执行结果                 |      ✅       |
+|   22 | tool/call         | 执行 web_search                |      ❌       |
+|   26 | tool/result       | web_search 执行结果            |      ✅       |
+|   27 | tool/call         | 执行 pwsh                      |      ❌       |
+|   30 | tool/result       | pwsh 执行失败的结果            |      ✅       |
+|   31 | step/end          | 当前步骤结束                   |      ❌       |
+|   32 | step/start        | 下一个步骤开始                 |      ❌       |
 
 surface变为 [7, 8, 9, 10, 11, 19, 21, 26, 30]
 
@@ -805,8 +805,8 @@ clicks: 5
 
 压缩前
 
-| seq | 事件类型 | 含义 | 
-|---:|---|---| | 598 | command/run | 执行 /compact | 
+|  seq | 事件类型 | 含义 |
+| ---: | -------- | ---- || 598 | command/run | 执行 /compact | 
 | 599 | compaction/start | 压缩开始 | 
 | 601 | compaction/summary | 记录生成的摘要、用量和压缩范围等 | 
 | 602 | user/message | 生成携带摘要的消息，执行 Surface 替换 | 
@@ -814,8 +814,8 @@ clicks: 5
 
 压缩后
 
-| seq | 内容 | 
-|---:|---| | 7 | 系统提示词 | 
+|  seq | 内容 |
+| ---: | ---- || 7 | 系统提示词 | 
 | 602 | 压缩后的历史摘要消息 | 
 | 594 | 上一轮保留下来的模型回复 |
 
@@ -1057,22 +1057,22 @@ DeepSeek Harness
 
 这里也是仅列举部分
 
-| 工具包 | 模型可见名称 | 依赖 | 写入／影响 | 随产品发布的别名 | 部署说明 | 
-| --- | --- | --- | --- | --- | --- | 
-| @deepseek-ai/dsh-im | im_history, im_members, im_read, im_read_file, im_read_image, im_reply, im_send, im_send_file | ctx.tools, ctx.im, ctx.systemPrompt, ctx.fs + ctx.workingDirectory (im_send_file) | tool/call, IM send receipts for publication, tool/result | - | 读取调用方可使用的聊天中的消息、历史页与媒体，显式发布 markdown 消息、回复或文件，并读取消息中的一张图片或一个文件。tools.readOnly 只注册读取工具。除非会话以流式方式回复，否则助手输出保持私有；结果不确定的发送绝不会自动重试。 | 
-| @deepseek-ai/dsh-tool-session-control | session_send_message | ctx.tools、ctx.sessionController、ctx.workspaceRegistry、调用 Agent | tool/call、接收方的 agent/inbox/spliced、tool/result | - | dsh-web-app bundle 以禁用行挂载本包；Web Session controller 负责激活每个目标。 | 
-| @deepseek-ai/dsh-plugin-manager | plugin_manager | ctx.tools, ctx.pluginManager, ctx.sandboxPolicy | tool/call, tool/result, user/message | - | - | 
-| @deepseek-ai/dsh-plugin-market | plugin_market | ctx.tools, ctx.pluginMarket | tool/call, tool/result | - | - | 
-| @deepseek-ai/dsh-mcp-resources | list_mcp_resource_templates, list_mcp_resources, read_mcp_resource | ctx.tools, ctx.mcpResources | tool/call, tool/result | - | - | 
-| @deepseek-ai/dsh-experimental-browser-use-stagehand-native | stagehand_act、stagehand_extract、stagehand_navigate、stagehand_observe、stagehand_screenshot、stagehand_tabs | ctx.browserUse、ctx.agents、ctx.tools、ctx.systemPrompt | tool/call、tool/result | - | - | 
-| @deepseek-ai/dsh-tool-ask-user | ask_user_question | ctx.tools、ctx.userQuestions | tool/call、tool/result after an answer or timeout、late user/message | - | ask_user_question 默认保持原有阻塞行为；设置 mode: timed 后才启用前台超时与 pending 结果，同时问题仍可回答；timed 模式内 timeout: -1 让本次调用无限期阻塞。 | 
-| @deepseek-ai/dsh-tool-registry-ptc | run_code | ctx.workingDirectory (Agent executions)、ctx.tools、ctx.ptcRuntime、ctx.systemPrompt | tool/call、one tool/ptc-dispatch-start + tool/ptc-dispatch pair per bridged sub-call、tool/result | - | PTC 根注册表只向模型公开 run_code，并在生成的 TypeScript SDK 中声明其作用域提供的其他工具。程序绑定按提交顺序进入共享的受守卫工具流水线；并行安全的函数体最多重叠 maxParallelSubCalls 个，嵌套结果保持与外层程序关联。最终超时时间与 maxSubCallsPerMinute 决定调用总额度；超限会终止程序。 | 
-| @deepseek-ai/dsh-plan-mode | exit_plan_mode | ctx.tools、ctx.systemPrompt、ctx.agents、ctx.userQuestions (execution time, opportunistic) | tool/call、plan/mode inactive on an approved review、tool/result | - | 规划未激活时，exit_plan_mode 仍保留在面向模型的 schema 中，这样状态转换不会在规划策略变更之外额外造成工具目录变动。其执行路径会拒绝规划模式之外的调用；在规划模式下，它通过用户交互 seam 提交计划（批准／根据反馈继续规划），批准后会在步骤边界记录规划模式已停用。 | 
-| @deepseek-ai/dsh-tool-bash | bash | ctx.workingDirectory、ctx.tools、ctx.shell、ctx.systemPrompt、ctx.shellEnv、ctx.jobs for run_in_background and the job-backed foreground path | tool/call、tool/result | - | bash 工具是 bash 执行器 seam 面向模型的消费方。组合中有 job 注册表时，每次调用一启动就注册到通用 ctx.jobs 运行时，并通过 job_* 工具（来自 @deepseek-ai/dsh-tool-jobs）收集／停止；没有注册表或 enableRunInBackground: false 时，工具注册不带 run_in_background 参数的纯前台 schema。 | 
-| @deepseek-ai/dsh-tool-document | document_convert、document_recalculate、document_render | ctx.workingDirectory、ctx.tools、ctx.fs、ctx.agents、ctx.officeKit、ctx.attachments and ctx.llm for document_render | tool/call、tool/result with rendered image attachments、temporary converted files in the Office kit output store | - | Agent 成功加载 Office 技能后，从下一步起向其声明这些工具；上一次请求头已声明 Office 工具时继续保留。未安装 LibreOffice Kit 时，已声明工具的调用以 Office 服务的 unavailable 错误失败。 | 
-| @deepseek-ai/dsh-tool-present | present | ctx.workingDirectory、ctx.tools, ctx.fs, ctx.agents | tool/call, deliverables/presented 在成功的最终结果之后, tool/result | - | 交付归调用方 Session 所有；Web ui-deliverables 提供源文件打开与卡片。 | 
-| @deepseek-ai/dsh-tool-pwsh | pwsh | ctx.workingDirectory、ctx.tools、ctx.shell、ctx.systemPrompt、ctx.shellEnv、ctx.jobs for run_in_background and the job-backed foreground path | tool/call、tool/result | - | pwsh 工具是 Windows 组合中 bash 执行器 seam 的 PowerShell 方言消费方（由 @deepseek-ai/dsh-pwsh-local 等 PowerShell 执行器为 ctx.shell 提供后端）；除沙箱接口外，它逐项对应 bash 工具调用。使用 run_in_background 的运行会注册到通用 ctx.jobs 运行时，并通过 job_* 工具收集／停止；托管的 DSH_* 环境来自 @deepseek-ai/dsh-shell-env。每次调用都在新进程中运行，不使用持久 PTY 会话。路径采用原生 C:\... 形式，变量采用 $env:NAME。 | 
-| @deepseek-ai/dsh-tool-cordis | cordis_inspect | ctx.tools, ctx.cordisInspect | tool/call, tool/result | - | Desktop 标准模式、创造模式和 SDK profile 提供一个只读运行时检查工具。省略 query 获取 provider 目录；传入 query 查询已声明的方法。Cordis host runner 提供检查注册表；Client 查询需要已连接页面。持久化变更编写为组合包，再通过 plugin_manager 安装。 |
+| 工具包                                                     | 模型可见名称                                                                                                  | 依赖                                                                                                                                          | 写入／影响                                                                                                       | 随产品发布的别名 | 部署说明                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| @deepseek-ai/dsh-im                                        | im_history, im_members, im_read, im_read_file, im_read_image, im_reply, im_send, im_send_file                 | ctx.tools, ctx.im, ctx.systemPrompt, ctx.fs + ctx.workingDirectory (im_send_file)                                                             | tool/call, IM send receipts for publication, tool/result                                                         | -                | 读取调用方可使用的聊天中的消息、历史页与媒体，显式发布 markdown 消息、回复或文件，并读取消息中的一张图片或一个文件。tools.readOnly 只注册读取工具。除非会话以流式方式回复，否则助手输出保持私有；结果不确定的发送绝不会自动重试。                                                                                                                                                                                                 |
+| @deepseek-ai/dsh-tool-session-control                      | session_send_message                                                                                          | ctx.tools、ctx.sessionController、ctx.workspaceRegistry、调用 Agent                                                                           | tool/call、接收方的 agent/inbox/spliced、tool/result                                                             | -                | dsh-web-app bundle 以禁用行挂载本包；Web Session controller 负责激活每个目标。                                                                                                                                                                                                                                                                                                                                                    |
+| @deepseek-ai/dsh-plugin-manager                            | plugin_manager                                                                                                | ctx.tools, ctx.pluginManager, ctx.sandboxPolicy                                                                                               | tool/call, tool/result, user/message                                                                             | -                | -                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| @deepseek-ai/dsh-plugin-market                             | plugin_market                                                                                                 | ctx.tools, ctx.pluginMarket                                                                                                                   | tool/call, tool/result                                                                                           | -                | -                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| @deepseek-ai/dsh-mcp-resources                             | list_mcp_resource_templates, list_mcp_resources, read_mcp_resource                                            | ctx.tools, ctx.mcpResources                                                                                                                   | tool/call, tool/result                                                                                           | -                | -                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| @deepseek-ai/dsh-experimental-browser-use-stagehand-native | stagehand_act、stagehand_extract、stagehand_navigate、stagehand_observe、stagehand_screenshot、stagehand_tabs | ctx.browserUse、ctx.agents、ctx.tools、ctx.systemPrompt                                                                                       | tool/call、tool/result                                                                                           | -                | -                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| @deepseek-ai/dsh-tool-ask-user                             | ask_user_question                                                                                             | ctx.tools、ctx.userQuestions                                                                                                                  | tool/call、tool/result after an answer or timeout、late user/message                                             | -                | ask_user_question 默认保持原有阻塞行为；设置 mode: timed 后才启用前台超时与 pending 结果，同时问题仍可回答；timed 模式内 timeout: -1 让本次调用无限期阻塞。                                                                                                                                                                                                                                                                       |
+| @deepseek-ai/dsh-tool-registry-ptc                         | run_code                                                                                                      | ctx.workingDirectory (Agent executions)、ctx.tools、ctx.ptcRuntime、ctx.systemPrompt                                                          | tool/call、one tool/ptc-dispatch-start + tool/ptc-dispatch pair per bridged sub-call、tool/result                | -                | PTC 根注册表只向模型公开 run_code，并在生成的 TypeScript SDK 中声明其作用域提供的其他工具。程序绑定按提交顺序进入共享的受守卫工具流水线；并行安全的函数体最多重叠 maxParallelSubCalls 个，嵌套结果保持与外层程序关联。最终超时时间与 maxSubCallsPerMinute 决定调用总额度；超限会终止程序。                                                                                                                                        |
+| @deepseek-ai/dsh-plan-mode                                 | exit_plan_mode                                                                                                | ctx.tools、ctx.systemPrompt、ctx.agents、ctx.userQuestions (execution time, opportunistic)                                                    | tool/call、plan/mode inactive on an approved review、tool/result                                                 | -                | 规划未激活时，exit_plan_mode 仍保留在面向模型的 schema 中，这样状态转换不会在规划策略变更之外额外造成工具目录变动。其执行路径会拒绝规划模式之外的调用；在规划模式下，它通过用户交互 seam 提交计划（批准／根据反馈继续规划），批准后会在步骤边界记录规划模式已停用。                                                                                                                                                               |
+| @deepseek-ai/dsh-tool-bash                                 | bash                                                                                                          | ctx.workingDirectory、ctx.tools、ctx.shell、ctx.systemPrompt、ctx.shellEnv、ctx.jobs for run_in_background and the job-backed foreground path | tool/call、tool/result                                                                                           | -                | bash 工具是 bash 执行器 seam 面向模型的消费方。组合中有 job 注册表时，每次调用一启动就注册到通用 ctx.jobs 运行时，并通过 job_* 工具（来自 @deepseek-ai/dsh-tool-jobs）收集／停止；没有注册表或 enableRunInBackground: false 时，工具注册不带 run_in_background 参数的纯前台 schema。                                                                                                                                              |
+| @deepseek-ai/dsh-tool-document                             | document_convert、document_recalculate、document_render                                                       | ctx.workingDirectory、ctx.tools、ctx.fs、ctx.agents、ctx.officeKit、ctx.attachments and ctx.llm for document_render                           | tool/call、tool/result with rendered image attachments、temporary converted files in the Office kit output store | -                | Agent 成功加载 Office 技能后，从下一步起向其声明这些工具；上一次请求头已声明 Office 工具时继续保留。未安装 LibreOffice Kit 时，已声明工具的调用以 Office 服务的 unavailable 错误失败。                                                                                                                                                                                                                                            |
+| @deepseek-ai/dsh-tool-present                              | present                                                                                                       | ctx.workingDirectory、ctx.tools, ctx.fs, ctx.agents                                                                                           | tool/call, deliverables/presented 在成功的最终结果之后, tool/result                                              | -                | 交付归调用方 Session 所有；Web ui-deliverables 提供源文件打开与卡片。                                                                                                                                                                                                                                                                                                                                                             |
+| @deepseek-ai/dsh-tool-pwsh                                 | pwsh                                                                                                          | ctx.workingDirectory、ctx.tools、ctx.shell、ctx.systemPrompt、ctx.shellEnv、ctx.jobs for run_in_background and the job-backed foreground path | tool/call、tool/result                                                                                           | -                | pwsh 工具是 Windows 组合中 bash 执行器 seam 的 PowerShell 方言消费方（由 @deepseek-ai/dsh-pwsh-local 等 PowerShell 执行器为 ctx.shell 提供后端）；除沙箱接口外，它逐项对应 bash 工具调用。使用 run_in_background 的运行会注册到通用 ctx.jobs 运行时，并通过 job_* 工具收集／停止；托管的 DSH_* 环境来自 @deepseek-ai/dsh-shell-env。每次调用都在新进程中运行，不使用持久 PTY 会话。路径采用原生 C:\... 形式，变量采用 $env:NAME。 |
+| @deepseek-ai/dsh-tool-cordis                               | cordis_inspect                                                                                                | ctx.tools, ctx.cordisInspect                                                                                                                  | tool/call, tool/result                                                                                           | -                | Desktop 标准模式、创造模式和 SDK profile 提供一个只读运行时检查工具。省略 query 获取 provider 目录；传入 query 查询已声明的方法。Cordis host runner 提供检查注册表；Client 查询需要已连接页面。持久化变更编写为组合包，再通过 plugin_manager 安装。                                                                                                                                                                               |
 -->
 
 ---
@@ -1262,18 +1262,18 @@ clicks: 9
 <!--
 在这个基座下，DeepSeek所有功能都可以通过插件实现
 
-| 我们观察到的现象 | 背后的插件或模块 | 
-| ----------------------- | --------------------------- | 
-| 了解当前时间 | time-context | 
-| 知道当前工作环境 | runtime-context | 
-| 模型能够读取可用技能列表 | tool-skill | 
-| 模型能够搜索和读取网页 | tool-web | 
-| 模型能执行 PowerShell | tool-pwsh | 
-| 模型能启动子 Agent | tool-subagent | 
-| 上下文过长时会自动压缩 | compaction-basic | 
-| 历史记录可以保存本地 | session-persistence-jsonl | 
-| 可以调用 DeepSeek 模型 | llm-deepseek | 
-| 驱动上述所有交互流程 | agent-loop |
+| 我们观察到的现象         | 背后的插件或模块          |
+| ------------------------ | ------------------------- |
+| 了解当前时间             | time-context              |
+| 知道当前工作环境         | runtime-context           |
+| 模型能够读取可用技能列表 | tool-skill                |
+| 模型能够搜索和读取网页   | tool-web                  |
+| 模型能执行 PowerShell    | tool-pwsh                 |
+| 模型能启动子 Agent       | tool-subagent             |
+| 上下文过长时会自动压缩   | compaction-basic          |
+| 历史记录可以保存本地     | session-persistence-jsonl |
+| 可以调用 DeepSeek 模型   | llm-deepseek              |
+| 驱动上述所有交互流程     | agent-loop                |
 -->
 
 ---

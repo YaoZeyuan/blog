@@ -62,7 +62,7 @@ function blur(e){if(e.target.closest('button')) e.target.closest('button').blur(
 <article class="dsh" :data-page="page" :data-step="n" @click.capture="blur">
   <div class="d-cover" v-if="v==='cover'">
     <div class="d-series">DeepSeek Harness <span>解析1️⃣</span></div>
-    <h1>从回车发送到响应，<br/>中间发生了什么</h1>
+    <h1>从敲下回车到Agent响应，<br/>中间发生了什么</h1>
     <svg viewBox="0 0 495 530" width="495" height="530" aria-hidden="true">
       <defs><marker id="returnArrow" viewBox="0 0 10 10" refX="4.8" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#81c9ff"/></marker></defs>
       <path d="M418 70V298Q418 375 341 375H113" fill="none" stroke="#81c9ff" stroke-width="59" stroke-linejoin="round" marker-end="url(#returnArrow)"/>
