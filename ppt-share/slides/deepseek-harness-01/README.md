@@ -17,7 +17,7 @@
 
 ## 行内 Markdown
 
-标题、说明、图注、列表、图中的文字和交互步骤默认支持 **加粗**、*斜体* 和链接。比如 [第 5 页的图注](./pages/05-五年Agent开发经验.md) 和 [第 4 页的分步正文](./pages/04-L4-底层原理.md) 都可以直接写。
+标题、说明、图注、列表、图中的文字和交互步骤默认支持 **加粗**、*斜体* 和链接。例如 [第 4 页的分步正文](./pages/04-L4-底层原理.md)。
 
 ```yaml
 label: "[国内](https://example.com/)"
@@ -34,8 +34,8 @@ text: "Agent 工程是一个诞生只有 **3年** 的概念。"
 
 - [01-封面.md](./pages/01-封面.md) 的 `heading` 控制封面大标题，`series` 同时用于后续页面的页眉。浏览器标题和博客列表标题取自 [slides.md](./slides.md) 开头的 `title`。
 - 各内页的 `title` 是页标题，`section` 是章节，`view` 选择演示组件。`clicks` 是从初始状态到最后一步的点击次数，五个状态对应 `clicks: 4`。
-- [slides.md](./slides.md) 中的 `src` 顺序决定放映顺序。添加页面时可以复制一份同类页面，再在入口文件相应位置添加一组 `src`，无需改动其他页的文件名。
-- 图片编号对应 `public/figures/<编号>.png`。轨迹回放和 Surface 演示使用 [trace.json](./lib/trace.json) 的事件数据，第 47 页和第 49 页共用 [toolCatalog.ts](./lib/toolCatalog.ts) 的工具记录。
+- [slides.md](./slides.md) 中的 `src` 顺序决定放映顺序。添加页面时可以复制一份同类页面，再在入口文件相应位置添加一组 `src`，调整顺序后可以同步更新文件名的页码前缀。
+- 图片编号对应 `public/figures/<编号>.png`。轨迹回放和 Surface 演示使用 [trace.json](./lib/trace.json) 的事件数据，第 46 页和第 48 页共用 [toolCatalog.ts](./lib/toolCatalog.ts) 的工具记录。
 - 需要改交互或排版时，从 [layouts/talk.vue](./layouts/talk.vue) 和 [DshTalk.vue](./components/DshTalk.vue) 查找对应的 Vue 组件。
 
 ## 本地预览

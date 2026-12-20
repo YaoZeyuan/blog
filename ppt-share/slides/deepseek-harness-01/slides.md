@@ -31,183 +31,183 @@ src: ./pages/04-L4-底层原理.md
 ---
 
 ---
-src: ./pages/06-从表面现象开始.md
+src: ./pages/05-从表面现象开始.md
 ---
 
 ---
-src: ./pages/07-发送和回复.md
+src: ./pages/06-发送和回复.md
 ---
 
 ---
-src: ./pages/08-单向工作流.md
+src: ./pages/07-单向工作流.md
 ---
 
 ---
-src: ./pages/09-模型的两种选择.md
+src: ./pages/08-模型的两种选择.md
 ---
 
 ---
-src: ./pages/10-Agent-Loop.md
+src: ./pages/09-Agent-Loop.md
 ---
 
 ---
-src: ./pages/11-停止原因.md
+src: ./pages/10-停止原因.md
 ---
 
 ---
-src: ./pages/12-循环执行过程.md
+src: ./pages/11-循环执行过程.md
 ---
 
 ---
-src: ./pages/13-第一次工具调用.md
+src: ./pages/12-第一次工具调用.md
 ---
 
 ---
-src: ./pages/14-模型返回数据.md
+src: ./pages/13-模型返回数据.md
 ---
 
 ---
-src: ./pages/15-Agent开发就这么简单吗.md
+src: ./pages/14-Agent开发就这么简单吗.md
 ---
 
 ---
-src: ./pages/16-工程问题一.md
+src: ./pages/15-工程问题一.md
 ---
 
 ---
-src: ./pages/17-工程问题二.md
+src: ./pages/16-工程问题二.md
 ---
 
 ---
-src: ./pages/18-三个基本概念.md
+src: ./pages/17-三个基本概念.md
 ---
 
 ---
-src: ./pages/19-日志与记忆.md
+src: ./pages/18-日志与记忆.md
 ---
 
 ---
-src: ./pages/20-模型测试.md
+src: ./pages/19-模型测试.md
 ---
 
 ---
-src: ./pages/21-何为事实.md
+src: ./pages/20-何为事实.md
 ---
 
 ---
-src: ./pages/22-日志系统目标.md
+src: ./pages/21-日志系统目标.md
 ---
 
 ---
-src: ./pages/23-日志术语.md
+src: ./pages/22-日志术语.md
 ---
 
 ---
-src: ./pages/24-事件与模型请求.md
+src: ./pages/23-事件与模型请求.md
 ---
 
 ---
-src: ./pages/25-第一轮原始日志.md
+src: ./pages/24-第一轮原始日志.md
 ---
 
 ---
-src: ./pages/26-初始上下文注入.md
+src: ./pages/25-初始上下文注入.md
 ---
 
 ---
-src: ./pages/27-三次工具调用.md
+src: ./pages/26-三次工具调用.md
 ---
 
 ---
-src: ./pages/28-对话轨迹回放.md
+src: ./pages/27-对话轨迹回放.md
 ---
 
 ---
-src: ./pages/29-Surface生成.md
+src: ./pages/28-Surface生成.md
 ---
 
 ---
-src: ./pages/30-工具结果入栈.md
+src: ./pages/29-工具结果入栈.md
 ---
 
 ---
-src: ./pages/31-过滤消息.md
+src: ./pages/30-过滤消息.md
 ---
 
 ---
-src: ./pages/32-压缩前后.md
+src: ./pages/31-压缩前后.md
 ---
 
 ---
-src: ./pages/33-surfaceOp.md
+src: ./pages/32-surfaceOp.md
 ---
 
 ---
-src: ./pages/34-push与splice.md
+src: ./pages/33-push与splice.md
 ---
 
 ---
-src: ./pages/35-sourceEventSeqs.md
+src: ./pages/34-sourceEventSeqs.md
 ---
 
 ---
-src: ./pages/36-压缩过程.md
+src: ./pages/35-压缩过程.md
 ---
 
 ---
-src: ./pages/37-重建Surface.md
+src: ./pages/36-重建Surface.md
 ---
 
 ---
-src: ./pages/39-压缩代码.md
+src: ./pages/37-压缩代码.md
 ---
 
 ---
-src: ./pages/40-日志系统小结.md
+src: ./pages/38-日志系统小结.md
 ---
 
 ---
-src: ./pages/38-日志参考文档.md
+src: ./pages/39-日志参考文档.md
 ---
 
 ---
-src: ./pages/41-工具概览.md
+src: ./pages/40-工具概览.md
 ---
 
 ---
-src: ./pages/42-什么是工具.md
+src: ./pages/41-什么是工具.md
 ---
 
 ---
-src: ./pages/43-子Agent.md
+src: ./pages/42-子Agent.md
 ---
 
 ---
-src: ./pages/44-一切皆工具.md
+src: ./pages/43-一切皆工具.md
 ---
 
 ---
-src: ./pages/45-调用工具的流程.md
+src: ./pages/44-调用工具的流程.md
 ---
 
 ---
-src: ./pages/46-工具清单对比.md
+src: ./pages/45-工具清单对比.md
 ---
 
 ---
-src: ./pages/47-DSH工具目录.md
+src: ./pages/46-DSH工具目录.md
 ---
 
 ---
-src: ./pages/48-工具搜索资料.md
+src: ./pages/47-工具搜索资料.md
 ---
 
 ---
-src: ./pages/49-工具搜索演示.md
+src: ./pages/48-工具搜索演示.md
 ---
 
 ---
-src: ./pages/49a-插件体系.md
+src: ./pages/49-插件体系.md
 ---
 
 ---
