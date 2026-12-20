@@ -31,10 +31,6 @@ src: ./pages/04-L4-底层原理.md
 ---
 
 ---
-src: ./pages/05-五年Agent开发经验.md
----
-
----
 src: ./pages/06-从表面现象开始.md
 ---
 
