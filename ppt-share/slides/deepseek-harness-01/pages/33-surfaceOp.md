@@ -1,11 +1,11 @@
 ```yaml
 layout: talk
-title: "关键概念: surfaceOp"
+title: "关键概念: surfaceOp/sourceEventSeqs"
 section: 日志系统
 view: op
 clicks: 2
 operation:
-  codeHeading: 源码中的两种操作
+  codeHeading: "surfaceOp: 源码中的两种操作"
   appendCode: |-
     if (plan?.kind === 'append') {
       state.nodes.push(plan.seq)
@@ -36,21 +36,28 @@ operation:
 ```
 
 <!--
-所以DSH设计了两个字段
+为了解决问题，DSH设计了surfaceOp概念
 
-surfaceOp
+surfaceOp只有两个操作：'append' 与 { op: 'replace' startSeq: SessionSeq endSeq: SessionSeq }
 
-决定当前事件应该如何进入 Surface，只有两个操作：'append' 与 { op: 'replace' startSeq: SessionSeq endSeq: SessionSeq }
-
-解释
-
-要么Append到最后
+对于日志中的数据，要么Append到最后
 
 要么将start/end之间替换为当前值
 
-实际对应的就是push和splice
+实际对应的[代码](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/session-store/src/surface.ts#L247)就是push和splice
 
-if (plan?.kind === 'append') { state.nodes.push(plan.seq) } else if (plan?.kind === 'replace') { state.nodes.splice( plan.startIdx, plan.endIdx - plan.startIdx + 1, plan.seq ) state.replaceGeneration += 1 state.contentGeneration += 1 }
+```ts
+if (plan?.kind === 'append') {
+  state.nodes.push(plan.seq)
+} else if (plan?.kind === 'replace') {
+  state.nodes.splice(
+    plan.startIdx,
+    plan.endIdx - plan.startIdx + 1,
+    plan.seq
+  )
+  state.replaceGeneration += 1
+  state.contentGeneration += 1
+}
+```
 
-<https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/session-store/src/surface.ts#L247>
 -->

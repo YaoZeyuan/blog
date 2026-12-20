@@ -47,9 +47,8 @@ initialSurface: []
 ```
 
 <!--
-第一轮对话: Surface生成
 
-第一轮对话
+最后是 Surface生成
 
 |  seq | 事件类型        | 含义                 | 进入 Surface |
 | ---: | --------------- | -------------------- | :----------: |
@@ -58,12 +57,12 @@ initialSurface: []
 |    5 | 收件箱消费事件  | 消费用户输入         |      ❌       |
 |    6 | step/start      | 步骤开始             |      ❌       |
 |    7 | system/message  | 系统提示词           |      ✅       |
-|    8 | user/message    | 我们发出的原始提问         |      ✅       |
+|    8 | user/message    | 我们发出的原始提问   |      ✅       |
 |    9 | user/message    | 运行环境信息         |      ✅       |
 |   10 | user/message    | Skill 列表           |      ✅       |
 |   11 | user/message    | 时间信息             |      ✅       |
 |   12 | request/header  | 模型配置、工具定义等 |      ❌       |
 |   13 | request/context | 上下文窗口信息       |      ❌       |
 
-surface状态：[7, 8, 9, 10, 11]
+产出的surface状态为：[7, 8, 9, 10, 11]
 -->

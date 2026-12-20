@@ -39,19 +39,19 @@ sourceExamples:
 ```
 
 <!--
-sourceEventSeqs
+sourceEventSeqs相对比较简单，用来记录当前事件的数据来源
 
-记录当前事件的数据来源
-
-工具执行结果
-
+对于工具执行结果
+```json
 { "seq": 21, "type": "tool/result", "surfaceOp": "append", "sourceEventSeqs": [20] }
-
+```
 表示事件 21 是执行事件 20 对应的工具调用产生的结果
 
-压缩摘要
 
+对于压缩操作，sourceEventSeqs字段长这样
+```json
 { "seq": 8, "type": "user/message", "surfaceOp": { "op": "replace", "startSeq": 2, "endSeq": 5 }, "sourceEventSeqs": [2, 3, 4, 5] }
+```
 
-表示这条摘要引用了哪些历史事件
+表示这条摘要来自(用于遮蔽)序号为2、3、4、5的日志
 -->
