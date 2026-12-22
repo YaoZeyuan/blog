@@ -1,0 +1,18 @@
+<section id="boundaries" lang="zh-CN" data-transition="fade" data-flat style="display:flex;flex-direction:column;padding:128px;background:#f7f6f0;color:#102d36;font-family:Arial, system-ui, sans-serif;font-size:36px;line-height:1.44">
+  <p style="position:absolute;left:128px;top:85px;width:1664px;color:#006b61;font-size:26px;font-weight:700;line-height:1.43;letter-spacing:2px">01　／　离线建库　　 切分策略</p>
+  <h2 style="position:absolute;left:128px;top:151px;width:1664px;font-size:64px;font-weight:700;line-height:1.2">Chunking工程：如何切分</h2>
+  <p style="position:absolute;left:128px;top:264px;width:1664px;color:#455e62;font-size:36px;line-height:1.43">长文档可以单独检索文本块后，每块称为一个 chunk。</p>
+  <table data-cells style="position:absolute;left:128px;top:373px;width:1664px;color:#102d36;font-size:31px;line-height:1.32">
+    <tr style="background:#102d36"><th style="width:330px;padding:18px;color:#f7f6f0;font-weight:700;text-align:left;border-bottom:2px solid #bdcec8">切分方式</th><th style="width:675px;padding:18px;color:#f7f6f0;font-weight:700;text-align:left;border-bottom:2px solid #bdcec8">切分标准</th><th style="width:659px;padding:18px;color:#f7f6f0;font-weight:700;text-align:left;border-bottom:2px solid #bdcec8">代价</th></tr>
+    <tr><td style="padding:18px;color:#006b61;font-weight:700;text-align:left;border-bottom:2px solid #bdcec8">固定长度切分</td><td style="padding:18px;text-align:left;border-bottom:2px solid #bdcec8">每隔指定字数或 token 数切分</td><td style="padding:18px;text-align:left;border-bottom:2px solid #bdcec8">可能在句子中间截断，导致语义不完整。</td></tr>
+    <tr><td style="padding:18px;color:#006b61;font-weight:700;text-align:left;border-bottom:2px solid #bdcec8">递归字符切分</td><td style="padding:18px;text-align:left;border-bottom:2px solid #bdcec8">依次尝试不段落、句号、逗号分隔符，逐级降级，直到 chunk 大小达标</td><td style="padding:18px;text-align:left;border-bottom:2px solid #bdcec8">同上</td></tr>
+    <tr><td style="padding:18px;color:#006b61;font-weight:700;text-align:left;border-bottom:2px solid #bdcec8">基于结构切分</td><td style="padding:18px;text-align:left;border-bottom:2px solid #bdcec8">章节标题、条款、函数或类的边界</td><td style="padding:18px;text-align:left;border-bottom:2px solid #bdcec8"></td></tr>
+    <tr><td style="padding:18px;color:#006b61;font-weight:700;text-align:left;border-bottom:2px solid #bdcec8">语义切分</td><td style="padding:18px;text-align:left;border-bottom:2px solid #bdcec8">相邻句子讨论的话题明显变化处</td><td style="padding:18px;text-align:left;border-bottom:2px solid #bdcec8">适合缺少标题的连续文本</td></tr>
+  </table>
+  <p style="position:absolute;left:128px;top:840px;width:1664px;color:#006b61;font-size:36px;font-weight:700;line-height:1.43">入库前用 Embedding 模型的 tokenizer 校验上限，拼 Prompt 时再按生成模型核算。</p>
+  <p style="position:absolute;left:128px;top:981px;width:1470px;color:#455e62;font-size:24px;line-height:1.43"><a href="https://inferloop.dev/llm-infra/rag-infra/"><span style="color:#006b61"><u>递归客《RAG 系统的基础设施》</u></span></a></p>
+  <p style="position:absolute;left:1632px;top:981px;width:160px;color:#455e62;font-size:24px;font-weight:700;line-height:1.43;letter-spacing:2px;text-align:right">07 / 49</p>
+  <aside>
+    字符数和 token 数不能直接换算。切点可以按字数、句界或标题来定。若一个片段超出编码器上限，还要继续拆。拼上下文时还要给用户问题和模型输出留空间。
+  </aside>
+</section>

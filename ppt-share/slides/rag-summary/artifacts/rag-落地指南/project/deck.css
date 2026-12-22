@@ -1,0 +1,65 @@
+/* RAG 落地指南 · 16:9 · 1920 × 1080 */
+:root {
+  --paper: #F7F6F0;
+  --ink: #102D36;
+  --teal: #006B61;
+  --orange: #AF401C;
+  --grey: #455E62;
+  --line: #BDCEC8;
+  --mint: #8BE4CA;
+  --coral: #FF9669;
+}
+section.rag {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, system-ui, sans-serif;
+  font-size: 36px;
+  line-height: 1.44;
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+}
+section.night { background: var(--ink); color: var(--paper); }
+section.wash { background: #E3F1EB; }
+section.accent { background: var(--mint); }
+p, h1, h2, h3, div, table, td, th { box-sizing: border-box; }
+p, h1, h2, h3 { margin: 0; }
+h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+h1 { font-size: 112px; }
+h2 { font-size: 64px; }
+h3 { font-size: 44px; }
+p { font-size: 36px; line-height: 1.43; }
+.kicker { color: var(--teal); font-size: 26px; font-weight: 700; letter-spacing: 2px; }
+.folio, .source { font-size: 24px; color: var(--grey); }
+.folio { text-align: right; font-weight: 700; letter-spacing: 2px; }
+.lead { font-size: 36px; color: var(--grey); }
+.label { font-size: 28px; color: var(--teal); font-weight: 700; }
+.copy { font-size: 34px; }
+.small { font-size: 30px; color: var(--grey); }
+.conclusion { font-size: 36px; font-weight: 700; color: var(--teal); }
+.figure { font-family: Georgia, serif; font-size: 84px; line-height: 1.12; }
+.formula { font-family: Georgia, system-ui, serif; font-size: 48px; line-height: 1.3; }
+.light { color: var(--grey); }
+.hot { color: var(--orange); }
+.green, a { color: var(--teal); }
+.night .kicker, .night .label, .night .green, .night .conclusion, .night a { color: var(--mint); }
+.night .hot { color: var(--coral); }
+.night .small, .night .light, .night .lead, .night .source, .night .folio { color: #C0D5D3; }
+a { text-decoration: underline; }
+.strong { font-weight: 700; }
+.center { text-align: center; }
+.end { text-align: right; }
+.chapter { font-size: 94px; }
+table { font-size: 32px; line-height: 1.32; color: var(--ink); }
+td, th { text-align: left; border-bottom: 2px solid var(--line); padding: 16px; }
+th { background: var(--ink); color: var(--paper); font-weight: 700; }
+td:first-child { font-weight: 700; color: var(--teal); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0px); }
+  }
+  .arrive { animation: settle 520ms ease-out both; }
+  .follow { animation: settle 520ms ease-out 175ms both; }
+  .last { animation: settle 520ms ease-out 350ms both; }
+}

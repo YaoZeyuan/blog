@@ -1,0 +1,17 @@
+<section id="optimize" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">03　／　答案生成　　 延迟优化</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">先找到最慢的环节，再决定优化手段</h2>
+<table data-cells style="position:absolute;left:128px;top:298px;width:1664px;font-size:30px;">
+<tr><th style="width:518px;padding:15px;">优化项</th><th style="width:440px;padding:15px;">作用位置</th><th style="width:528px;padding:15px;">参考收益</th><th style="width:178px;padding:15px;">难度</th></tr>
+<tr><td style="padding:15px;">Embedding 缓存</td><td style="padding:15px;">复用相同查询的向量</td><td style="padding:15px;">减少 20–40 ms</td><td style="padding:15px;">低</td></tr>
+<tr><td style="padding:15px;">异步并行检索</td><td style="padding:15px;">多路同时执行</td><td style="padding:15px;">检索延迟降低 30%–50%</td><td style="padding:15px;">低</td></tr>
+<tr><td style="padding:15px;">调整 HNSW 索引参数</td><td style="padding:15px;">减少搜索开销</td><td style="padding:15px;">检索延迟降低 20%–30%</td><td style="padding:15px;">中</td></tr>
+<tr><td style="padding:15px;">限制精排候选数</td><td style="padding:15px;">减少逐对计算</td><td style="padding:15px;">控制精排耗时</td><td style="padding:15px;">低</td></tr>
+<tr><td style="padding:15px;">vLLM Prefix Caching</td><td style="padding:15px;">复用公共前缀</td><td style="padding:15px;">TTFT 降低 30%–50%</td><td style="padding:15px;">低</td></tr>
+<tr><td style="padding:15px;">Streaming 流式输出</td><td style="padding:15px;">边生成边显示</td><td style="padding:15px;">更早看到部分内容</td><td style="padding:15px;">低</td></tr>
+</table>
+<p class="conclusion " style="position:absolute;left:128px;top:852px;width:1664px;">精排可以先试 20 条进、5 条出。缩小候选范围时，要同时检查证据有没有丢。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a>　｜　示例收益采用不同的基准，不能相加</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">37 / 49</p>
+<aside>缓存需区分模型版本和查询文本。检索并行的等待时间取决于最慢一路，流式输出也未必缩短总耗时。各行来自不同基准，不能把百分比相加得到端到端收益。</aside>
+</section>

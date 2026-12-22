@@ -1,0 +1,20 @@
+<section id="vote" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">03　／　答案生成　　 初赛参数</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">微调后的多个模型，按题型合并答案</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">文档融合发生在生成之前。到投票这一步，合并的是不同模型给出的答案。</p>
+<div style="position:absolute;left:128px;top:362px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:385px;width:348px;font-size:33px;">模型微调</p>
+<p style="position:absolute;left:508px;top:385px;width:1284px;font-size:33px;">Qwen3-8B 使用 LoRA 或 QLoRA，Qwen3-14B 使用 QLoRA。</p>
+<div style="position:absolute;left:128px;top:503px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:526px;width:348px;font-size:33px;">推理设置</p>
+<p style="position:absolute;left:508px;top:526px;width:1284px;font-size:33px;">采用贪心解码，temperature 设为 0，最多生成 512 个 token，batch size 为 1。</p>
+<div style="position:absolute;left:128px;top:644px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:667px;width:348px;font-size:33px;">不定项选择题</p>
+<p style="position:absolute;left:508px;top:667px;width:1284px;font-size:33px;">每个选项单独计票，保留过半数模型选中的选项。若没有选项过半，就取票数最高的选项。</p>
+<div style="position:absolute;left:128px;top:785px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:808px;width:348px;font-size:33px;">问答题</p>
+<p style="position:absolute;left:508px;top:808px;width:1284px;font-size:33px;">用语义相似度辅助选择候选答案。原文没有说明具体比较对象。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://mp.weixin.qq.com/s/wJ6Zk_Wu4O3wcSWs0NnL_w">ChallengeHub《厦门国际银行 RAG 初赛方案分享》</a>　｜　推理环境为 8 核 CPU、32 GB 内存、24 GB 显存</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">35 / 49</p>
+<aside>选择题的答案空间有限，能直接统计选项。自由问答的表述方式很多，无法逐字投票。相似的回答也可能一起犯错，最终仍需要检查事实依据。</aside>
+</section>

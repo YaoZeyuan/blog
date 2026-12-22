@@ -1,0 +1,3 @@
+# Track the editable deck only. Runtime identifiers, comments and history stay local.
+/*/*
+!/*/project/

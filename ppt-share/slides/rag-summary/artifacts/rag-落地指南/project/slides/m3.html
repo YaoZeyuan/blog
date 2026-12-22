@@ -1,0 +1,15 @@
+<section id="m3" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">02　／　在线检索　　 BGE-M3</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">一个模型可以给出三种检索表示</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">BGE-M3 同时支持 Dense、Sparse 和 Multi-Vector，第三种保留了每个 token 的语义。</p>
+<table data-cells style="position:absolute;left:128px;top:365px;width:1664px;font-size:32px;">
+<tr><th style="width:345px;padding:21px;">输出</th><th style="width:710px;padding:21px;">一段文字如何表示</th><th style="width:609px;padding:21px;">匹配方式</th></tr>
+<tr><td style="padding:21px;">Dense</td><td style="padding:21px;">整段文本共用一个 1,024 维向量</td><td style="padding:21px;">比较整段语义</td></tr>
+<tr><td style="padding:21px;">Sparse</td><td style="padding:21px;">输入 token 各有一个权重</td><td style="padding:21px;">按相同词项的权重匹配</td></tr>
+<tr><td style="padding:21px;background:#D8ECE3;">Multi-Vector</td><td style="padding:21px;background:#D8ECE3;">每个 token 都有自己的稠密向量</td><td style="padding:21px;background:#D8ECE3;">逐个 token 比较语义，再汇总</td></tr>
+</table>
+<p class="copy" style="position:absolute;left:128px;top:789px;width:1664px;">模型名里的三个 Multi 分别指多语言、多种检索功能和多粒度文本。输入最长可达 8,192 个 token。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://huggingface.co/BAAI/bge-m3">BGE-M3 模型卡</a>　·　<a href="https://bge-model.com/bge/bge_m3.html">三种检索方式</a></p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">26 / 49</p>
+<aside>前两类输出分别提供整段语义和词项权重。多向量检索可以为查询中的每个 token 找到文档里最接近的 token，再聚合相似度。下一页的三路检索中还会用到独立的 BM25。</aside>
+</section>

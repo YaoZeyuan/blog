@@ -1,0 +1,20 @@
+<section id="database" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">01　／　离线建库　　 向量库选型</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">已有的数据库，通常值得先试一遍</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">数据规模、混合检索需求和运维成本，决定第一批压测对象。</p>
+<div style="position:absolute;left:128px;top:352px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:375px;width:313px;font-size:33px;">pgvector</p>
+<p style="position:absolute;left:473px;top:375px;width:1319px;font-size:33px;">已有 PostgreSQL，数据在百万条以内。可以先试 PG 15+ 和 pgvector 0.7+ 的 HNSW 索引，复用现有运维体系。</p>
+<div style="position:absolute;left:128px;top:497px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:520px;width:313px;font-size:33px;">Qdrant</p>
+<p style="position:absolute;left:473px;top:520px;width:1319px;font-size:33px;">千万条以内，需要混合检索。单机可以用 Docker 部署，支持用命名向量同时存放 Dense 和 Sparse。</p>
+<div style="position:absolute;left:128px;top:642px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:665px;width:313px;font-size:33px;">Milvus</p>
+<p style="position:absolute;left:473px;top:665px;width:1319px;font-size:33px;">超过千万条，有分布式需求。DiskANN 可把部分数据放到磁盘，要为 etcd、对象存储等组件预留运维成本。</p>
+<div style="position:absolute;left:128px;top:787px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:810px;width:313px;font-size:33px;">Chroma</p>
+<p style="position:absolute;left:473px;top:810px;width:1319px;font-size:33px;">快速原型或本地开发。用 pip install chromadb 安装，先把文档入库和查询流程跑通。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a>　｜　数据规模为选型经验，并非容量上限</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">20 / 49</p>
+<aside>表里的量级是经验起点。需要把真实数据量、向量维度、并发量和目标召回率一起放进压测。同一个库在不同滤选条件下的表现也可能不同。</aside>
+</section>

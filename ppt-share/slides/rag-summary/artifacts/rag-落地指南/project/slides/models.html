@@ -1,0 +1,17 @@
+<section id="models" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">01　／　离线建库　　 模型参数</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">五个候选模型的维度、参数量和中文成绩</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">同为 1,024 维，模型体积、支持的检索方式和训练目标都可能不同。</p>
+<table data-cells style="position:absolute;left:128px;top:363px;width:1664px;font-size:28px;">
+<tr><th style="width:567px;padding:17px;">模型</th><th style="width:160px;padding:17px;">维度</th><th style="width:189px;padding:17px;">参数量</th><th style="width:217px;padding:17px;">MTEB 中文</th><th style="width:531px;padding:17px;">特点</th></tr>
+<tr><td style="padding:17px;">BAAI/bge-large-zh-v1.5</td><td style="padding:17px;">1,024</td><td style="padding:17px;">326M</td><td style="padding:17px;">64.5</td><td style="padding:17px;">中文专用</td></tr>
+<tr><td style="padding:17px;">BAAI/bge-m3</td><td style="padding:17px;">1,024</td><td style="padding:17px;">568M</td><td style="padding:17px;">66.1</td><td style="padding:17px;">多语言，支持稠密和稀疏向量</td></tr>
+<tr><td style="padding:17px;">jinaai/jina-embeddings-v3</td><td style="padding:17px;">1,024</td><td style="padding:17px;">572M</td><td style="padding:17px;">65.8</td><td style="padding:17px;">多语言，支持按需截短向量</td></tr>
+<tr><td style="padding:17px;">nomic-ai/nomic-embed-text-v2-moe</td><td style="padding:17px;">768</td><td style="padding:17px;">475M</td><td style="padding:17px;">63.2</td><td style="padding:17px;">混合专家架构</td></tr>
+<tr><td style="padding:17px;">intfloat/multilingual-e5-large-instruct</td><td style="padding:17px;">1,024</td><td style="padding:17px;">560M</td><td style="padding:17px;">65.3</td><td style="padding:17px;">通过指令指定任务</td></tr>
+</table>
+<p class="conclusion " style="position:absolute;left:128px;top:844px;width:1664px;">这些分数可供初筛。决定上线之前，还要看检索子任务和自有样本上的表现。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a>　｜　原表参考值，未标注榜单版本和测试日期</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">17 / 49</p>
+<aside>保留参考资料中的中文任务平均分。这些数据缺少榜单版本和测量日期，不能当成当前的模型排名。表中的 M 表示百万参数。</aside>
+</section>

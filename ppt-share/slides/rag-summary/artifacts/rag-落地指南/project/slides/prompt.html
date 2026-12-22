@@ -1,0 +1,14 @@
+<section id="prompt" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">03　／　答案生成　　 提示词</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">给参考文档编号，答案就能指回原文</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">把问题和精排后的片段拼在一起。证据不足时，要求模型明确说明还缺什么。</p>
+<div style="position:absolute;left:128px;top:368px;width:12px;height:516px;background:#006B61;"></div>
+<p class="label" style="position:absolute;left:187px;top:373px;width:1424px;">回答要求</p>
+<p class="strong" style="position:absolute;left:187px;top:437px;width:1560px;">只依据下列材料回答。每个结论后标注参考文档编号。</p>
+<p class="copy" style="position:absolute;left:187px;top:581px;width:1575px;"><span class="green"><b>【参考文档 1】</b></span>　发现异常时，当天提交双线报告。</p>
+<p class="copy" style="position:absolute;left:187px;top:669px;width:1575px;"><span class="green"><b>【参考文档 2】</b></span>　系统故障时，可以在恢复后补交。</p>
+<p class="strong fragment" style="position:absolute;left:187px;top:806px;width:1550px;"><span class="hot"><b>用户提问</b></span>　　　　系统出了故障，双线报告还能晚点交吗？</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;">教学示例，条文为虚构文本</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">32 / 49</p>
+<aside>参考文档要带编号，后台还要保留编号到原文的映射。构造 Prompt 时要按生成模型的 tokenizer 核算输入，给指令和输出留出空间。候选数量过多可能带入噪声。</aside>
+</section>

@@ -1,0 +1,9 @@
+@import './layouts/guide.css';
+
+/* 1920px canvas, with the same visual navigation size as the 1280px decks. */
+#slide-content > .deck-progress { zoom: 1.5; }
+
+/* Keep the invisible Slidev toolbar off links in the footer. */
+#slide-container > .bottom-0.left-0:not(.right-0, :hover, :focus-within) {
+  clip-path: inset(max(0px, 100% - 3vh) 0 0);
+}

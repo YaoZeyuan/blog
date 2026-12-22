@@ -1,0 +1,216 @@
+/* Values are in Slidev's 1920 × 1080 design space. */
+.rag {
+  --paper: #f7f6f0;
+  --ink: #102d36;
+  --teal: #006b61;
+  --orange: #af401c;
+  --grey: #455e62;
+  --line: #bdcec8;
+  --mint: #8be4ca;
+  --coral: #ff9669;
+  --gap: 46px;
+  --copy-size: 36px;
+  --table-size: 32px;
+  --cell-pad: 17px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 84px 128px 60px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 36px/1.44 Arial, system-ui, "Microsoft YaHei", sans-serif;
+  text-align: left;
+}
+
+.rag.wash { background: #e3f1eb; }
+.rag.night {
+  --teal: var(--mint);
+  --orange: var(--coral);
+  --grey: #c0d5d3;
+  --line: #45656c;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.rag :is(h1, h2, h3, p, blockquote, ul, ol, table) { margin: 0; }
+.rag button { color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rag button:is(:hover, :focus-visible) { color: var(--teal); }
+.rag a { color: var(--teal); text-decoration: underline; text-underline-offset: .16em; }
+.rag .eyebrow { color: var(--teal); font-size: 26px; font-weight: 700; letter-spacing: 2px; }
+.rag .eyebrow span { margin-left: 62px; }
+.rag h1 { font-size: 64px; font-weight: 700; line-height: 1.2; margin-top: 30px; }
+.rag .lead { font-size: 36px; color: var(--grey); margin-top: 33px; }
+.rag footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 36px;
+  font-size: 24px;
+  color: var(--grey);
+}
+.rag .folio { flex: none; letter-spacing: 2px; font-weight: 700; }
+.rag footer p { line-height: 1.35; }
+
+.rag.cover {
+  display: grid;
+  grid-template-columns: 1fr 840px;
+  align-items: center;
+  padding: 98px 116px 98px 128px;
+}
+.rag .cover-text { align-self: stretch; display: flex; flex-direction: column; }
+.rag .cover-text h1 { font-size: 114px; margin: 105px 0 0; }
+.rag .cover-text h1 span {
+  display: block;
+  margin: 0 0 13px -12px;
+  font: 700 242px/1.05 Arial, sans-serif;
+  letter-spacing: -8px;
+}
+.rag .cover-line { width: 104px; height: 10px; background: var(--coral); margin: 76px 0 44px; }
+.rag .cover-text > p:not(.eyebrow) { font-size: 41px; }
+.rag .cover-text small { margin-top: auto; font-size: 28px; letter-spacing: 2px; color: var(--grey); }
+.rag .chapter-grid, .rag .agenda-links { flex: 1; }
+.rag .chapter-grid {
+  display: grid;
+  grid-template-columns: 825px 1fr;
+  gap: 74px;
+  align-items: center;
+}
+.rag .chapter-number { font: 254px/1.04 Georgia, serif; color: var(--coral); margin-left: -15px; }
+.rag .chapter-grid h1 { font-size: 94px; margin: 58px 0 48px; }
+.rag .chapter-intro { font-size: 39px; color: var(--grey); text-wrap: pretty; }
+.rag .chapter-intro p + p { margin-top: 24px; }
+.rag .chapter-links button, .rag .agenda-links button {
+  display: grid;
+  width: 100%;
+  border-top: 2px solid var(--line);
+  align-items: center;
+}
+.rag .chapter-links button { height: 190px; align-content: center; gap: 14px; }
+.rag .chapter-links b, .rag .agenda-links strong { font-size: 44px; }
+.rag .chapter-links span { font-size: 31px; color: var(--grey); }
+.rag .agenda-links { display: grid; align-content: center; }
+.rag .agenda-links button { height: 122px; grid-template-columns: 148px 535px 1fr 118px; }
+.rag .agenda-links b { color: var(--teal); }
+.rag .agenda-links span { color: var(--grey); font-size: 34px; }
+.rag .agenda-links em { color: var(--teal); font: 45px/1 Georgia, serif; text-align: right; }
+
+/* Markdown columns and optional takeaway, all in normal flow. */
+.rag .body-area {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  gap: 82px;
+  padding-block: 32px;
+  min-width: 0;
+}
+.rag .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rag.art-right .split { grid-template-columns: 1fr 740px; }
+.rag.art-left .split { grid-template-columns: 610px 1fr; }
+.rag.wide-right .split { grid-template-columns: 1fr 1006px; gap: 66px; }
+.rag.compare .split { gap: 0; }
+.rag.compare .rag-copy:first-child { padding-right: 73px; }
+.rag.compare .rag-copy + .rag-copy { border-left: 2px solid var(--line); padding-left: 78px; }
+.rag .rag-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: var(--gap);
+  font-size: var(--copy-size);
+}
+.rag .rag-copy > :is(h2, h3) { font-size: 44px; line-height: 1.35; font-weight: 700; }
+.rag .rag-copy > h3 { color: var(--teal); font-size: 34px; margin-bottom: -12px; }
+.rag .rag-copy > p strong, .rag .conclusion strong { color: var(--teal); }
+.rag .rag-copy > blockquote { font-size: 44px; font-weight: 700; line-height: 1.45; }
+.rag .rag-copy > blockquote strong { color: var(--orange); }
+.rag .rag-copy > p > code { color: var(--ink); font: .93em Consolas, monospace; }
+.rag .rag-copy hr { border: 0; border-top: 2px solid var(--line); }
+.rag .conclusion { color: var(--teal); font-size: 35px; line-height: 1.45; font-weight: 700; margin-bottom: 56px; }
+.rag .conclusion em { font-style: normal; color: var(--orange); }
+.rag .rag-copy > :is(ul,ol) { padding: 0; list-style: none; }
+.rag .rag-copy > ul > li {
+  display: grid;
+  grid-template-columns: var(--label-width, 390px) 1fr;
+  align-items: baseline;
+  gap: 42px;
+  border-top: 2px solid var(--line);
+  padding: 28px 0;
+}
+.rag .rag-copy > ul > li > strong { color: var(--teal); }
+.rag.short-label, .rag.recap { --label-width: 274px; }
+.rag .rag-copy > ol { padding-left: 26px; }
+.rag .rag-copy > ol > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 415px 1fr;
+  padding: 36px 0 36px 105px;
+}
+.rag .rag-copy > ol > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 62px;
+  width: 6px;
+  height: 100%;
+  background: var(--line);
+}
+.rag .rag-copy > ol > li::before {
+  content: '';
+  position: absolute;
+  top: 46px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  background: var(--teal);
+  border-radius: 50%;
+  z-index: 1;
+}
+.rag .rag-copy > ol > li:last-child::before { background: var(--orange); }
+
+/* Tables are native Markdown. Supply column percentages only where needed. */
+.rag .rag-copy table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--table-size);
+  line-height: 1.34;
+}
+.rag .rag-copy :is(td, th) {
+  padding: var(--cell-pad) 17px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 2px solid var(--line);
+}
+.rag .rag-copy th { color: var(--paper); background: var(--ink); }
+.rag .rag-copy th:nth-child(1) { width: var(--col-1); }
+.rag .rag-copy th:nth-child(2) { width: var(--col-2); }
+.rag .rag-copy th:nth-child(3) { width: var(--col-3); }
+.rag .rag-copy th:nth-child(4) { width: var(--col-4); }
+.rag .rag-copy td:first-child { color: var(--teal); font-weight: 700; }
+.rag .rag-copy td strong { color: var(--orange); }
+.rag .rag-copy td em { color: var(--teal); font-weight: 700; font-style: normal; }
+.rag.compact { --table-size: 29px; --cell-pad: 15px; --copy-size: 33px; --gap: 34px; }
+.rag.dense { --table-size: 26px; --cell-pad: 11px; --copy-size: 31px; --gap: 26px; }
+.rag.compact .rag-copy > ul > li { padding-block: 23px; }
+.rag.compact .conclusion, .rag.dense .conclusion { font-size: 32px; }
+.rag.prompt .rag-copy { border-left: 10px solid var(--teal); padding: 12px 0 12px 53px; }
+.rag.recap h1 { font-size: 82px; margin-top: 94px; }
+.rag.recap .rag-copy > ul > li { padding-block: 39px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rag-settle {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .rag:not(.still) :is(.chapter-number, .cover-text h1) { animation: rag-settle .5s ease-out both; }
+  .rag:not(.still) .chapter-links button { animation: rag-settle .5s ease-out .1s both; }
+  .rag:not(.still) .chapter-links button:nth-child(2) { animation-delay: .2s; }
+  .rag:not(.still) .chapter-links button:nth-child(3) { animation-delay: .3s; }
+  .rag .slidev-vclick-target { transition: opacity .35s ease-out; }
+}
+.rag.still *, .rag.still .slidev-vclick-target { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .rag *, .rag .slidev-vclick-target { animation: none !important; transition: none !important; }
+}

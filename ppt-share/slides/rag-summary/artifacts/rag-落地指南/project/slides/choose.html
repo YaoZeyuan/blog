@@ -1,0 +1,17 @@
+<section id="choose" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">05　／　Agentic RAG　　 检索方式选型</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">做 RAG，未必需要先建一个向量库</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">知道准确的名字或编号，可以直接查原词。只记得大意时，再考虑向量检索。</p>
+<table data-cells style="position:absolute;left:128px;top:349px;width:1664px;font-size:29px;">
+<tr><th style="width:458px;padding:16px;">办法</th><th style="width:599px;padding:16px;">适用场景</th><th style="width:607px;padding:16px;">一个例子</th></tr>
+<tr><td style="padding:16px;">Grep + Read</td><td style="padding:16px;">代码仓库、结构化文件</td><td style="padding:16px;">根据函数名找到定义，再读上下文</td></tr>
+<tr><td style="padding:16px;">BM25 / 全文检索</td><td style="padding:16px;">关键词明确的知识库</td><td style="padding:16px;">按制度标题或产品名查资料</td></tr>
+<tr><td style="padding:16px;">Embedding</td><td style="padding:16px;">同义表达、自然语言查询</td><td style="padding:16px;">用「住酒店」找「住宿费」</td></tr>
+<tr><td style="padding:16px;">Hybrid Search</td><td style="padding:16px;">词项和语义线索都重要</td><td style="padding:16px;">既有产品型号，又有故障描述</td></tr>
+<tr><td style="padding:16px;">Agentic Search</td><td style="padding:16px;">多次查询、逐步探索</td><td style="padding:16px;">比对两份财报，再查行业原因</td></tr>
+</table>
+<p class="copy" style="position:absolute;left:128px;top:843px;width:1654px;">DeepSeek Harness 中可以看到两种实践　<a href="https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/fs/tool-fs-search">用 grep 搜文件</a>　·　<a href="https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/session-query/session-query-sqlite">用 SQLite FTS5 搜会话</a></p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;">场景对照据原始思维导图整理</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">48 / 49</p>
+<aside>这些方式可以组合使用。文件搜索和会话搜索只说明这两个具体工具采用了什么方式，不能据此推断整个产品的检索实现。先用真实问题建立简单基线，再根据漏检原因增加复杂度。</aside>
+</section>

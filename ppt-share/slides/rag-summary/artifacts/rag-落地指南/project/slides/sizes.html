@@ -1,0 +1,16 @@
+<section id="sizes" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">01　／　离线建库　　 参数参考</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">知识库问答可以先从 300–500 字试起</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">小块有利于定位具体信息，大块能保留更多上下文。</p>
+<table data-cells style="position:absolute;left:128px;top:370px;width:1664px;font-size:34px;">
+<tr><th style="width:529px;padding:19px;">场景</th><th style="width:670px;padding:19px;">切分粒度</th><th style="width:465px;padding:19px;">相邻重叠量</th></tr>
+<tr><td style="padding:19px;background:#D8ECE3;">知识库问答</td><td style="padding:19px;background:#D8ECE3;">300–500 字</td><td style="padding:19px;background:#D8ECE3;">50–100 字</td></tr>
+<tr><td style="padding:19px;">代码检索</td><td style="padding:19px;">按函数或类切分</td><td style="padding:19px;">0</td></tr>
+<tr><td style="padding:19px;">法律文档</td><td style="padding:19px;">500–1,000 字</td><td style="padding:19px;">100–200 字</td></tr>
+<tr><td style="padding:19px;">论文、技术文档</td><td style="padding:19px;">按段落或章节切分</td><td style="padding:19px;">0</td></tr>
+</table>
+<p class="conclusion " style="position:absolute;left:128px;top:856px;width:1664px;">固定文档和测试问题，分别调整块大小和重叠量，观察目标证据是否更容易找到。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a>　｜　经验起点，需按语料复测</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">12 / 49</p>
+<aside>这里是按中文字符数给出的经验起点。代码和论文往往有清晰的结构边界。切分后要单独用模型的 tokenizer 检查，不能把这里的字数直接换算成比赛里的 token 档位。</aside>
+</section>

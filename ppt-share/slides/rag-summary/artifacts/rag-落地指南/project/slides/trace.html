@@ -1,0 +1,21 @@
+<section id="trace" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">04　／　效果评测　　 失败分析</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">顺着一条错答，找出证据最早消失的地方</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">从同一条标注证据出发，依次检查原文、候选列表、最终 Prompt 和回答。</p>
+<div style="position:absolute;left:128px;top:368px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:391px;width:487px;font-size:32px;">索引里就没有</p>
+<p style="position:absolute;left:647px;top:391px;width:1145px;font-size:32px;">回看解析和切块。表头丢了，或者条件和例外被切散了。</p>
+<div style="position:absolute;left:128px;top:499px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:522px;width:487px;font-size:32px;">索引里有，召回没找到</p>
+<p style="position:absolute;left:647px;top:522px;width:1145px;font-size:32px;">像「双线报告」这样的专有词，先检查分词，再逐路看召回结果。</p>
+<div style="position:absolute;left:128px;top:630px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:653px;width:487px;font-size:32px;">召回找到了，Prompt 没有</p>
+<p style="position:absolute;left:647px;top:653px;width:1145px;font-size:32px;">核对融合、精排与截取位置。多条依据里可能只有第一条留下来。</p>
+<div style="position:absolute;left:128px;top:761px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="strong green" style="position:absolute;left:128px;top:784px;width:487px;font-size:32px;">Prompt 里有，答案仍然错</p>
+<p style="position:absolute;left:647px;top:784px;width:1145px;font-size:32px;">逐句比对模型输出与原文，区分读反了条件和添加了没有依据的细节。</p>
+<p class="conclusion" style="position:absolute;left:128px;top:902px;width:1664px;">每次只调整一个环节，用同一批问题复测。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://mp.weixin.qq.com/s/wJ6Zk_Wu4O3wcSWs0NnL_w">ChallengeHub《厦门国际银行 RAG 初赛方案分享》</a>　｜　按错误可能发生的环节归纳</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">43 / 49</p>
+<aside>比赛分析中有两类失败。一类是专有名词难召回，另一类是多段答案不全。给每个候选保留可追踪的 ID，就能区分从一开始没找到和后来被筛掉。</aside>
+</section>

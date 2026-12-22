@@ -1,0 +1,18 @@
+<section id="metrics" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">04　／　效果评测　　 指标对照</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">六个常用检索指标，各自关注不同的错误</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">比较两个方案时，保持证据粒度和截断位置 K 一致。</p>
+<table data-cells style="position:absolute;left:128px;top:344px;width:1664px;font-size:29px;">
+<tr><th style="width:402px;padding:15px;">指标</th><th style="width:443px;padding:15px;">关注点</th><th style="width:819px;padding:15px;">计算方法</th></tr>
+<tr><td style="padding:15px;">Hit Rate@K</td><td style="padding:15px;">至少命中一条的题占比</td><td style="padding:15px;">前 K 条有命中记 1，否则记 0，跨题平均</td></tr>
+<tr><td style="padding:15px;">Recall@K</td><td style="padding:15px;">相关证据的覆盖程度</td><td style="padding:15px;">前 K 条命中数 ÷ 本题全部相关证据数</td></tr>
+<tr><td style="padding:15px;">Precision@K</td><td style="padding:15px;">候选中有多少干扰</td><td style="padding:15px;">前 K 条命中数 ÷ K</td></tr>
+<tr><td style="padding:15px;">MRR@K</td><td style="padding:15px;">第一条证据出现的位置</td><td style="padding:15px;">首个命中位置取倒数，未命中记 0，跨题平均</td></tr>
+<tr><td style="padding:15px;">nDCG@K</td><td style="padding:15px;">高相关内容能否靠前</td><td style="padding:15px;">按名次折减相关性增益，再除以理想排序的得分</td></tr>
+<tr><td style="padding:15px;">MAP@K</td><td style="padding:15px;">多条相关结果的整体排序</td><td style="padding:15px;">按各命中位置的精确率求单题 AP，再跨题平均</td></tr>
+</table>
+<p class="small" style="position:absolute;left:128px;top:887px;width:1664px;">每题只有一条标注证据时，平均 Recall@K 与 Hit Rate@K 相等。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://github.com/beir-cellar/beir/blob/main/examples/retrieval/evaluation/custom/evaluate_custom_metrics.py">BEIR 评测示例</a>　·　<a href="https://developers.llamaindex.ai/python/framework-api-reference/evaluation/#hitrate">LlamaIndex 评测</a>　·　<a href="https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html">Stanford 信息检索教材</a></p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">41 / 49</p>
+<aside>Hit Rate 是命中率，MRR 是平均倒数排名。nDCG 可以使用高度相关、部分相关和不相关的分级标注。MAP 对每条相关结果的位置都敏感，要统一 AP@K 的分母约定。</aside>
+</section>

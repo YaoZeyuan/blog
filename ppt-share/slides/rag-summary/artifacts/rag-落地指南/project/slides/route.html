@@ -1,0 +1,16 @@
+<section id="route" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">05　／　Agentic RAG　　 查询路由</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">Query Router 按问题类型选择数据源</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">同一个问答入口，背后可以接文档库、业务数据库、实时接口和知识图谱。</p>
+<table data-cells style="position:absolute;left:128px;top:368px;width:1664px;font-size:31px;">
+<tr><th style="width:321px;padding:19px;">问题类型</th><th style="width:696px;padding:19px;">用户想了解的内容</th><th style="width:647px;padding:19px;">检索方式</th></tr>
+<tr><td style="padding:19px;">产品文档</td><td style="padding:19px;">报销系统的填报入口</td><td style="padding:19px;">从文档库检索操作说明</td></tr>
+<tr><td style="padding:19px;">统计数据</td><td style="padding:19px;">上个月一共退回了多少份申请</td><td style="padding:19px;">用 SQL 汇总业务记录</td></tr>
+<tr><td style="padding:19px;">实时状态</td><td style="padding:19px;">填报服务当前是否可用</td><td style="padding:19px;">调用状态 API</td></tr>
+<tr><td style="padding:19px;">关系推理</td><td style="padding:19px;">一条审批链涉及哪些部门</td><td style="padding:19px;">查询知识图谱中的关联关系</td></tr>
+</table>
+<p class="conclusion " style="position:absolute;left:128px;top:854px;width:1664px;">一本操作手册可以说明怎么填报。要知道上月退回了多少份，还得查业务记录。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a></p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">45 / 49</p>
+<aside>最简单的路由只做一次选择。图谱把实体表示为节点、关系表示为边。路由时还要遵守各数据源自己的访问权限。</aside>
+</section>

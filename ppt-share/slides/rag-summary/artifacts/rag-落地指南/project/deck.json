@@ -1,0 +1,95 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T16:05:36.710Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "RAG 落地指南",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "concept",
+    "system",
+    "agenda",
+    "offline",
+    "parse",
+    "boundaries",
+    "cut",
+    "overlap",
+    "semantic",
+    "seismos",
+    "sizes",
+    "experiment",
+    "storage",
+    "embed",
+    "families",
+    "models",
+    "benchmarks",
+    "dimension",
+    "database",
+    "dbmatrix",
+    "retrieve",
+    "clues",
+    "bm25",
+    "vectors",
+    "m3",
+    "hybrid",
+    "fusion",
+    "weights",
+    "rerank",
+    "generate",
+    "prompt",
+    "evidence",
+    "competition",
+    "vote",
+    "latency",
+    "optimize",
+    "evaluate",
+    "dataset",
+    "hits",
+    "metrics",
+    "answer",
+    "trace",
+    "agent",
+    "route",
+    "correct",
+    "steps",
+    "choose",
+    "recap"
+  ],
+  "sections": {
+    "s0": {
+      "description": "全景",
+      "start": "cover"
+    },
+    "s1": {
+      "description": "离线建库",
+      "start": "offline"
+    },
+    "s2": {
+      "description": "在线检索",
+      "start": "retrieve"
+    },
+    "s3": {
+      "description": "答案生成",
+      "start": "generate"
+    },
+    "s4": {
+      "description": "效果评测",
+      "start": "evaluate"
+    },
+    "s5": {
+      "description": "Agentic RAG",
+      "start": "agent"
+    }
+  },
+  "faces": {},
+  "designSystems": []
+}

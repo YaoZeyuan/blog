@@ -1,0 +1,17 @@
+<section id="fusion" lang="zh-CN" class="rag wash" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">02　／　在线检索　　 倒数排名融合</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">RRF 只看名次，同一片段的贡献可以相加</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">名次从 1 开始。片段在某一路没有入选，这一路就不贡献分数。</p>
+<p class="label" style="position:absolute;left:128px;top:372px;width:619px;">单路贡献</p>
+<p class="strong" style="position:absolute;left:128px;top:477px;width:639px;font-size:65px;">1 / ( k + 名次 )</p>
+<p class="copy" style="position:absolute;left:128px;top:652px;width:618px;">取 k = 10，第 1 名贡献 1/11，<br>第 2 名贡献 1/12，依次递减。</p>
+<p class="label" style="position:absolute;left:871px;top:380px;width:920px;">三路相加，按总分排序</p>
+<div style="position:absolute;left:871px;top:467px;width:912px;height:2px;background:#BDCEC8;"></div>
+<p class="fragment" style="position:absolute;left:873px;top:496px;width:914px;font-size:39px;">B　 1/13  +  1/11  +  1/11  =  <span class="green"><b>0.2587</b></span></p>
+<p class="fragment" style="position:absolute;left:873px;top:612px;width:914px;font-size:39px;">A　 1/11  +  1/12  +  1/13  =  0.2512</p>
+<p class="fragment" style="position:absolute;left:873px;top:728px;width:914px;font-size:39px;">C　 1/12  +  1/13  +  1/12  =  0.2436</p>
+<p class="conclusion fragment" style="position:absolute;left:128px;top:859px;width:1664px;">B 拿到了两个第一名。等权合并后，B 仍然排在 A 前面。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion">Elastic · RRF</a>　｜　教学算例，按 BM25、Dense、Sparse 的顺序累加</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">28 / 49</p>
+<aside>Reciprocal Rank Fusion 不需要把 BM25 分数和余弦相似度归一化。每行的三项依次对应 BM25、Dense 和学习型 Sparse，先用同一个片段 ID 去重，然后累加。k 是平滑常数，这里取 10 方便演算。</aside>
+</section>

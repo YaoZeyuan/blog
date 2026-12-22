@@ -1,0 +1,16 @@
+<section id="seismos" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">01　／　离线建库　　 切点计算</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">SEISMOS 用整篇文档的波动衡量一个低谷</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">把「这里没有语义边界」作为零假设。相似度的局部落差越大，越值得检查。</p>
+<p class="label" style="position:absolute;left:128px;top:405px;width:765px;">把左右两侧的落差相加</p>
+<p class="formula" style="position:absolute;left:128px;top:500px;width:805px;">Dᵢ = xᵢ₊₁ − 2xᵢ + xᵢ₋₁</p>
+<p class="copy" style="position:absolute;left:128px;top:621px;width:772px;">xᵢ 表示第 i 对句子的相似度。用所有二阶差分的样本标准差归一化，得到 tᵢ = Dᵢ / std(D)。</p>
+<div style="position:absolute;left:934px;top:401px;width:3px;height:362px;background:#BDCEC8;"></div>
+<p class="label" style="position:absolute;left:1012px;top:405px;width:782px;">代入第 9 对句子</p>
+<p class="formula" style="position:absolute;left:1012px;top:508px;width:804px;font-size:43px;">0.83 + 0.82 − 2 × 0.35 = 0.95</p>
+<p class="formula" style="position:absolute;left:1012px;top:628px;width:772px;font-size:50px;">0.95 ÷ 0.33645 ≈ <span class="hot"><b>2.82</b></span></p>
+<p class="conclusion " style="position:absolute;left:128px;top:837px;width:1664px;">按未舍入的标准差计算，2.82 超过示例阈值 2.5，因此把第 9 对句子之间作为切点。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://arxiv.org/abs/2612.17483">SEISMOS 论文</a>　·　<a href="https://github.com/SEISMOS-sc/SEISMOS-sc">开源实现</a>　·　<a href="https://mp.weixin.qq.com/s/NH3Mf1XbmJyqAP6NtWXMLQ">语义切分解读</a>　｜　示意数据</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">11 / 49</p>
+<aside>前页 16 个相似度可算出 14 个内部位置的二阶差分。样本标准差约为 0.33645，须大于零才可归一化。相邻位置共享句子，变化存在自相关。阈值 2.5 是论文里的一组配置，需用自己的文档复测。</aside>
+</section>

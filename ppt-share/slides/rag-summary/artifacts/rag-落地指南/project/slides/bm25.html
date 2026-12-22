@@ -1,0 +1,15 @@
+<section id="bm25" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">02　／　在线检索　　 关键词检索</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">BM25 会给少见的词更高的权重</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">精确匹配能查到原词。匹配的文档很多时，BM25 进一步决定谁排在前面。</p>
+<svg aria-label="词频从一次增加到八次，BM25 的词频贡献逐渐趋于饱和" class="follow" style="position:absolute;left:128px;top:400px;width:748px;height:361px;" viewBox="0 0 748 361" xmlns="http://www.w3.org/2000/svg"><path d="M0 319H724" stroke="#BDCEC8" stroke-width="3" fill="none" /><rect x="14" y="203" width="50" height="115" fill="#AF401C" rx="3"/><rect x="101" y="141" width="50" height="177" fill="#006B61" rx="3"/><rect x="188" y="104" width="50" height="214" fill="#006B61" rx="3"/><rect x="275" y="78" width="50" height="240" fill="#006B61" rx="3"/><rect x="362" y="62" width="50" height="256" fill="#006B61" rx="3"/><rect x="449" y="50" width="50" height="268" fill="#006B61" rx="3"/><rect x="536" y="41" width="50" height="277" fill="#006B61" rx="3"/><rect x="623" y="34" width="50" height="284" fill="#006B61" rx="3"/></svg>
+<p class="small" style="position:absolute;left:139px;top:757px;width:742px;">同一词项出现的次数　1 → 8</p>
+<p class="strong green" style="position:absolute;left:975px;top:378px;width:828px;">IDF　词在整批文档里有多少见</p>
+<p class="copy" style="position:absolute;left:975px;top:451px;width:815px;">很多制度都写了「报告」，只有少数提到「双线报告」。后者对定位条款更有用。</p>
+<p class="strong green" style="position:absolute;left:975px;top:622px;width:828px;">TF　词在这篇文档里出现多少次</p>
+<p class="copy" style="position:absolute;left:975px;top:698px;width:809px;">出现得越多，额外一次带来的加分越少。BM25 还会根据文档长度做调整。</p>
+<p class="conclusion " style="position:absolute;left:128px;top:862px;width:1664px;">检索专有名词之前，先确认分词器有没有把它拆散。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://qdrant.tech/course/essentials/day-3/sparse-retrieval-demo/">BM25 公式</a>　｜　左图固定文档长度与词项稀有度，仅示意词频饱和</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">24 / 49</p>
+<aside>左图只示意增幅衰减的形状，不是比赛实测。LIKE 可以找子串，BM25 用词项统计来排序。它属于词法检索，也可以写成稀疏向量的计算形式。</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="latency" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">03　／　答案生成　　 响应时间</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">用户等第一个字时，检索和精排已经跑完了</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">TTFT 从用户发出请求算起，直到看到第一个 token。</p>
+<table data-cells style="position:absolute;left:128px;top:354px;width:1664px;font-size:31px;">
+<tr><th style="width:492px;padding:17px;">阶段</th><th style="width:410px;padding:17px;">参考耗时</th><th style="width:762px;padding:17px;">此时系统在做什么</th></tr>
+<tr><td style="padding:17px;">查询编码</td><td style="padding:17px;">20–50 ms</td><td style="padding:17px;">把问题转成向量</td></tr>
+<tr><td style="padding:17px;">向量检索</td><td style="padding:17px;">10–30 ms</td><td style="padding:17px;">查找可能相关的候选片段</td></tr>
+<tr><td style="padding:17px;">Reranking 精排</td><td style="padding:17px;">50–200 ms</td><td style="padding:17px;">逐对读取问题和候选</td></tr>
+<tr><td style="padding:17px;background:#D8ECE3;">模型生成首个 token</td><td style="padding:17px;background:#D8ECE3;">200–2,000 ms</td><td style="padding:17px;background:#D8ECE3;">处理输入，开始返回答案</td></tr>
+<tr><td style="padding:17px;">后续解码</td><td style="padding:17px;">2–30 s</td><td style="padding:17px;">继续生成，直到答案完整</td></tr>
+</table>
+<p class="conclusion " style="position:absolute;left:128px;top:856px;width:1664px;">生成完整答案往往最耗时。要缩短首字等待，检索、精排和模型侧都值得看。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a>　｜　典型阶段耗时，非初赛实测</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">36 / 49</p>
+<aside>这里展示常见的串行路径。表中生成首个 token 的一行只统计模型侧开销，用户感知的首字时间还需要加上前面的关键路径、网络和排队时间。流式输出改变的是能多早读到部分文字。</aside>
+</section>

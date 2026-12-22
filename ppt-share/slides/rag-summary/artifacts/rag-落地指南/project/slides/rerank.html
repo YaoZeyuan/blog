@@ -1,0 +1,16 @@
+<section id="rerank" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">02　／　在线检索　　 精排</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">候选排在前面，也可能答非所问</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">Cross-Encoder 把问题和每个候选片段一起送入模型，逐对给出相关性分数。</p>
+<p class="strong" style="position:absolute;left:128px;top:375px;width:1655px;font-size:43px;">检索目标　　双线报告的具体要求</p>
+<div style="position:absolute;left:128px;top:483px;width:1664px;height:2px;background:#BDCEC8;"></div>
+<p class="label hot" style="position:absolute;left:128px;top:531px;width:234px;">候选 C</p>
+<p class="strong" style="position:absolute;left:402px;top:519px;width:1384px;font-size:40px;">“双线报告的电子版按年度归档。”</p>
+<p class="copy light" style="position:absolute;left:402px;top:598px;width:1384px;">原词出现了，内容却只讲归档。</p>
+<p class="label" style="position:absolute;left:128px;top:727px;width:234px;">候选 A</p>
+<p class="strong" style="position:absolute;left:402px;top:714px;width:1384px;font-size:40px;">“发现异常时，当天提交双线报告。”</p>
+<p class="copy green fragment" style="position:absolute;left:402px;top:791px;width:1384px;">这段给出了触发条件和提交时限，能直接回答问题。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;">教学示例，条文为虚构文本　·　<a href="https://mp.weixin.qq.com/s/vEXzxYPp7jPG82DncNr9Xg">相似与相关</a>　·　<a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a></p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">30 / 49</p>
+<aside>交叉编码器让问题和文档在每一层 Attention 中交互，能区分谈到一件事和真正回答了问题。每对输入都要运行模型，相关性分数无法提前算好。一般只对少量候选精排，后面会看到这部分延迟。</aside>
+</section>

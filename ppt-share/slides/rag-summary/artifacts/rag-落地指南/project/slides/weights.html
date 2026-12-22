@@ -1,0 +1,18 @@
+<section id="weights" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">02　／　在线检索　　 加权 RRF</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">提高关键词权重后，A 从第二名升到了第一名</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">每路贡献改为 w / (k + 名次)。这里只把 BM25 的权重从 1 调到 3。</p>
+<p class="label" style="position:absolute;left:128px;top:370px;width:570px;">等权　1 ∶ 1 ∶ 1</p>
+<p class="label" style="position:absolute;left:1280px;top:370px;width:518px;">加权　3 ∶ 1 ∶ 1</p>
+<p class="strong green" style="position:absolute;left:128px;top:459px;width:555px;font-size:39px;">B　一般规定　 0.2587</p>
+<p class="strong hot" style="position:absolute;left:128px;top:601px;width:555px;font-size:39px;">A　具体要求　 0.2512</p>
+<p class="strong light" style="position:absolute;left:128px;top:743px;width:555px;font-size:39px;">C　归档要求　 0.2436</p>
+<svg aria-label="加权后 A 超过 B，C 仍在第三名" class="follow" style="position:absolute;left:630px;top:455px;width:624px;height:342px;" viewBox="0 0 624 342" xmlns="http://www.w3.org/2000/svg"><path d="M30 174 C305 174 315 32 590 32" stroke="#AF401C" stroke-width="8" fill="none" /><path d="M30 32 C305 32 315 174 590 174" stroke="#006B61" stroke-width="6" fill="none" /><path d="M30 316H590" stroke="#455E62" stroke-width="4" fill="none" /><circle cx="30" cy="32" r="10" fill="#006B61"/><circle cx="590" cy="32" r="10" fill="#AF401C"/><circle cx="30" cy="174" r="10" fill="#AF401C"/><circle cx="590" cy="174" r="10" fill="#006B61"/><circle cx="30" cy="316" r="10" fill="#455E62"/><circle cx="590" cy="316" r="10" fill="#455E62"/><circle r="12" fill="#AF401C" cx="590" cy="32"><animateMotion path="M-560 142 C-285 142 -275 0 0 0" dur="0.8s" begin="0s" repeatCount="1"/></circle></svg>
+<p class="strong hot" style="position:absolute;left:1280px;top:459px;width:555px;font-size:39px;">A　具体要求　 0.4330</p>
+<p class="strong green" style="position:absolute;left:1280px;top:601px;width:555px;font-size:39px;">B　一般规定　 0.4126</p>
+<p class="strong light" style="position:absolute;left:1280px;top:743px;width:555px;font-size:39px;">C　归档要求　 0.4103</p>
+<p class="fragment copy" style="position:absolute;left:128px;top:868px;width:1664px;">A 的新得分是 3/11 + 1/12 + 1/13 ≈ 0.4330。权重归一化为 0.6、0.2、0.2，次序相同。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://docs.opensearch.org/latest/vector-search/ai-search/hybrid-search/rrf/">OpenSearch · 加权 RRF</a>　｜　教学算例，保留四位小数</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">29 / 49</p>
+<aside>对应三路依次是 BM25、Dense、学习型 Sparse。左边和右边分数的尺度不同，只比较各自的名次。权重放大的好处要在包含专有词和口语问法的真实样本里验证。</aside>
+</section>

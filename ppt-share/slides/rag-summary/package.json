@@ -1,0 +1,22 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../project-cli.mjs dev",
+    "build": "node ../project-cli.mjs build",
+    "preview": "node ../project-cli.mjs preview"
+  },
+  "devDependencies": {
+    "@slidev/cli": "51.4.0",
+    "@slidev/theme-default": "0.25.0",
+    "@slidev/theme-seriph": "0.25.0",
+    "slidev-addon-blog-navigation": "link:../_addons/blog-navigation",
+    "vite": "6.2.3",
+    "vue": "3.5.13"
+  },
+  "slidev": {
+    "addons": [
+      "slidev-addon-blog-navigation"
+    ]
+  }
+}

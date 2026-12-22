@@ -1,0 +1,13 @@
+<section id="parse" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">01　／　离线建库　　 文档解析</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">文档解析：将原始数据转为可检索文本</h2>
+<svg aria-label="一份包含标题、正文和表格的文档，突出显示一项单元格的值" class="arrive" style="position:absolute;left:154px;top:333px;width:610px;height:553px;" viewBox="0 0 610 553" xmlns="http://www.w3.org/2000/svg"><rect x="53" y="4" width="476" height="540" fill="#DEE9E4" rx="6"/><rect x="29" y="27" width="476" height="514" fill="#102D36" rx="5"/><rect x="72" y="76" width="216" height="23" fill="#8BE4CA" rx="0"/><rect x="72" y="148" width="378" height="10" fill="#CBDBD8" rx="0"/><rect x="72" y="184" width="378" height="10" fill="#CBDBD8" rx="0"/><rect x="72" y="220" width="378" height="10" fill="#CBDBD8" rx="0"/><rect x="72" y="256" width="255" height="10" fill="#CBDBD8" rx="0"/><rect x="72" y="312" width="385" height="3" fill="#99B7B1" rx="0"/><rect x="72" y="351" width="385" height="3" fill="#99B7B1" rx="0"/><rect x="72" y="390" width="385" height="3" fill="#99B7B1" rx="0"/><rect x="72" y="429" width="385" height="3" fill="#99B7B1" rx="0"/><rect x="72" y="312" width="3" height="120" fill="#99B7B1" rx="0"/><rect x="200" y="312" width="3" height="120" fill="#99B7B1" rx="0"/><rect x="328" y="312" width="3" height="120" fill="#99B7B1" rx="0"/><rect x="456" y="312" width="3" height="120" fill="#99B7B1" rx="0"/><rect x="72" y="312" width="385" height="39" fill="#6E9894" rx="0"/><rect x="203" y="354" width="126" height="34" fill="#FF9669" rx="0"/></svg>
+<p class="strong" style="position:absolute;left:828px;top:339px;width:910px;font-size:46px;">例如，表格里有一个「500」。</p>
+<p class="copy" style="position:absolute;left:828px;top:463px;width:890px;">连同行标题和列标题一起读，才知道它指的是「住宿费上限，每人每天 500 元」。</p>
+<div style="position:absolute;left:828px;top:630px;width:954px;height:2px;background:#BDCEC8;"></div>
+<p class="copy" style="position:absolute;left:828px;top:682px;width:925px;">解析时保留标题、表头和单位。图片里有关键说明时，也要把它提取出来。</p>
+<p class="small" style="position:absolute;left:828px;top:836px;width:933px;">初赛用 TrustRAG 的 DocxParser 解析 DOCX 并标记表格。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://mp.weixin.qq.com/s/wJ6Zk_Wu4O3wcSWs0NnL_w">ChallengeHub《厦门国际银行 RAG 初赛方案分享》</a>　·　<a href="https://github.com/gomate-community/TrustRAG">TrustRAG</a>　｜　金额为教学示例</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">06 / 49</p>
+<aside>报销金额仅为演示。表格里的数字如果脱离单位、行标题和列标题，后面的检索模型无法把这些信息补回来。初赛扫描 DOCX 后还会统计长度，文档多在 1,600 个 token 左右。</aside>
+</section>

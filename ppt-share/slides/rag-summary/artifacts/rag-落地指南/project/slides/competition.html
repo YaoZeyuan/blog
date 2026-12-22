@@ -1,0 +1,15 @@
+<section id="competition" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">03　／　答案生成　　 厦门国际银行初赛</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">初赛方案把检索结果用进了训练样本</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;">这次比赛用两路召回。三路加权 RRF 是前面的演算示例。</p>
+<p class="figure hot" style="position:absolute;left:128px;top:392px;width:746px;font-size:142px;">15</p>
+<p class="strong" style="position:absolute;left:128px;top:590px;width:765px;font-size:42px;">条候选进入精排</p>
+<p class="copy" style="position:absolute;left:128px;top:697px;width:750px;">BM25 和 Dense 的权重分别为 0.3 和 0.7。用 bge-reranker-large 对候选重新评分。</p>
+<div style="position:absolute;left:905px;top:414px;width:3px;height:411px;background:#BDCEC8;"></div>
+<p class="figure green" style="position:absolute;left:1009px;top:392px;width:746px;font-size:142px;">6</p>
+<p class="strong" style="position:absolute;left:1009px;top:590px;width:774px;font-size:41px;">条参考文档进入训练 Prompt</p>
+<p class="copy" style="position:absolute;left:1009px;top:697px;width:750px;">取精排前 6 条，加上题目和指令，以标准答案作为训练目标。选择题还把选项加入检索请求。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://mp.weixin.qq.com/s/wJ6Zk_Wu4O3wcSWs0NnL_w">ChallengeHub《厦门国际银行 RAG 初赛方案分享》</a>　｜　原文未披露具体融合算法</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">34 / 49</p>
+<aside>初赛方案没有公开具体融合算法。这里的 6 条是构造指令数据时作者选择的参考数量，不能推断线上每次请求都取 6 条。结合评测，衡量增加候选能补回多少证据、引入多少干扰。</aside>
+</section>

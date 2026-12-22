@@ -1,0 +1,19 @@
+<section id="dbmatrix" lang="zh-CN" class="rag" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">01　／　离线建库　　 存储对照</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">四种向量库的索引和部署差异</h2>
+<table data-cells style="position:absolute;left:128px;top:281px;width:1664px;font-size:26px;">
+<tr><th style="width:308px;padding:11px;">对比项</th><th style="width:398px;padding:11px;">Milvus</th><th style="width:299px;padding:11px;">Qdrant</th><th style="width:326px;padding:11px;">pgvector</th><th style="width:333px;padding:11px;">Chroma</th></tr>
+<tr><td style="padding:11px;">实现语言</td><td style="padding:11px;">Go + C++</td><td style="padding:11px;">Rust</td><td style="padding:11px;">C（PG 扩展）</td><td style="padding:11px;">Python</td></tr>
+<tr><td style="padding:11px;">部署方式</td><td style="padding:11px;">分布式</td><td style="padding:11px;">单机或分布式</td><td style="padding:11px;">依赖 PG</td><td style="padding:11px;">单机</td></tr>
+<tr><td style="padding:11px;">索引</td><td style="padding:11px;">HNSW、IVF、DiskANN</td><td style="padding:11px;">HNSW</td><td style="padding:11px;">HNSW、IVFFlat</td><td style="padding:11px;">HNSW</td></tr>
+<tr><td style="padding:11px;">混合检索</td><td style="padding:11px;">原生支持</td><td style="padding:11px;">原生支持</td><td style="padding:11px;">手动组合</td><td style="padding:11px;">原表单机版不支持</td></tr>
+<tr><td style="padding:11px;">百万条数据下 QPS</td><td style="padding:11px;">约 500</td><td style="padding:11px;">约 800</td><td style="padding:11px;">约 200</td><td style="padding:11px;">约 100</td></tr>
+<tr><td style="padding:11px;">十亿级支持</td><td style="padding:11px;">好</td><td style="padding:11px;">中等</td><td style="padding:11px;">差</td><td style="padding:11px;">不支持</td></tr>
+<tr><td style="padding:11px;">运维难度</td><td style="padding:11px;">高，依赖多组件</td><td style="padding:11px;">低</td><td style="padding:11px;">低，可复用 PG</td><td style="padding:11px;">极低</td></tr>
+<tr><td style="padding:11px;">生态</td><td style="padding:11px;">丰富</td><td style="padding:11px;">好</td><td style="padding:11px;">丰富，沿用 PG</td><td style="padding:11px;">一般</td></tr>
+</table>
+<p class="small" style="position:absolute;left:128px;top:864px;width:1664px;">原表按当时的部署形态比较。<a href="https://docs.trychroma.com/cloud/getting-started#advanced-search-api">Chroma Cloud 的 Search API</a> 也支持混合检索。</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a>　｜　沿用资料中的版本与经验值，未给出统一测试条件</p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">21 / 49</p>
+<aside>这张表只为对照参考资料。不同版本、机器、索引参数和并发条件下，QPS 可能完全不同。表中的数量级不能直接写进容量规划。</aside>
+</section>

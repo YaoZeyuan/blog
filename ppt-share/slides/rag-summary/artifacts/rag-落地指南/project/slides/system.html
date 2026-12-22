@@ -1,0 +1,47 @@
+<section id="system" lang="zh-CN" class="rag wash" data-transition="fade">
+<p class="kicker" style="position:absolute;left:128px;top:85px;width:1664px;">00　／　全景　　 系统结构</p>
+<h2 style="position:absolute;left:128px;top:151px;width:1664px;">系统构成</h2>
+<p class="lead" style="position:absolute;left:128px;top:264px;width:1664px;height:auto;box-sizing:border-box">离线建立索引，在线查询使用。评测贯穿全程</p>
+<p class="strong green" style="position:absolute;left:128px;top:405px;width:254px;font-size:40px;" data-href="#offline">离线建库</p>
+<div class="arrive" style="position:absolute;left:400px;top:384px;width:1390px;height:120px;">
+<svg aria-label="由解析到建索引" style="position:absolute;left:0px;top:78px;width:1380px;height:40px;" viewBox="0 0 1380 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M159.5 20 H1322 M1308 10 L1322 20 L1308 30" fill="none" stroke="#006B61" stroke-width="3"/>
+<circle cx="159.5" cy="20" r="9" fill="#006B61"/><circle cx="491.5" cy="20" r="9" fill="#006B61"/><circle cx="823.5" cy="20" r="9" fill="#006B61"/><circle cx="1155.5" cy="20" r="9" fill="#006B61"/>
+<circle cx="1155.5" cy="20" r="12" fill="#006B61"><animateMotion path="M-996 0 H0" dur="0.9s" begin="0s" repeatCount="1"/></circle>
+</svg>
+<p class="center strong" style="position:absolute;left:0px;top:24px;width:319px;font-size:33px;">解析文档</p>
+<p class="center strong" style="position:absolute;left:332px;top:24px;width:319px;font-size:33px;">切分文本</p>
+<p class="center strong" style="position:absolute;left:664px;top:24px;width:319px;font-size:33px;">编码</p>
+<p class="center strong" style="position:absolute;left:996px;top:24px;width:319px;font-size:33px;">建立索引</p>
+</div>
+<p class="strong green" style="position:absolute;left:128px;top:590px;width:254px;font-size:40px;" data-href="#retrieve">在线请求</p>
+<div class="fragment" style="position:absolute;left:400px;top:569px;width:1390px;height:120px;">
+<svg aria-label="由问题编码到生成" style="position:absolute;left:0px;top:78px;width:1380px;height:40px;" viewBox="0 0 1380 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M104.5 20 H1326 M1312 10 L1326 20 L1312 30" fill="none" stroke="#AF401C" stroke-width="3"/>
+<circle cx="104.5" cy="20" r="9" fill="#AF401C"/><circle cx="326.5" cy="20" r="9" fill="#AF401C"/><circle cx="548.5" cy="20" r="9" fill="#AF401C"/><circle cx="770.5" cy="20" r="9" fill="#AF401C"/><circle cx="992.5" cy="20" r="9" fill="#AF401C"/><circle cx="1214.5" cy="20" r="9" fill="#AF401C"/>
+<circle cx="1214.5" cy="20" r="12" fill="#AF401C"><animateMotion path="M-1110 0 H0" dur="0.9s" begin="0s" repeatCount="1"/></circle>
+</svg>
+<p class="center strong" style="position:absolute;left:0px;top:24px;width:209px;font-size:33px;">问题编码</p>
+<p class="center strong" style="position:absolute;left:222px;top:24px;width:209px;font-size:33px;">多路召回</p>
+<p class="center strong" style="position:absolute;left:444px;top:24px;width:209px;font-size:33px;">RRF 融合</p>
+<p class="center strong" style="position:absolute;left:666px;top:24px;width:209px;font-size:33px;">精排</p>
+<p class="center strong" style="position:absolute;left:888px;top:24px;width:209px;font-size:33px;">拼入提示词</p>
+<p class="center strong" style="position:absolute;left:1110px;top:24px;width:209px;font-size:33px;">生成</p>
+</div>
+<p class="strong green" style="position:absolute;left:128px;top:775px;width:254px;font-size:40px;" data-href="#evaluate">效果评测</p>
+<div class="fragment" style="position:absolute;left:400px;top:754px;width:1390px;height:120px;">
+<svg aria-label="从证据标注到反馈调整" style="position:absolute;left:0px;top:78px;width:1380px;height:40px;" viewBox="0 0 1380 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M161 20 H1334 M1320 10 L1334 20 L1320 30" fill="none" stroke="#006B61" stroke-width="3"/>
+<circle cx="161" cy="20" r="9" fill="#006B61"/><circle cx="496" cy="20" r="9" fill="#006B61"/><circle cx="831" cy="20" r="9" fill="#006B61"/><circle cx="1166" cy="20" r="9" fill="#006B61"/>
+<circle cx="1166" cy="20" r="12" fill="#006B61"><animateMotion path="M-1005 0 H0" dur="0.9s" begin="0s" repeatCount="1"/></circle>
+</svg>
+<p class="center strong" style="position:absolute;left:0px;top:24px;width:322px;font-size:30px;">标注问题和证据</p>
+<p class="center strong" style="position:absolute;left:335px;top:24px;width:322px;font-size:30px;">检查检索结果</p>
+<p class="center strong" style="position:absolute;left:670px;top:24px;width:322px;font-size:30px;">核对回答</p>
+<p class="center strong" style="position:absolute;left:1005px;top:24px;width:322px;font-size:30px;">回头调整切块和排序</p>
+</div>
+<p class="source" style="position:absolute;left:128px;top:922px;width:1664px;">多路召回: 同时使用 BM25、Dense 和 Sparse 进行查询</p>
+<p class="source" style="position:absolute;left:128px;top:981px;width:1470px;"><a href="https://inferloop.dev/llm-infra/rag-infra/">递归客《RAG 系统的基础设施》</a></p>
+<p class="folio" style="position:absolute;left:1632px;top:981px;width:160px;">03 / 49</p>
+<aside>先看离线建库。原始文档要能被切开、查到，还能回到原文。在线收到问题后，关键词、稠密和学习型稀疏检索可以并行，融合候选后再精排。线上效果要靠同一组问题反复评测。图中给出一种混合检索方案，实际系统也可以只用全文检索。</aside>
+</section>
