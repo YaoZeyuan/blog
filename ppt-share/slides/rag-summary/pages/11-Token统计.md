@@ -7,7 +7,7 @@ view: art-right
 
 ### Tokenizer
 
-使用和线上检索相同的 LLM 对应的 tokenizer 进行识别，以避免 token 长度不准确，在后续管理上下文窗口时影响统计。
+使用和**线上检索相同的 LLM 对应的 tokenizer 进行计算**，保障 token 长度准确，方便上下文长度管理
 
 ::right::
 
@@ -15,7 +15,6 @@ view: art-right
 
 ::bottom::
 
-入库前用 Embedding 模型的 tokenizer 校验上限，拼 Prompt 时再按生成模型核算。
 
 ::source::
 

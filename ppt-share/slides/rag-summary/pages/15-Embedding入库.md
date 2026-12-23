@@ -2,7 +2,7 @@
 id: embed
 title: Embedding 入库
 topic: 向量编码
-lead: 把文本编码成 dense 向量后按相似度搜索。
+lead: 把文本编码成 dense 向量后按相似度搜索
 tone: wash
 clicks: 2
 ---

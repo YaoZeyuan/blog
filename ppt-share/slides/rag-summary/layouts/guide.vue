@@ -77,7 +77,7 @@ function turnPage(event) {
     </template>
 
     <template v-else-if="frontmatter.view === 'chapter'">
-      <p class="eyebrow">RAG 落地指南　／　第 {{ chapter.number }} 章</p>
+      <p class="eyebrow">RAG 知识地图／　第 {{ chapter.number }} 章</p>
       <div class="chapter-grid">
         <div>
           <div class="chapter-number">{{ chapter.number }}</div>
@@ -96,7 +96,7 @@ function turnPage(event) {
     <template v-else>
       <header>
         <p class="eyebrow">
-          <template v-if="frontmatter.view === 'recap'">RAG 落地指南　／　{{ frontmatter.topic }}</template>
+          <template v-if="frontmatter.view === 'recap'">RAG 知识地图　／　{{ frontmatter.topic }}</template>
           <template v-else>
             {{ chapter.number }}　／　{{ chapter.title }}
             <span v-if="frontmatter.topic && frontmatter.topic !== chapter.title">{{ frontmatter.topic }}</span>
@@ -120,7 +120,7 @@ function turnPage(event) {
 
     <footer v-if="frontmatter.view !== 'cover'">
       <button v-if="['chapter', 'recap'].includes(frontmatter.view)" @click="jump('agenda')">章节目录　↑</button>
-      <div v-else class="source"><slot name="source">RAG 落地指南</slot></div>
+      <div v-else class="source"><slot name="source">RAG 知识地图</slot></div>
       <span class="folio">{{ pad($page) }} / {{ slides.length }}</span>
     </footer>
   </section>

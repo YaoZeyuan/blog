@@ -8,11 +8,11 @@ density: compact
 
 ### Dense Retrieval（稠密检索）
 
-把文本编码成 dense 向量后按相似度搜索。
+文本编码成 dense 向量后按相似度搜索
 
 ### 学习型稀疏向量（Sparse）
 
-用支持稀疏输出的 Embedding 模型，由模型决定每个 token 的权重。
+用支持稀疏输出的 Embedding 模型，由模型决定每个 token 的权重
 
 ::right::
 
@@ -22,7 +22,7 @@ density: compact
 
 ::bottom::
 
-SPLADE 让 BERT 类模型直接输出每个 token 的权重，能学到「同义词扩展」之类的语义信息。
+SPLADE 让 BERT 类模型直接输出每个 token 的权重，能进行「同义词扩展」，补充语义信息
 
 ::source::
 
