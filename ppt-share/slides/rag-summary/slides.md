@@ -1,7 +1,7 @@
 ---
 theme: default
 title: RAG 知识地图
-description: 离线建库、在线检索、答案生成、效果评测与 Agentic RAG。尝试以厦门国际银行 RAG 初赛方案为例，介绍完整的 RAG 实现流程。
+description: 尝试总结实现流程：离线建库、在线检索、答案生成、效果评测与 Agentic RAG
 date: '2026-12-22'
 layout: guide
 defaults:
